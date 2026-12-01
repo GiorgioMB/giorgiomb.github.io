@@ -1,7 +1,9 @@
 ---
 permalink: /robots.txt
 ---
+# Everything on this site may be crawled and indexed, by search engines and AI crawlers alike.
+# The text of the site without its layout is at /llms.txt (a short index) and /llms-full.txt (every page).
 User-agent: *
-Disallow:
+Allow: /
 
 Sitemap: {{ site.baseurl | prepend: site.url }}/sitemap.xml

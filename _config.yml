@@ -71,7 +71,7 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
-  exclude: ["robots.txt", "index.html", "publications/index.html", "projects/index.html", "projects/*/index.html", "404.html", "assets/treatise/*"] # the treatise pages ship as written
+  exclude: ["robots.txt", "index.html", "publications/index.html", "projects/index.html", "projects/*/index.html", "cv/index.html", "404.html", "assets/treatise/*"] # the treatise pages ship as written
 
 terser:
   compress:

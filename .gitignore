@@ -13,3 +13,8 @@ assets/rendercv/rendercv_output/*.typ
 Gemfile.lock
 node_modules/
 vendor
+
+# compiled from _cv/main.tex by the deploy workflow
+assets/pdf/cv.pdf
+assets/pdf/cv-industry.pdf
+__pycache__/

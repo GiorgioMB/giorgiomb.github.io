@@ -7,6 +7,9 @@ on:
       - main
     paths:
       - "assets/**"
+      - "_cv/**"
+      - "_tools/**"
+      - "robots.txt"
       - "_sass/**"
       - "_scripts/**"
       - "**.bib"
@@ -36,6 +39,9 @@ on:
       - main
     paths:
       - "assets/**"
+      - "_cv/**"
+      - "_tools/**"
+      - "robots.txt"
       - "_sass/**"
       - "_scripts/**"
       - "**.bib"
@@ -91,9 +97,12 @@ jobs:
       - name: Install and Build 🔧
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
           pip3 install --upgrade nbconvert
+          python3 _tools/cv.py --pdf
           export JEKYLL_ENV=production
           bundle exec jekyll build
+          python3 _tools/llms.py _site
       - name: Purge unused CSS 🧹
         run: |
           npm install -g purgecss
@@ -103,3 +112,4 @@ jobs:
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: _site
+          single-commit: true

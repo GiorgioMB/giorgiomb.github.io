@@ -1,0 +1,166 @@
+\documentclass[10pt,letterpaper]{article}
+
+\newif\ifindustry
+\industrytrue
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[letterpaper, left=39.8pt, right=38pt, top=29.5pt,
+            bottom=0.3in, nohead, nofoot]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{pdftitle={Giorgio Micaletto - CV}, pdfauthor={Giorgio Micaletto}}
+
+\definecolor{linkcolor}{RGB}{70,120,134}
+
+\newcommand{\ulink}[1]{\setbox0=\hbox{#1}\rlap{\rule[-1.5pt]{\wd0}{0.5pt}}\box0}
+\newcommand{\lk}[1]{\textcolor{linkcolor}{\ulink{#1}}}
+
+\newcommand{\ninept}{\fontsize{9pt}{11.5pt}\selectfont}
+
+\newcommand{\paper}[5]{\item #1 (#2). \textit{#3.}\if\relax\detokenize{#4}\relax\else\ #4.\fi\if\relax\detokenize{#5}\relax\else\ {\ninept[\href{https://arxiv.org/abs/#5}{\lk{arXiv:#5}}]}\fi}
+
+\newcommand{\cvsection}[1]{\par\noindent{\bfseries\MakeUppercase{#1}}\par\vspace{-7.7pt}\noindent\rule{\linewidth}{0.5pt}\par\vspace{-2.3pt}}
+
+\newcommand{\org}[2]{\par\noindent\textbf{#1}\hfill\textbf{#2}\par}
+\newcommand{\role}[2]{\par\noindent #1\hfill #2\par}
+
+\newcommand{\webintro}[1]{}
+\newcommand{\webeditions}[1]{}
+\newcommand{\webmore}[1]{}
+
+\newcommand{\cvbullet}{\hspace{1.6pt}\raisebox{-0.35pt}{\fontsize{11.5pt}{11.5pt}\selectfont\textbullet}}
+\setlist[itemize]{label=\cvbullet, leftmargin=14.2pt, labelwidth=14.2pt,
+  labelsep=0pt, align=left, itemsep=0.7pt, parsep=0pt, topsep=0pt,
+  partopsep=0pt, before=\vspace{0.7pt}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\frenchspacing
+\hyphenpenalty=10000
+
+\begin{document}
+\fontsize{10pt}{11.3pt}\selectfont
+\raggedright
+
+{\centering\fontsize{22pt}{26pt}\selectfont Giorgio Micaletto\par}
+{\centering\fontsize{11pt}{14.8pt}\selectfont
+  \href{mailto:gmicaletto@uchicago.edu}{\lk{gmicaletto@uchicago.edu}} \textbar{}
+  \href{https://giorgiomb.github.io}{\lk{giorgiomb.github.io}} \textbar{}
+  \href{https://www.linkedin.com/in/giorgio-micaletto/}{\lk{LinkedIn}} \textbar{}
+  \href{https://github.com/GiorgioMB}{\lk{GitHub}} \textbar{}
+  \href{https://scholar.google.com/citations?user=Wlw7t8wAAAAJ}{\lk{Google Scholar}} \textbar{}
+  +1 (773) 717-6055\par}
+
+\webintro{I am a PhD student in Statistics at the University of Chicago, where I started in September 2025. Before that I studied economics, management and computer science at Bocconi University, with a term in the mathematics department of the University of Washington, and since 2024 I have worked with Aki Vehtari at Aalto University. My research is on Bayesian inference and computation, Monte Carlo methods and geometric methods in statistics. Each paper below is stated by its main result on the \href{/publications/}{\lk{publications}} page and can be tried in the browser on the \href{/projects/}{\lk{projects}} page.}
+
+\webeditions{This curriculum is set from one source in two editions. The academic edition keeps coursework and service; the industry edition sets those aside for two more quantitative entries, a simulated-annealing project and a trading competition. The PDF is printed from the same source and follows the edition on the page, so choosing an edition also chooses the download.}
+
+\cvsection{Education}
+\org{University of Chicago}{Chicago, IL}
+\role{\textit{PhD in Statistics}}{Sep 2025 -- Jun 2030 (expected)}
+\begin{itemize}
+  \item \textbf{Research Interests:} Bayesian inference and computation, Monte Carlo methods, geometric methods in statistics
+  \item \textbf{Relevant Coursework:} Measure-Theoretic Probability, Mathematical Statistics, Numerical Linear Algebra; this quarter: Brownian Motion and Stochastic Calculus, Asymptotics in Time Series and Stochastic Approximation
+\end{itemize}
+\webmore{My two papers from Chicago so far are on the Ollivier--Ricci curvature of graphs: \href{/publications/\#prop-1}{\lk{one}} computes it exactly with a minimum cut, and \href{/publications/\#prop-2}{\lk{the other}} bounds it from Balanced Forman curvature. Both have demos, on the \href{/projects/min-cut/}{\lk{min-cut}} and \href{/projects/screening-map/}{\lk{screening map}} pages.}
+
+\org{Bocconi University}{Milan, IT}
+\role{\textit{BSc in Economics, Management and Computer Science}}{Sep 2022 -- Jun 2025}
+\role{\textit{Exchange Student, Department of Mathematics, University of Washington}}{Jan 2025 -- Mar 2025}
+\begin{itemize}
+  \item \textbf{Thesis:} \textit{Ricci Curvature, Flow and Graph Convolutional Networks: A Differential-Geometric Framework} {\ninept (advisor:~\href{https://dec.unibocconi.eu/people/elia-brue\#field_person_teachings}{\lk{Prof. Elia Bruè}})}
+\ifindustry\else
+  \item \textbf{Relevant Coursework:} Information Geometry, Stochastic Processes (Bocconi); Advanced Probability, PDEs (UW)
+\fi
+\end{itemize}
+\webmore{I presented the thesis at the thesis fair listed under the awards; the \href{https://github.com/GiorgioMB/UniversityProjects/blob/main/Course\%20Related\%20Projects/Thesis/Thesis\%20Presentation.pdf}{\lk{slides}} are online.}
+
+\cvsection{Publications \& Preprints}
+\begin{itemize}
+  \paper{Micaletto, G.}{2026}
+        {The Min-Cut Formulation of Ollivier-Ricci Curvature}
+        {Exact curvature from one minimum cut per edge, 441$\times$ faster than GraphRicciCurvature}
+        {2611.32528}
+  \paper{Micaletto, G. \& Nigrelli, T.}{2026}
+        {From Proxy to Certificate: Two-Sided Ollivier--Ricci Bounds from Balanced Forman Curvature}
+        {NeurIPS Workshop on Geometric Distributional Deep Learning. Main results checked in Lean~4}
+        {2603.13535}
+  \paper{Micaletto, G. \& \href{https://users.aalto.fi/~ave/index.html}{\lk{Vehtari, A.}}}{2025}
+        {Bridge Sampling Diagnostics}
+        {Resubmitted to The American Statistician}
+        {2508.14487}
+\end{itemize}
+
+\cvsection{Research \& Applied Experience}
+\org{Aalto University}{Helsinki, FI}
+\role{\textit{Visiting Research Fellow -- Department of Computer Science} (remote; PI: \href{https://users.aalto.fi/~ave/index.html}{\lk{Prof. Aki Vehtari}})}{Sep 2024 -- Present}
+\begin{itemize}
+  \item Led the revise-and-resubmit of \textit{Bridge Sampling Diagnostics}: showed the Monte Carlo standard error (MCSE) saturates near 1.05, and validated a 0.3 trust threshold on 41 real posteriors and simulations (95\% intervals cover 93--98\% below it)
+  \item Designed a hybrid score-matching proposal (affine-invariant midpoint of the sample and score-based covariances) that cut RMSE by 23$\times$ to over 1000$\times$ on the posteriors where the standard proposal was miscalibrated
+  \item Implemented the MCSE in the \href{https://github.com/quentingronau/bridgesampling/commits?author=GiorgioMB}{\lk{bridgesampling}} R package (merged, CRAN release pending); hybrid proposal in open PRs
+\end{itemize}
+\webmore{The ceiling is Proposition III on the \href{/publications/\#prop-3}{\lk{publications page}}, and the \href{/projects/bridge-sampling/}{\lk{bridge sampling demo}} shows it on a posterior whose answer is known: the reported error stops growing while the real one does not.}
+\role{\textit{Research Intern -- Department of Computer Science}}{Jun 2024 -- Aug 2024}
+\begin{itemize}
+  \item Developed a closed-form MCSE for bridge-sampling evidence estimates (multi-chain ESS correction, exact log-scale variance)
+  \item Contributed to \href{https://github.com/n-kall/priorsense}{\lk{priorsense}} by automating log-prior evaluation for rstanarm models
+\end{itemize}
+\webmore{That estimator is the one \textit{Bridge Sampling Diagnostics} presents, and it is now merged into the bridgesampling R package.}
+
+\org{Accenture}{Milan, IT}
+\role{\textit{Research Intern -- Data Science and Artificial Intelligence}}{Jun 2025 -- Sep 2025}
+\begin{itemize}
+  \item Used a vision LLM to recover the section structure of 13k scanned PDF pages for a retrieval assistant
+\end{itemize}
+
+\org{Bocconi University}{Milan, IT}
+\role{\textit{Research Intern -- Department of Decision Sciences} (PI: \href{https://www.unibocconi.it/en/faculty/omiros-papaspiliopoulos}{\lk{Prof. Omiros Papaspiliopoulos}})}{Mar 2025 -- Jun 2025}
+\begin{itemize}
+  \item Built scrapers tracking seat occupancy on three ticketing platforms, the data for an ML model of theatre ticket sales
+\end{itemize}
+\role{\textit{Research Intern -- Department of Finance} (PI: \href{https://www.sdabocconi.it/en/faculty-research/faculty-knowledge/marta-zava/}{\lk{Prof. Marta Zava}})}{Oct 2023 -- Jun 2024}
+\begin{itemize}
+  \item Rewrote the team's motif-counting code for a project predicting VC funding from founder--investor co-funding networks (2M entries; both one-mode projections, with multi-edges), cutting runtime by 82\% versus the original code
+\end{itemize}
+
+\cvsection{Selected Projects}
+\begin{itemize}
+  \item \href{https://github.com/GiorgioMB/SPORF_Available/tree/staging}{\lk{SPORF}} (Oct 2026, open source): Maintained fork of this oblique random forest package, proposed upstream (\href{https://github.com/neurodata/SPORF/pull/361}{\lk{PR \#361}}): fixed a data race in the C++ similarity-matrix update, and made it build on Python 3.8--3.14
+  \item \href{https://github.com/GiorgioMB/GradProjects/tree/main/EY\%20Competition}{\lk{EY AI \& Data Challenge}} (Mar 2026): Semifinalist, top 10 of 953 teams, competing solo. Predicted water quality at South African stations from location and date alone, with 50+ features from satellite imagery, terrain and land use, and spatial cross-validation
+\ifindustry
+  \item \href{https://github.com/GiorgioMB/UniversityProjects/blob/main/Course\%20Related\%20Projects/Computer\%20Programming}{\lk{Softmax-Biased Simulated Annealing}} (Dec 2023): Proved convergence to the global minima under logarithmic cooling via Hajek's theorem, though the proposal breaks Boltzmann detailed balance; mapped the basins with zeroth Betti numbers of sublevel sets
+\fi
+\end{itemize}
+
+\cvsection{Awards}
+\begin{itemize}
+  \item Travel grant, France Chicago Center, University of Chicago, to present at a NeurIPS workshop in Paris (2026)
+  \item \href{https://github.com/GiorgioMB/UniversityProjects/blob/main/Course\%20Related\%20Projects/Thesis/Thesis\%20Presentation.pdf}{\lk{Thesis Fair}} speaker (2025): shortlisted by the program director (top 7\%) and voted one of six presenters by students
+  \item 1\textsuperscript{st} of 12 finalists, Bocconi internal programming contest; represented Bocconi at \href{https://itacpc.it/}{\lk{ITACPC}} and \href{https://swerc.eu/2025/}{\lk{ICPC SWERC}} (2024--25 season)
+\ifindustry
+  \item IMC Prosperity 4 (2026): top 200 of 18,803 teams after two of five rounds, then withdrew for exams
+\fi
+  \item Best Poster Award (of 120), Aalto Science Institute summer research programme, for \textit{Bridge Sampling Diagnostics} (2024)
+  \item Full-ride merit scholarship, Bocconi University (2022--2025), incl. exchange funding for UW (awarded 2024)
+\end{itemize}
+
+\ifindustry\else
+\cvsection{Academic Service \& Leadership}
+\begin{itemize}
+  \item PhD Student Representative, University of Chicago (2026--present)
+  \item Student Council member; class and course representative, Bocconi University (2022--2025)
+\end{itemize}
+\fi
+
+\cvsection{Skills}
+\begin{itemize}
+  \item \textbf{Programming:} Python (PyTorch, scikit-learn, XGBoost, pandas, Selenium), R (Stan, rstanarm, package development), SQL
+  \item \textbf{Tools:} Git, Docker, Linux, Slurm, Neo4j, Lean~4, \LaTeX; \textbf{Languages:} Italian (native), English (fluent)
+\end{itemize}
+
+\end{document}
