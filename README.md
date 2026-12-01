@@ -11,3 +11,16 @@ styles and scripts in `assets/treatise/`. The three interactive demos keep their
 
 Every push to `main` is built with Jekyll and published to the `gh-pages` branch by the
 "Deploy site" workflow.
+
+## The CV
+
+The CV is written once, in `_cv/main.tex`, with its `\ifindustry` switch. `_tools/cv.py` turns it into
+the page at `/cv/` (`_pages/cv.html`, which carries both versions) and, with `--pdf`, compiles the
+academic and industry PDFs into `assets/pdf/`. The deploy workflow runs it on every push, so editing
+the `.tex` is enough.
+
+## For crawlers
+
+`robots.txt` allows everything and points to the sitemap. After each build, `_tools/llms.py` writes
+`/llms.txt`, a short index, and `/llms-full.txt`, the text of every page without the layout; every
+page links to the latter, and the home and CV pages describe their author in schema.org terms.
