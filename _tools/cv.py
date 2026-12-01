@@ -464,7 +464,7 @@ nav_order: 4
 <main class="folio cv" id="main" data-show="academic">
   <div class="pair cv-head">
     <div class="page-title">
-      <h1>Curriculum vitae</h1>
+      <h1>Curriculum vitæ</h1>
       <p class="cv-contact">
       @CONTACT@
       </p>
