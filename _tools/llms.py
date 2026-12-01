@@ -352,9 +352,12 @@ def main():
         f"- [CV, academic edition (PDF)]({SITE}/assets/pdf/cv.pdf)\n"
         f"- [CV, industry edition (PDF)]({SITE}/assets/pdf/cv-industry.pdf)"
     )
-    with open(os.path.join(site, "llms.txt"), "w", encoding="utf-8") as f:
-        f.write("\n\n".join(lines).strip() + "\n")
-    print("wrote llms.txt and llms-full.txt for", len(order), "pages")
+    index = "\n\n".join(lines).strip() + "\n"
+    # llm.txt, without the s, is a common guess; it serves the same index
+    for name in ("llms.txt", "llm.txt"):
+        with open(os.path.join(site, name), "w", encoding="utf-8") as f:
+            f.write(index)
+    print("wrote llms.txt, llm.txt and llms-full.txt for", len(order), "pages")
 
 
 if __name__ == "__main__":
