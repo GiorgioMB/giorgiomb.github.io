@@ -3,7 +3,7 @@
 .demo-head h1{font:400 clamp(2.1rem,2.2vw + 1.3rem,3rem)/1.1 var(--serif);letter-spacing:-.01em}
 .demo-head .problem,.demo-head .lede{margin-top:1rem;font-size:1.2rem;line-height:1.5}
 .demo-fig{margin:0}
-.demo-fig svg{display:block;width:100%;height:auto;aspect-ratio:1}
+.demo-fig svg{display:block;width:100%;height:auto}
 .math{white-space:nowrap}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace}

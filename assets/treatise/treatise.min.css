@@ -122,7 +122,7 @@ pre.bib{margin:.7rem 0 0;padding:0;font:400 .8rem/1.5 ui-monospace,SFMono-Regula
 .problem h3{margin:0 0 .7rem;font-weight:400;font-size:1.45rem;line-height:1.3}
 .problem p + p{margin-top:.75rem}
 .problem .open{display:inline-block;margin-top:.8rem;font-style:italic}
-.problem figure svg{display:block;width:100%;height:auto;aspect-ratio:1}
+.problem figure svg{display:block;width:100%;height:auto}
 
 /* colophon (footer) */
 .colophon{margin-top:5rem;padding-bottom:3rem;text-align:center;font-size:.9rem;line-height:1.55;font-style:italic;color:var(--gloss)}
@@ -189,7 +189,7 @@ body.gilt{--rubric:#B8892B}
 .frontis{margin-top:2.6rem}
 .frontis .plate-frame{width:min(24rem,100%);height:auto;aspect-ratio:1;transition:none}
 .frontis .gloss{align-self:end;padding-bottom:1.2rem}
-.problem figcaption,.demo-fig figcaption{text-align:center;font-size:.95rem}
+.problem figcaption,.demo-fig figcaption{margin-top:.5rem;text-align:left;font-size:.95rem}
 .problem figcaption .tav,.demo-fig figcaption .tav{margin-right:0}
 div.prop + div.prop{margin-top:2.1rem}
 .gloss .lead{font-style:normal;color:var(--ink)}
