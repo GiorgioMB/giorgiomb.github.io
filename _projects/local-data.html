@@ -1,0 +1,96 @@
+---
+layout: treatise
+title: What an edge’s local data can tell
+description: The Ollivier–Ricci curvature an edge can have, given only the lists a fast bound reads, against the TQ bound and the real value, as an interactive demo.
+permalink: /projects/local-data/
+---
+<div class="pair demo-head">
+  <div>
+    <h1>What an edge’s local data can tell</h1>
+    <p class="problem"><span class="runin">Problem.</span> To bound the Ollivier–Ricci curvature of an edge from its local data alone, and to know how tight any such bound can be.</p>
+  </div>
+  <figure class="demo-fig"><svg class="byrne" viewBox="0 0 200 200" role="img" aria-label="Diagram: an edge in black with a common neighbour, their triangle shaded yellow; two neighbours of one endpoint joined to it in red and two of the other joined in blue; solid lines for what the local data shows, then dashed ones for edges it allows but does not show.">
+        <polygon points="72,112 100,62 128,112" fill="var(--b-yellow)" data-d=".55" data-t=".7" data-spread="up"/>
+        <g stroke="var(--b-red)" stroke-width="5" stroke-linecap="round"><line x1="72" y1="112" x2="30" y2="74" data-d="0" data-t=".5"/><line x1="72" y1="112" x2="36" y2="158" data-d="0" data-t=".5"/></g>
+        <g stroke="var(--b-blue)" stroke-width="5" stroke-linecap="round"><line x1="128" y1="112" x2="170" y2="74" data-d=".15" data-t=".5"/><line x1="128" y1="112" x2="164" y2="158" data-d=".15" data-t=".5"/></g>
+        <g stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><line x1="72" y1="112" x2="128" y2="112" data-d=".3" data-t=".45"/><line x1="72" y1="112" x2="100" y2="62" data-d=".3" data-t=".45"/><line x1="128" y1="112" x2="100" y2="62" data-d=".3" data-t=".45"/><line x1="36" y1="158" x2="100" y2="184" data-d=".45" data-t=".4" stroke-width="3"/></g>
+        <g fill="var(--ink)"><circle cx="72" cy="112" r="5.5" data-d=".95"/><circle cx="128" cy="112" r="5.5" data-d=".95"/><circle cx="100" cy="62" r="4.5" data-d="1.0"/><circle cx="30" cy="74" r="4.5" data-d="1.0"/><circle cx="36" cy="158" r="4.5" data-d="1.0"/><circle cx="170" cy="74" r="4.5" data-d="1.0"/><circle cx="164" cy="158" r="4.5" data-d="1.0"/><circle cx="100" cy="184" r="3.8" data-d="1.05"/></g>
+        <g fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="6 5"><path d="M164 158 L100 184" data-d="1.35"/><path d="M170 74 L164 158" data-d="1.45"/></g>
+      </svg><figcaption><span class="tav">Tav. V</span></figcaption></figure>
+</div>
+<div class="pair">
+  <p>A bound on the Ollivier–Ricci curvature of an edge is cheap when it reads little: the lists of the two endpoints, of the neighbours of the endpoint of lower degree, and of the neighbours the two share, with the degrees found in them. That is the edge’s local data. In <a href="https://arxiv.org/abs/2603.13535">From Proxy to Certificate</a> (Proposition II), Tebe Nigrelli and I ask how much it can tell. The answer is an interval, the attainable range: every graph with the same local data has its curvature in it, and both ends are reached, so no bound that reads only this data can be narrower. The triangle-quadrangle bound, TQ, reads the same lists in one pass and always contains the range.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>Choose an edge, then add edges that the data allows but does not show, and watch the curvature move inside the range.</p>
+  <aside class="gloss"></aside>
+</div>
+
+<div id="local-data" class="demo" data-src="/assets/json/local-data/">
+  <div class="controls">
+    <fieldset>
+      <legend>Graph</legend>
+      <div class="seg">
+        <input type="radio" id="ld-karate" name="ld-graph" value="karate" checked><label for="ld-karate">Karate club</label>
+        <input type="radio" id="ld-rgg" name="ld-graph" value="rgg-d8-s0"><label for="ld-rgg">Random geometric</label>
+      </div>
+    </fieldset>
+    <button type="button" class="action ld-random">Pick another edge</button>
+  </div>
+  <div class="ld-graph"></div>
+  <p class="mc-legend">
+    <span class="mc-dot mc-dot-send">neighbour of the lower-degree end only, list read</span>
+    <span class="mc-dot mc-dot-recv">neighbour of the other end only, list not read</span>
+    <span class="mc-dot mc-dot-c">neighbour of both</span>
+    <span class="mc-dot mc-dot-z">other neighbour of a red vertex</span>
+    <span class="mc-key mc-key-d2">edge the data allows</span>
+  </p>
+  <div class="ld-ways" role="group" aria-label="Completion">
+    <button type="button" data-way="none" aria-pressed="true">Add no edge</button>
+    <button type="button" data-way="best" aria-pressed="false">Add the edges that raise it most</button>
+    <button type="button" data-way="real" aria-pressed="false">Show the graph as it is</button>
+  </div>
+  <div class="ld-line"></div>
+  <p class="mc-legend">
+    <span class="mc-key mc-key-faint">TQ bound</span>
+    <span class="mc-key mc-key-range">attainable range</span>
+    <span class="mc-dot mc-dot-send">this completion</span>
+    <span class="mc-key mc-key-true">the graph itself</span>
+  </p>
+  <div class="readout ld-readout"></div>
+  <div class="ld-stats"></div>
+  <p class="sr-only ld-live" aria-live="polite"></p>
+  <p class="status ld-status"></p>
+</div>
+<script src="/assets/js/mincut-core.js"></script>
+<script src="/assets/js/local-core.js"></script>
+<script src="/assets/js/local-demo.js"></script>
+
+<h2>What you are seeing</h2>
+<div class="pair">
+  <p>The upper figure is the chosen edge and what its local data contains. Red vertices are neighbours of the endpoint of lower degree only, and their lists are read; blue vertices are neighbours of the other endpoint only, and their lists are not; yellow vertices are neighbours of both. Hollow points are the other neighbours of the red vertices. The solid lines are the edges the data contains.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>A red and a blue vertex are at distance 2 if some vertex is next to both, and at distance 3 otherwise, and the curvature depends on which. When the data cannot tell, the pair is open. Each dashed line is an edge that would put an open pair at distance 2: it joins a blue vertex to a hollow point or to another blue vertex. The data allows it because the degrees it gives leave some edges of those vertices unexplained, and the number by a vertex is how many it still has free.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>Every choice of dashed lines is a graph with the same local data. Adding none leaves every open pair at distance 3 and gives the lowest curvature the data allows; the best choice gives the highest. Between them is the attainable range, in yellow in the lower figure, inside the TQ bound in grey. The red dot is the curvature of the graph on the page, the blue mark that of the real graph.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>When the range lies on one side of 0, the local data settles the sign of the curvature, and a bound such as TQ can answer without solving a transport problem. When it straddles 0, no such bound can, and the edge has to go to a solver. The paper’s screen-then-solve works this way: it answers what the bound settles and solves only the rest.</p>
+  <aside class="gloss"></aside>
+</div>
+
+<h2>How it is computed</h2>
+<div class="pair">
+  <p>The curvature of each completion is computed in your browser by one minimum cut, as in the <a href="/projects/min-cut/">min-cut demo</a>, from the distances that completion gives. The upper end of each range, the edges that attain it, and the TQ bound were computed in advance with the paper’s <a href="https://github.com/GiorgioMB/Curvature-Transfer-Code">code</a> and <a href="https://github.com/GiorgioMB/orcut">orcut</a>. On every edge of both graphs, the curvatures computed here agree with them, and the real graph’s with orcut’s exact value.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>The karate club is <a href="https://www.jstor.org/stable/3629752">Zachary’s</a>, 34 members and 78 friendships. The random geometric graph is the largest component of 800 random points in the unit square at expected degree 8, the same graph as in the min-cut demo, shown at a fixed scale around the chosen edge.</p>
+  <aside class="gloss"></aside>
+</div>
