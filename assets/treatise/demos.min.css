@@ -159,7 +159,6 @@ code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace}
 .demo .ld-vlabel-end{fill:var(--ink);font-weight:500}
 .demo .ld-free{fill:var(--ink);font-size:12px;font-style:italic;pointer-events:none}
 .demo .ld-free-none{fill:var(--faint)}
-.demo .ld-ways{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:1.1rem 0 .3rem}
 .demo .ld-ways button{all:unset;cursor:pointer;color:var(--gloss);border-bottom:1.5px solid transparent;padding:.05rem 0}
 .demo .ld-ways button:hover{color:var(--ink)}
 .demo .ld-ways button[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
@@ -181,3 +180,14 @@ code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace}
 .demo .mc-key-faint::before{border-top:6px solid var(--faint)}
 .demo .mc-key-range::before{border-top:6px solid var(--b-yellow)}
 .demo .mc-key-true::before{border-top:3px solid var(--b-blue);width:.2em}
+.demo .ld-w-pos{fill:none;stroke:var(--b-blue);stroke-width:1.3;stroke-opacity:.75}
+.demo .ld-w-neg{fill:none;stroke:var(--b-red);stroke-width:1.3;stroke-opacity:.75}
+.demo .ld-w-open{fill:none;stroke:var(--b-yellow);stroke-width:3.2}
+.demo .ld-w-last{stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-opacity:.8}
+.demo .ld-w-hover{stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-opacity:.6;pointer-events:none}
+.demo .ld-whole{cursor:pointer}
+.demo fieldset.ld-ways{margin:1.2rem 0 .2rem}
+.demo .ld-ways-row{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+.demo .mc-key-red::before{border-top-color:var(--b-red)}
+.demo .mc-key-blue::before{border-top-color:var(--b-blue)}
+.demo .mc-key-yellow::before{border-top-color:var(--b-yellow)}

@@ -16,7 +16,7 @@
     stats = q(".ld-stats"),
     status = q(".ld-status"),
     live = q(".ld-live");
-  const state = { graph: "karate", G: null, e: -1, L: null, F: new Set(), mode: "none", frame: null, ways: null };
+  const state = { graph: "karate", G: null, e: -1, L: null, F: new Set(), mode: "none", frame: null, whole: null, ways: null, view: "local" };
   const cache = new Map();
   let token = 0,
     pointerType = "mouse";
@@ -64,12 +64,11 @@
     load(key).then(
       (G) => {
         if (mine !== token) return;
-        Object.assign(state, { graph: key, G, frame: null });
+        Object.assign(state, { graph: key, G, frame: null, whole: null });
         const d = DEFAULT[key],
           e = d ? G.edgeIndex.get(Math.min(...d) * G.n + Math.max(...d)) : 0;
         writeStats();
         select(e === undefined ? 0 : e, "none");
-        status.textContent = "Click a dashed line to add that edge, or choose one of the three completions.";
       },
       () => {
         if (mine === token) status.textContent = "This graph couldn’t be loaded. Check your connection and choose it again.";
@@ -78,6 +77,7 @@
   }
 
   function select(e, mode) {
+    state.view = "local";
     state.e = e;
     state.L = LC.local(state.G, e);
     state.ways = LC.completions(state.G, state.L);
@@ -91,10 +91,88 @@
     draw();
   }
 
+  function showWhole() {
+    state.view = "whole";
+    draw();
+  }
+
   function draw() {
+    const whole = state.view === "whole";
+    // what belongs to one view only
+    root.querySelectorAll("[data-view]").forEach((n) => (n.hidden = n.dataset.view !== state.view));
+    if (whole) {
+      drawWhole();
+      readout.textContent = "";
+      html("p", readout, `Each edge is coloured by what its local data says about the sign of its curvature. Click one to see that data.`);
+      status.textContent = "";
+      live.textContent = "The whole graph";
+      return;
+    }
     drawGraph();
     drawLine();
     writeReadout();
+    status.textContent = state.L.cand.size ? "Click a dashed line to add that edge, or choose what to do with every unknown edge at once." : "";
+  }
+
+  // ---- the whole graph: every edge, coloured by what its local data settles ----
+  function wholeFrame(G) {
+    if (state.graph === "karate") return frame(G, []);
+    if (!state.whole) {
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      for (let z = 0; z < G.n; z++) {
+        x0 = Math.min(x0, G.x[z]); x1 = Math.max(x1, G.x[z]);
+        y0 = Math.min(y0, G.y[z]); y1 = Math.max(y1, G.y[z]);
+      }
+      const k = Math.min((GW - 2 * GPAD) / (x1 - x0), (GH - 2 * GPAD) / (y1 - y0));
+      const ox = (GW - k * (x1 - x0)) / 2, oy = (GH - k * (y1 - y0)) / 2;
+      state.whole = { X: (z) => ox + k * (G.x[z] - x0), Y: (z) => GH - (oy + k * (G.y[z] - y0)) };
+    }
+    return state.whole;
+  }
+
+  function drawWhole() {
+    const G = state.G;
+    const { X, Y } = wholeFrame(G);
+    graphBox.textContent = "";
+    const svg = el("svg", { viewBox: `0 0 ${GW} ${GH}`, class: "ld-svg ld-whole", role: "img" }, graphBox);
+    el("title", {}, svg, `${NAMES[state.graph]}, every edge coloured by what its local data says about its sign`);
+    const paths = { neg: "", pos: "", open: "" };
+    for (let e = 0; e < G.m; e++) {
+      const [rl, ru] = G.range[e];
+      const c = ru < 0 ? "neg" : rl >= 0 ? "pos" : "open";
+      paths[c] += `M${X(G.u[e]).toFixed(1)} ${Y(G.u[e]).toFixed(1)}L${X(G.v[e]).toFixed(1)} ${Y(G.v[e]).toFixed(1)}`;
+    }
+    if (state.e >= 0) el("line", { x1: X(G.u[state.e]), y1: Y(G.u[state.e]), x2: X(G.v[state.e]), y2: Y(G.v[state.e]), class: "ld-w-last" }, svg);
+    el("path", { d: paths.pos, class: "ld-w-pos" }, svg);
+    el("path", { d: paths.neg, class: "ld-w-neg" }, svg);
+    el("path", { d: paths.open, class: "ld-w-open" }, svg);
+    const hover = el("line", { class: "ld-w-hover", x1: 0, y1: 0, x2: 0, y2: 0, visibility: "hidden" }, svg);
+    const nearest = (cx, cy, tol) => {
+      const rect = svg.getBoundingClientRect(), k = GW / rect.width;
+      const px = (cx - rect.left) * k, py = (cy - rect.top) * k;
+      let best = -1, bd = (tol * k) ** 2;
+      for (let e = 0; e < G.m; e++) {
+        const ax = X(G.u[e]), ay = Y(G.u[e]), dx = X(G.v[e]) - ax, dy = Y(G.v[e]) - ay, l2 = dx * dx + dy * dy;
+        const t = l2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2)) : 0;
+        const ex = ax + t * dx - px, ey = ay + t * dy - py, dd = ex * ex + ey * ey;
+        if (dd < bd) { bd = dd; best = e; }
+      }
+      return best;
+    };
+    svg.addEventListener("pointerdown", (ev) => (pointerType = ev.pointerType || "mouse"));
+    svg.addEventListener("pointermove", (ev) => {
+      if (ev.pointerType && ev.pointerType !== "mouse") return;
+      const e = nearest(ev.clientX, ev.clientY, 8);
+      if (e < 0) return hover.setAttribute("visibility", "hidden");
+      hover.setAttribute("x1", X(G.u[e])); hover.setAttribute("y1", Y(G.u[e]));
+      hover.setAttribute("x2", X(G.v[e])); hover.setAttribute("y2", Y(G.v[e]));
+      hover.setAttribute("visibility", "visible");
+    });
+    svg.addEventListener("pointerleave", () => hover.setAttribute("visibility", "hidden"));
+    svg.addEventListener("click", (ev) => {
+      const e = nearest(ev.clientX, ev.clientY, pointerType === "mouse" ? 8 : 18);
+      if (e >= 0) select(e, "none");
+    });
   }
 
   // ---- the local data ----
@@ -205,7 +283,6 @@
       state.F = F2;
       state.mode = "custom";
       root.querySelectorAll(".ld-ways button").forEach((b) => b.setAttribute("aria-pressed", "false"));
-      status.textContent = "Click a dashed line to add that edge, or choose one of the three completions.";
       draw();
     };
     gc.addEventListener("click", (ev) => {
@@ -292,7 +369,7 @@
     );
     html("p", readout, `Every graph with this local data has a curvature between ${dec(rl)} and ${dec(ru)}, the attainable range; the TQ bound gives ${dec(tl)} to ${dec(tu)}.`);
     const added = state.F.size;
-    const way = { none: "With no edge added", best: "With the edges that raise it most", real: "As the graph really is", custom: `With the ${added} ${added === 1 ? "edge" : "edges"} you added` }[state.mode];
+    const way = { none: "With no unknown edge", best: "With the unknown edges that raise it most", real: "With the real edges", custom: `With the ${added} ${added === 1 ? "edge" : "edges"} you chose` }[state.mode];
     html("p", readout, state.mode === "real" ? `${way}, the curvature is ${dec(now)}.` : `${way}, the curvature is ${dec(now)}; the graph itself has ${dec(kr)}.`, "ld-now-line");
     const settled = rl >= 0 || ru < 0;
     html(
@@ -327,6 +404,7 @@
   // ---- controls ----
   root.querySelectorAll('input[name="ld-graph"]').forEach((input) => input.addEventListener("change", () => input.checked && choose(input.value)));
   root.querySelectorAll(".ld-ways button").forEach((b) => b.addEventListener("click", () => state.L && setMode(b.dataset.way)));
+  q(".ld-wholebtn").addEventListener("click", () => state.G && showWhole());
   q(".ld-random").addEventListener("click", () => {
     if (!state.G) return;
     let e = state.e;
