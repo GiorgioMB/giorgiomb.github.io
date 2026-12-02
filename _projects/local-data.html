@@ -19,11 +19,11 @@ permalink: /projects/local-data/
       </svg><figcaption><span class="tav">Tav. V</span></figcaption></figure>
 </div>
 <div class="pair">
-  <p>A bound on the Ollivier–Ricci curvature of an edge is cheap when it reads little: the lists of the two endpoints, of the neighbours of the endpoint of lower degree, and of the neighbours the two share, with the degrees found in them. That is the edge’s local data. In <a href="https://arxiv.org/abs/2603.13535">From Proxy to Certificate</a> (Proposition II), Tebe Nigrelli and I ask how much it can tell. The answer is an interval, the attainable range: every graph with the same local data has its curvature in it, and both ends are reached, so no bound that reads only this data can be narrower. The triangle-quadrangle bound, TQ, reads the same lists in one pass and always contains the range.</p>
+  <p>A fast bound on the curvature of an edge reads only its local data: the lists of the two endpoints and of the neighbours of the endpoint of lower degree, with the degrees in them. In <a href="https://arxiv.org/abs/2603.13535">From Proxy to Certificate</a> (Proposition II), Tebe Nigrelli and I show that this data confines the curvature to an interval, the attainable range, that no bound from the same data can narrow. The TQ bound, computed from it in one pass, always contains the range.</p>
   <aside class="gloss"></aside>
 </div>
 <div class="pair">
-  <p>Choose an edge, then add edges that the data allows but does not show, and watch the curvature move inside the range.</p>
+  <p>Read the rest, the lists of the other endpoint’s neighbours, and the data holds every input of <a href="https://arxiv.org/abs/2611.32528">The Min-Cut Formulation of Ollivier–Ricci Curvature</a> (Proposition I), which gives the curvature exactly; its <a href="/projects/min-cut/">demo</a> shows how.</p>
   <aside class="gloss"></aside>
 </div>
 
@@ -36,23 +36,32 @@ permalink: /projects/local-data/
         <input type="radio" id="ld-rgg" name="ld-graph" value="rgg-d8-s0"><label for="ld-rgg">Random geometric</label>
       </div>
     </fieldset>
+    <button type="button" class="action ld-wholebtn" data-view="local">See the whole graph</button>
     <button type="button" class="action ld-random">Pick another edge</button>
   </div>
   <div class="ld-graph"></div>
-  <p class="mc-legend">
+  <p class="mc-legend" data-view="whole" hidden>
+    <span class="mc-key mc-key-red">curvature negative, whatever the unknown edges</span>
+    <span class="mc-key mc-key-blue">not negative, whatever they are</span>
+    <span class="mc-key mc-key-yellow">the local data cannot tell</span>
+  </p>
+  <p class="mc-legend" data-view="local">
     <span class="mc-dot mc-dot-send">neighbour of the lower-degree end only, list read</span>
     <span class="mc-dot mc-dot-recv">neighbour of the other end only, list not read</span>
     <span class="mc-dot mc-dot-c">neighbour of both</span>
     <span class="mc-dot mc-dot-z">other neighbour of a red vertex</span>
     <span class="mc-key mc-key-d2">edge the data allows</span>
   </p>
-  <div class="ld-ways" role="group" aria-label="Completion">
-    <button type="button" data-way="none" aria-pressed="true">Add no edge</button>
-    <button type="button" data-way="best" aria-pressed="false">Add the edges that raise it most</button>
-    <button type="button" data-way="real" aria-pressed="false">Show the graph as it is</button>
-  </div>
-  <div class="ld-line"></div>
-  <p class="mc-legend">
+  <fieldset class="ld-ways" data-view="local">
+    <legend>Unknown edges</legend>
+    <div class="ld-ways-row">
+      <button type="button" data-way="none" aria-pressed="true">none</button>
+      <button type="button" data-way="best" aria-pressed="false">the ones that raise the curvature most</button>
+      <button type="button" data-way="real" aria-pressed="false">the real ones</button>
+    </div>
+  </fieldset>
+  <div class="ld-line" data-view="local"></div>
+  <p class="mc-legend" data-view="local">
     <span class="mc-key mc-key-faint">TQ bound</span>
     <span class="mc-key mc-key-range">attainable range</span>
     <span class="mc-dot mc-dot-send">this completion</span>
@@ -69,6 +78,10 @@ permalink: /projects/local-data/
 
 <h2>What you are seeing</h2>
 <div class="pair">
+  <p><i>See the whole graph</i> shows every edge, coloured by what its local data says about the sign of its curvature: red where every graph with that data has it negative, blue where none does, yellow where the data cannot tell. Click an edge to focus on it.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
   <p>The upper figure is the chosen edge and what its local data contains. Red vertices are neighbours of the endpoint of lower degree only, and their lists are read; blue vertices are neighbours of the other endpoint only, and their lists are not; yellow vertices are neighbours of both. Hollow points are the other neighbours of the red vertices. The solid lines are the edges the data contains.</p>
   <aside class="gloss"></aside>
 </div>
@@ -77,7 +90,7 @@ permalink: /projects/local-data/
   <aside class="gloss"></aside>
 </div>
 <div class="pair">
-  <p>Every choice of dashed lines is a graph with the same local data. Adding none leaves every open pair at distance 3 and gives the lowest curvature the data allows; the best choice gives the highest. Between them is the attainable range, in yellow in the lower figure, inside the TQ bound in grey. The red dot is the curvature of the graph on the page, the blue mark that of the real graph.</p>
+  <p>Every choice of dashed lines is a graph with the same local data, and <i>Unknown edges</i> sets them all at once. With none, every open pair stays at distance 3 and the curvature is the lowest the data allows; with the ones that raise it most, it is the highest; with the real ones, it is the edge’s actual curvature. The lowest and the highest bound the attainable range, in yellow in the lower figure, inside the TQ bound in grey. The red dot is the curvature of the graph on the page, the blue mark that of the real graph.</p>
   <aside class="gloss"></aside>
 </div>
 <div class="pair">
