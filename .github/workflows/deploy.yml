@@ -66,6 +66,9 @@ on:
       - "!INSTALL.md"
       - "!README.md"
   workflow_dispatch:
+  schedule:
+    # once a week, so new abstracts on arXiv reach the site without a push
+    - cron: "17 6 * * 1"
 
 permissions:
   contents: write
@@ -99,6 +102,7 @@ jobs:
           sudo apt-get update && sudo apt-get install -y imagemagick
           sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
           pip3 install --upgrade nbconvert
+          python3 _tools/arxiv.py
           python3 _tools/cv.py --pdf
           export JEKYLL_ENV=production
           bundle exec jekyll build
