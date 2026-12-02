@@ -304,3 +304,20 @@ canvas.plate[data-plate="cube"]{cursor:pointer}
   .cv-meta{order:-1;margin:0 0 .15rem;padding:0}
   .cv-chrono-svg{min-width:40rem}
 }
+
+/* 404: the marks under the countdown, and the parachute they open */
+.dare{all:unset;display:flex;align-items:center;gap:3px;width:max-content;margin-top:1.3rem;cursor:pointer}
+.dare span{display:block;width:.5rem;height:.5rem;box-shadow:inset 0 0 0 1px var(--faint)}
+.dare span.on{background:var(--b-red);box-shadow:none}
+.dare span.gap{width:.3rem;box-shadow:none}
+.dare:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.chute{position:fixed;left:1.25rem;bottom:1.25rem;z-index:20;margin:0;padding:1rem 1rem .9rem;background:var(--paper);box-shadow:0 0 0 1px var(--faint);max-width:17rem;cursor:pointer}
+.chute svg{display:block;width:15rem;height:15rem}
+.chute path{stroke:var(--ink);stroke-opacity:.35;stroke-width:.6}
+.chute .g1{fill:var(--b-red)}
+.chute .g0{fill:var(--paper)}
+.chute .vent{fill:var(--paper);stroke:var(--ink);stroke-opacity:.5;stroke-width:.8}
+.chute .spin{transform-origin:130px 130px;animation:chute-spin 120s linear infinite}
+@keyframes chute-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.chute .spin{animation:none}}
+.chute figcaption{margin-top:.6rem;font-size:.85rem;line-height:1.4;font-style:italic;color:var(--gloss)}
