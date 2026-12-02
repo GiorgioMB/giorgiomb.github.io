@@ -24,3 +24,10 @@ the `.tex` is enough.
 `robots.txt` allows everything and points to the sitemap. After each build, `_tools/llms.py` writes
 `/llms.txt`, a short index, and `/llms-full.txt`, the text of every page without the layout; every
 page links to the latter, and the home and CV pages describe their author in schema.org terms.
+
+## Abstracts
+
+`_tools/arxiv.py` refreshes the abstracts on the publications page (and so on the CV) from arXiv before
+each build, and the deploy also runs once a week. Each abstract records the date of its text in
+`data-as-of`; arXiv's abstract replaces it only when arXiv has a newer version. An abstract written in
+by hand, dated that day, therefore stays until the new version is announced.
