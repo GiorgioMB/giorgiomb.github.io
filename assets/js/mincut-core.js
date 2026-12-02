@@ -4,7 +4,7 @@
 "use strict";
 
 const MinCutCore = (function () {
-  // Graph from the screening-map data files: edge list and positions.
+  // Graph from the data files in assets/json/graphs: edge list and positions.
   function decode(raw) {
     const n = raw.n,
       m = raw.m;

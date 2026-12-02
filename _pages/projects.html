@@ -72,17 +72,18 @@ nav_order: 3
   </article>
   <article class="pair problem" id="tav-5">
     <div>
-      <h3>Certifying Ollivier–Ricci curvature signs</h3>
-      <p><span class="runin">Problem.</span> To decide, for every edge of a graph, whether its Ollivier–Ricci curvature lies below a threshold, while solving as few optimal transport problems as possible.</p>
-      <a class="open" href="/projects/screening-map/">Open the demo</a>
+      <h3>What an edge’s local data can tell</h3>
+      <p><span class="runin">Problem.</span> To bound the Ollivier–Ricci curvature of an edge from its local data alone, and to know how tight any such bound can be.</p>
+      <a class="open" href="/projects/local-data/">Open the demo</a>
     </div>
     <figure>
-      <svg class="byrne euclid" data-tav="Tav. V" viewBox="0 0 200 200" role="img" aria-label="Diagram: an edge between two vertices, the triangle they share in yellow, the neighbours of one endpoint in red and of the other in blue.">
-        <polygon points="72,118 128,118 100,66" fill="var(--b-yellow)" data-d=".55" data-t=".8" data-spread="up"/>
-        <g stroke="var(--b-red)" stroke-width="5" stroke-linecap="round"><line x1="72" y1="118" x2="28" y2="78" data-d=".55" data-t=".8"/><line x1="72" y1="118" x2="34" y2="162" data-d=".55" data-t=".8"/><line x1="72" y1="118" x2="100" y2="66" data-d=".55" data-t=".8"/></g>
-        <g stroke="var(--b-blue)" stroke-width="5" stroke-linecap="round"><line x1="128" y1="118" x2="172" y2="80" data-d=".55" data-t=".8"/><line x1="128" y1="118" x2="166" y2="164" data-d=".55" data-t=".8"/><line x1="128" y1="118" x2="100" y2="66" data-d=".55" data-t=".8"/></g>
-        <g stroke="var(--ink)" stroke-width="5.5" stroke-linecap="round"><line x1="100" y1="118" x2="72" y2="118" data-d="0" data-t=".5"/><line x1="100" y1="118" x2="128" y2="118" data-d="0" data-t=".5"/></g>
-        <g fill="var(--ink)"><circle cx="72" cy="118" r="5.5" data-d=".42"/><circle cx="128" cy="118" r="5.5" data-d=".42"/><circle cx="100" cy="66" r="4.2" data-d="1.25"/><circle cx="28" cy="78" r="4.2" data-d="1.25"/><circle cx="34" cy="162" r="4.2" data-d="1.25"/><circle cx="172" cy="80" r="4.2" data-d="1.25"/><circle cx="166" cy="164" r="4.2" data-d="1.25"/></g>
+      <svg class="byrne" viewBox="0 0 200 200" role="img" aria-label="Diagram: an edge in black with a common neighbour, their triangle shaded yellow; two neighbours of one endpoint joined to it in red and two of the other joined in blue; solid lines for what the local data shows, then dashed ones for edges it allows but does not show.">
+        <polygon points="72,112 100,62 128,112" fill="var(--b-yellow)" data-d=".55" data-t=".7" data-spread="up"/>
+        <g stroke="var(--b-red)" stroke-width="5" stroke-linecap="round"><line x1="72" y1="112" x2="30" y2="74" data-d="0" data-t=".5"/><line x1="72" y1="112" x2="36" y2="158" data-d="0" data-t=".5"/></g>
+        <g stroke="var(--b-blue)" stroke-width="5" stroke-linecap="round"><line x1="128" y1="112" x2="170" y2="74" data-d=".15" data-t=".5"/><line x1="128" y1="112" x2="164" y2="158" data-d=".15" data-t=".5"/></g>
+        <g stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><line x1="72" y1="112" x2="128" y2="112" data-d=".3" data-t=".45"/><line x1="72" y1="112" x2="100" y2="62" data-d=".3" data-t=".45"/><line x1="128" y1="112" x2="100" y2="62" data-d=".3" data-t=".45"/><line x1="36" y1="158" x2="100" y2="184" data-d=".45" data-t=".4" stroke-width="3"/></g>
+        <g fill="var(--ink)"><circle cx="72" cy="112" r="5.5" data-d=".95"/><circle cx="128" cy="112" r="5.5" data-d=".95"/><circle cx="100" cy="62" r="4.5" data-d="1.0"/><circle cx="30" cy="74" r="4.5" data-d="1.0"/><circle cx="36" cy="158" r="4.5" data-d="1.0"/><circle cx="170" cy="74" r="4.5" data-d="1.0"/><circle cx="164" cy="158" r="4.5" data-d="1.0"/><circle cx="100" cy="184" r="3.8" data-d="1.05"/></g>
+        <g fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="6 5"><path d="M164 158 L100 184" data-d="1.35"/><path d="M170 74 L164 158" data-d="1.45"/></g>
       </svg>
     <figcaption><span class="tav">Tav. V</span></figcaption></figure>
   </article>
