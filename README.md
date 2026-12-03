@@ -31,3 +31,10 @@ page links to the latter, and the home and CV pages describe their author in sch
 each build, and the deploy also runs once a week. Each abstract records the date of its text in
 `data-as-of`; arXiv's abstract replaces it only when arXiv has a newer version. An abstract written in
 by hand, dated that day, therefore stays until the new version is announced.
+
+## Plates
+
+Tav. I to V are fixed: the home page, the publications page, the projects page and the two on the CV;
+the 404 has Tav. N. The projects are numbered from Tav. VI in the order they appear on the projects page,
+by `_tools/plates.py`, which the deploy runs before each build. Add, remove or reorder a project on that
+page and the numbers follow.
