@@ -473,7 +473,7 @@ nav_order: 4
     <figure class="cv-plate">
       <div class="plate-frame"><canvas class="plate" data-plate="dodeca" tabindex="0" role="img"
         aria-label="An engraved dodecahedron, twelve pentagonal faces, in the manner of Kepler's plate of the regular solids. Drag it, or use the arrow keys, to turn it."></canvas></div>
-      <figcaption class="gloss"><p><span class="tav">Tav. X</span>The dodecahedron, after <a href="https://en.wikipedia.org/wiki/Johannes_Kepler">Kepler</a>’s <a href="https://en.wikipedia.org/wiki/Harmonices_Mundi"><cite>Harmonices Mundi</cite></a> (1619). Drag to turn it.</p></figcaption>
+      <figcaption class="gloss"><p><span class="tav">Tav. IV</span>The dodecahedron, after <a href="https://en.wikipedia.org/wiki/Johannes_Kepler">Kepler</a>’s <a href="https://en.wikipedia.org/wiki/Harmonices_Mundi"><cite>Harmonices Mundi</cite></a> (1619). Drag to turn it.</p></figcaption>
     </figure>
   </div>
 
@@ -540,7 +540,7 @@ def render(contacts, web, blocks, about_html, assets, papers, projects, today):
     if chrono:
         figure = (
             '  <figure class="cv-chrono">\n    <div class="cv-chrono-scroll">' + chrono + "</div>\n"
-            '    <figcaption class="gloss"><p><span class="tav">Tav. XI</span>The years so far, drawn from the dates below: '
+            '    <figcaption class="gloss"><p><span class="tav">Tav. V</span>The years so far, drawn from the dates below: '
             "study in blue, research and work in red, and in yellow what is still to come. Each bar leads to its entry.</p></figcaption>\n  </figure>\n"
         )
     desc = "CV of Giorgio Micaletto, PhD student in Statistics at the University of Chicago: education, publications, research experience, projects, awards and skills, in an academic and an industry edition."
