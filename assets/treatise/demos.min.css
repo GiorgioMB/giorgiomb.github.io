@@ -45,9 +45,9 @@ code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace}
 .demo .status{margin:0;font-size:.85rem;font-style:italic;color:var(--gloss)}
 
 /* ---------- Charts. Blue: true value; red: reported or estimated; yellow: the gap ---------- */
-.demo .bd-grid,.demo .od-grid{stroke:var(--faint);stroke-width:1}
-.demo .bd-tick,.demo .od-tick{fill:var(--gloss);font-size:12px;font-variant-numeric:lining-nums tabular-nums}
-.demo .bd-axis,.demo .od-axis{fill:var(--gloss);font-size:12.5px;font-style:italic}
+.demo .bd-grid{stroke:var(--faint);stroke-width:1}
+.demo .bd-tick{fill:var(--gloss);font-size:12px;font-variant-numeric:lining-nums tabular-nums}
+.demo .bd-axis{fill:var(--gloss);font-size:12.5px;font-style:italic}
 
 .demo .bd-unreachable{fill:color-mix(in srgb,var(--b-yellow) 24%,transparent)}
 .demo .bd-note{fill:var(--gloss);font-size:12px;font-style:italic}
@@ -64,20 +64,6 @@ code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace}
 .demo .bd-series-label.bd-reported{fill:var(--b-red)}
 .demo .bd-series-label.bd-actual{fill:var(--b-blue)}
 
-.demo .od-band{fill:var(--b-yellow);fill-opacity:.38}
-.demo .od-band-plain{fill:var(--gloss);fill-opacity:.14}
-.demo .od-est{fill:none;stroke:var(--b-red);stroke-width:2}
-.demo .od-truth{stroke:var(--b-blue);stroke-width:2.2}
-.demo .od-truth-label{fill:var(--b-blue);font-size:12.5px;font-weight:500}
-.demo .od-plain-label{fill:var(--gloss);font-size:12px;font-style:italic}
-.demo .od-sliders{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.7rem 2.2rem;margin-bottom:1.1rem}
-.demo .od-slider{display:grid;grid-template-columns:1fr auto;align-items:baseline}
-.demo .od-slider label{font-size:.9rem;font-style:italic;color:var(--gloss)}
-.demo .od-slider output{font-size:.9rem;font-variant-numeric:lining-nums tabular-nums}
-.demo .od-slider input{grid-column:1 / -1}
-.demo .od-numbers{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.7rem 2.2rem;margin:1.1rem 0 0}
-.demo .od-numbers dt{font-size:.85rem;font-style:italic;color:var(--gloss)}
-.demo .od-numbers dd{margin:0;font-variant-numeric:lining-nums tabular-nums}
 
 @media (max-width: 56rem){
   .demo-fig{max-width:12rem;margin-top:1.4rem}
