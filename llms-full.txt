@@ -1,0 +1,425 @@
+# Giorgio Micaletto: the full text of giorgiomb.github.io
+
+This file is the text of every page of https://giorgiomb.github.io, in reading order and without the layout. It is generated from the pages each time the site is built.
+
+## Giorgio Micaletto
+
+URL: https://giorgiomb.github.io/
+
+PhD student in Statistics at the University of Chicago
+
+Much of my work asks when an answer can be checked instead of trusted. Before Chicago, I did my bachelor’s at [Bocconi University](https://www.unibocconi.it/) (2022–2025) and spent the summer of 2024 at Aalto University working with [Aki Vehtari](https://users.aalto.fi/~ave/), as an intern in the [AScI International Summer Research Programme](https://www.aalto.fi/en/aalto-university-science-institute-asci/aalto-university-science-institute-international-summer-research-programme). I stayed on as a remote visiting research fellow through December 2026.
+
+Note: AScI: Aalto University Science Institute.
+
+### News
+
+- November 2026: Posted [The Min-Cut Formulation of Ollivier–Ricci Curvature](https://arxiv.org/abs/2611.32528) to arXiv, with an [interactive demo](https://giorgiomb.github.io/projects/min-cut/).
+
+- November 2026: Posted [From Proxy to Certificate](https://arxiv.org/abs/2603.13535), with Tebe Nigrelli, to arXiv. It substantially revises Scalable Graph Curvature.
+
+- October 2026: [Scalable Graph Curvature](https://neurips.cc/virtual/2026/loc/paris/159361) was accepted at the NeurIPS 2026 workshop *Bridging Optimal Transport, Learning and Structured Data: Toward Geometric Distributional Learning*, held in Paris.
+
+- September 2025: Started the PhD in Statistics at the University of Chicago.
+
+- August 2025: Posted [Bridge Sampling Diagnostics](https://arxiv.org/abs/2508.14487), with Aki Vehtari, to arXiv.
+
+### Postulates (research positions)
+
+An estimate without a measure of its error is incomplete, and that measure should itself show when it can be relied upon, without needing an error bar of its own.
+
+Note: E.g. the Monte Carlo standard error is reliable only below 0.3, and near its ceiling it provides no information beyond saturation. [See the demo](https://giorgiomb.github.io/projects/bridge-sampling/).
+
+Data admit a learnable representation that can stand in for a data-generating process one would otherwise have to specify. Only some data, such as many medical measurements, lie on a low-dimensional manifold of bounded curvature and positive reach. For most data, the representation has more directions than the data have coordinates, and each observation is composed of a few of them, so the data occupy something closer to a union of cones than to a manifold.
+
+Note: On more features than dimensions, see [Elhage and others (2022)](https://arxiv.org/abs/2209.10652).
+
+Reader attention is finite, so a result should be easy to verify without being burdensome to read. I therefore formally verify a paper’s main results, where current tools permit, and only those: formalising an immediate corollary costs effort and serves no reader.
+
+Note: The Lean proof of [Proposition II](https://giorgiomb.github.io/publications/) is an example.
+
+### Conjectures (open problems)
+
+A graph has a natural tangent space at each vertex and each edge, and a curvature operator on it that plays the part Ricci curvature plays on a manifold.
+
+Status. Consistency and convergence are in the works; optimality is not, yet.
+
+Note: The tangent space is spanned by increments along the half-edges, and the operator is the curvature term of a discrete Bochner formula. At a vertex it recovers the curvature matrix of [Cushing, Kamtue, Liu and Peyerimhoff (2022)](https://arxiv.org/abs/2102.08687).
+
+Bootstrap error bars for deep networks measure the wrong thing. The bootstrap treats each network retrained on a resample as a fresh draw of one estimator, but each retraining settles in a different minimum, so the spread mixes the noise in the data with the randomness of training. Methods built the same way inherit the problem.
+
+Status. Open.
+
+### Errata (views I have revised)
+
+I used to think that if data lie on a manifold, geometric methods are the natural way to study them. I still think data have structure, but it is rarely a manifold tame enough to estimate. Curvature is the clearest case: estimated from a point cloud it is noisy, and the sample has to be far denser than real data usually are before the estimate means anything.
+
+Note: Some notions only work once they are heavily modified: Ollivier curvature of random geometric graphs converges to Ricci curvature only after it is generalised to mesoscopic neighbourhoods ([van der Hoorn and others, 2020](https://arxiv.org/abs/2008.01209)).
+
+I thought Ollivier–Ricci curvature would be easy to bound by Balanced Forman curvature, since a cruder rule already holds: on an edge whose endpoints have degrees *d_i* and *d_j* and which lies on *T* triangles, it sits between −2 + 3T/max(d_i, d_j) and T/max(d_i, d_j), a loosened form of the bound of [Jost and Liu](https://arxiv.org/abs/1103.4037). Balanced Forman also counts the 4-cycles through the edge, and turning it into a two-sided bound took [a paper](https://arxiv.org/abs/2603.13535).
+
+### Correspondence (contact)
+
+The fastest way to reach me is e-mail, at gmicaletto@uchicago.edu. I am also on [Google Scholar](https://scholar.google.com/citations?user=Wlw7t8wAAAAJ), [GitHub](https://github.com/GiorgioMB) and [LinkedIn](https://www.linkedin.com/in/giorgio-micaletto). My [CV](https://giorgiomb.github.io/cv/) has the rest, in an academic and an industry edition.
+
+## Curriculum vitæ
+
+URL: https://giorgiomb.github.io/cv/
+
+Contact: gmicaletto@uchicago.edu, [LinkedIn](https://www.linkedin.com/in/giorgio-micaletto/), [GitHub](https://github.com/GiorgioMB), [Google Scholar](https://scholar.google.com/citations?user=Wlw7t8wAAAAJ).
+
+The record in full; the papers and their demos are on the [publications](https://giorgiomb.github.io/publications/) and [projects](https://giorgiomb.github.io/projects/) pages.
+
+PDF: [academic edition](https://giorgiomb.github.io/assets/pdf/cv.pdf), [industry edition](https://giorgiomb.github.io/assets/pdf/cv-industry.pdf).
+
+Editions. The academic edition includes coursework and service; the industry edition swaps them for a simulated-annealing project and a trading competition. The PDF follows the edition you choose.
+
+### Education
+
+#### University of Chicago, Chicago, IL
+
+*PhD in Statistics*; Sep 2025 – Jun 2030 (expected)
+
+- **Research Interests:** Bayesian inference and computation, Monte Carlo methods, geometric methods in statistics
+- **Relevant Coursework:** Measure-Theoretic Probability, Mathematical Statistics, Numerical Linear Algebra; this quarter: Brownian Motion and Stochastic Calculus, Asymptotics in Time Series and Stochastic Approximation
+
+My two papers from Chicago so far are on the Ollivier–Ricci curvature of graphs: [one](https://giorgiomb.github.io/publications/#prop-1) computes it exactly with a minimum cut, and [the other](https://giorgiomb.github.io/publications/#prop-2) bounds it from Balanced Forman curvature. Both have demos, on the [min-cut](https://giorgiomb.github.io/projects/min-cut/) and [local-data](https://giorgiomb.github.io/projects/local-data/) pages.
+
+#### Bocconi University, Milan, IT
+
+*BSc in Economics, Management and Computer Science*; Sep 2022 – Jun 2025
+
+*Exchange Student, Department of Mathematics, University of Washington*; Jan 2025 – Mar 2025
+
+- **Thesis:** *Ricci Curvature, Flow and Graph Convolutional Networks: A Differential-Geometric Framework* (advisor: [Prof. Elia Bruè](https://dec.unibocconi.eu/people/elia-brue#field_person_teachings))
+- **Relevant Coursework:** Information Geometry, Stochastic Processes (Bocconi); Advanced Probability, PDEs (UW) (academic edition only)
+
+I presented the thesis at the thesis fair listed under the awards; the [slides](https://github.com/GiorgioMB/UniversityProjects/blob/main/Course%20Related%20Projects/Thesis/Thesis%20Presentation.pdf) are online.
+
+### Publications & Preprints
+
+[The Min-Cut Formulation of Ollivier-Ricci Curvature](https://arxiv.org/abs/2611.32528). Micaletto, G. Exact curvature from one minimum cut per edge, 441× faster than GraphRicciCurvature. (2026, [Proposition I](https://giorgiomb.github.io/publications/#prop-1))
+
+For any one-step random walk, Ollivier–Ricci curvature comes from one minimum cut, with no distance matrix and no linear program.
+
+Links: [Code](https://github.com/GiorgioMB/orcut), [Package](https://pypi.org/project/faster-or-curvature/), [Demo](https://giorgiomb.github.io/projects/min-cut/).
+
+Abstract: Computing Ollivier-Ricci curvature normally requires a local distance matrix and a linear program per edge, prompting workarounds based on entropic regularization or combinatorial proxies. We show that exact curvature needs neither. For any one-step measures, the Kantorovich dual has an integral three-level optimum, reducing each edge to one minimum s-t cut on a distance-free network linear in the read adjacency lists. This solves instances requiring quadratically many distance queries in linear time, while a converse reduction shows that no exact algorithm can beat bipartite matching. Our solver is a median 6 times (up to 506 times) faster than distance construction plus POT’s C++ simplex, 441 times faster than GraphRicciCurvature, and 23 times faster than graph min-cost flow. The whole-graph times of POT are estimated from a degree-stratified sample of edges, with every edge whose local distance matrix would exceed 5 · 10⁷ entries counted at zero time, so up to sampling error they are lower bounds. Even given the distances, Sinkhorn iterations at GraphRicciCurvature’s regularization are a median 12 times slower, and combinatorial proxies alter edge rankings, missing the bulk of the most negatively curved ones.
+
+[From Proxy to Certificate: Two-Sided Ollivier–Ricci Bounds from Balanced Forman Curvature](https://arxiv.org/abs/2603.13535). Micaletto, G. & Nigrelli, T. NeurIPS Workshop on Geometric Distributional Deep Learning. Main results checked in Lean 4. (2026, [Proposition II](https://giorgiomb.github.io/publications/#prop-2))
+
+The Balanced Forman curvature of an edge certifies a two-sided interval for its lazy Ollivier–Ricci curvature, without solving any optimal transport problem.
+
+Links: [Code](https://github.com/GiorgioMB/Curvature-Transfer-Code), [Lean proof](https://github.com/GiorgioMB/BF-OR-Lean), [Poster](https://giorgiomb.github.io/assets/pdf/scalable-graph-curvature-poster.pdf), [Demo](https://giorgiomb.github.io/projects/local-data/).
+
+Abstract: Balanced Forman (BF) curvature is used in graph learning as a cheap stand-in for Ollivier-Ricci (OR) curvature, yet it does not lower-bound OR curvature. We show that the BF value of an edge certifies a two-sided interval for its lazy OR curvature without solving any optimal transport problem, that BF coincides with a quadrangle-augmented Jost-Liu (JL) bound with its positive parts removed, and that when the 2-hop neighborhood is available, the interval can be sharpened at a cost of O(*d*_{max}^{2.5}) per edge. On 23 benchmark graphs, our quadrangle-augmented bound is tighter than the bounds of JL and Tian-Lubberts-Weber (TLW) on 13.8-100% of the edges and reduces their mean gap to the exact curvature by a median of 31.2%; intersected with the bounds of TLW, the intervals settle the curvature sign of more than half of the edges on 21 of the 23 graphs. On 15 real networks with up to 1,049,866 edges, a certify-then-solve procedure answers sign queries exactly while solving a median of 5.9 times fewer transport problems, for median speedups of 2× over exact evaluation, measured against a min-cut solver that is itself about two orders of magnitude faster than the widely used GraphRicciCurvature. The main results are machine-checked in Lean 4.
+
+[Bridge Sampling Diagnostics](https://arxiv.org/abs/2508.14487). Micaletto, G. & [Vehtari, A.](https://users.aalto.fi/~ave/index.html) Resubmitted to The American Statistician. (2025, [Proposition III](https://giorgiomb.github.io/publications/#prop-3))
+
+However wrong a bridge sampling estimate is, the Monte Carlo standard error it reports can never exceed √(log 3) ≈ 1.05. Near that ceiling, the error bar stops measuring the error and only says that the estimator has saturated.
+
+Links: [Code](https://github.com/GiorgioMB/bridgesampling_paper_code), [Demo](https://giorgiomb.github.io/projects/bridge-sampling/).
+
+Abstract: In Bayesian statistics, the marginal likelihood is used for model selection and averaging, yet it is often challenging to compute accurately for complex models. Approaches such as bridge sampling, while effective, suffer from high variance when the proposal distribution overlaps poorly with the target posterior. To quantify this variance, we present a closed-form Monte Carlo standard error (MCSE) estimator for bridge sampling, extending classical variance approximations with a multi-chain effective-sample-size correction for autocorrelated MCMC draws and an exact log-scale variance. We show that the MCSE estimate itself is structurally capped at about 1.05, so values near this cap signal saturation rather than precision, and our calibration experiments show that the MCSE can be trusted when it is below 0.3. Furthermore, we introduce a hybrid score-matching proposal that regularizes the sample covariance using the local posterior geometry, significantly improving the stability of the estimator, and we demonstrate the efficacy of these methods using increasingly difficult simulated posteriors and real posteriors from the posteriordb database.
+
+### Research & Applied Experience
+
+#### Aalto University, Helsinki, FI
+
+*Visiting Research Fellow – Department of Computer Science* (remote; PI: [Prof. Aki Vehtari](https://users.aalto.fi/~ave/index.html)); Sep 2024 – Present
+
+- Led the revise-and-resubmit of *[Bridge Sampling Diagnostics](https://giorgiomb.github.io/publications/#prop-3)*: showed the Monte Carlo standard error (MCSE) saturates near 1.05, and validated a 0.3 trust threshold on 41 real posteriors and simulations (95% intervals cover 93–98% below it)
+- Designed a hybrid score-matching proposal (affine-invariant midpoint of the sample and score-based covariances) that cut RMSE by 23× to over 1000× on the posteriors where the standard proposal was miscalibrated
+- Implemented the MCSE in the [bridgesampling](https://github.com/quentingronau/bridgesampling/commits?author=GiorgioMB) R package (merged, CRAN release pending); hybrid proposal in open PRs
+
+The ceiling is Proposition III on the [publications page](https://giorgiomb.github.io/publications/#prop-3), and the [bridge sampling demo](https://giorgiomb.github.io/projects/bridge-sampling/) shows it on a posterior whose answer is known: the reported error stops growing while the real one does not.
+
+*Research Intern – Department of Computer Science*; Jun 2024 – Aug 2024
+
+- Developed a closed-form MCSE for bridge-sampling evidence estimates (multi-chain ESS correction, exact log-scale variance)
+- Contributed to [priorsense](https://github.com/n-kall/priorsense) by automating log-prior evaluation for rstanarm models
+
+That estimator is the one *[Bridge Sampling Diagnostics](https://giorgiomb.github.io/publications/#prop-3)* presents, and it is now merged into the bridgesampling R package.
+
+#### Accenture, Milan, IT
+
+*Research Intern – Data Science and Artificial Intelligence*; Jun 2025 – Sep 2025
+
+- Used a vision LLM to recover the section structure of 13k scanned PDF pages for a retrieval assistant
+
+#### Bocconi University, Milan, IT
+
+*Research Intern – Department of Decision Sciences* (PI: [Prof. Omiros Papaspiliopoulos](https://www.unibocconi.it/en/faculty/omiros-papaspiliopoulos)); Mar 2025 – Jun 2025
+
+- Built scrapers tracking seat occupancy on three ticketing platforms, the data for an ML model of theatre ticket sales
+
+*Research Intern – Department of Finance* (PI: [Prof. Marta Zava](https://www.sdabocconi.it/en/faculty-research/faculty-knowledge/marta-zava/)); Oct 2023 – Jun 2024
+
+- Rewrote the team’s motif-counting code for a project predicting VC funding from founder–investor co-funding networks (2M entries; both one-mode projections, with multi-edges), cutting runtime by 82% versus the original code
+
+### Selected Projects
+
+- Oct 2026: [SPORF](https://github.com/GiorgioMB/SPORF_Available/tree/staging) (open source): Maintained fork of this oblique random forest package, proposed upstream ([PR #361](https://github.com/neurodata/SPORF/pull/361)): fixed a data race in the C++ similarity-matrix update, and made it build on Python 3.8–3.14 ([The project on this site](https://giorgiomb.github.io/projects/sporf/))
+
+- Mar 2026: [EY AI & Data Challenge](https://github.com/GiorgioMB/GradProjects/tree/main/EY%20Competition): Semifinalist, top 10 of 953 teams, competing solo. Predicted water quality at South African stations from location and date alone, with 50+ features from satellite imagery, terrain and land use, and spatial cross-validation ([The project on this site](https://giorgiomb.github.io/projects/ey-water-quality/))
+
+- Dec 2023: [Softmax-Biased Simulated Annealing](https://github.com/GiorgioMB/UniversityProjects/blob/main/Course%20Related%20Projects/Computer%20Programming): Proved convergence to the global minima under logarithmic cooling via Hajek’s theorem, though the proposal breaks Boltzmann detailed balance; mapped the basins with zeroth Betti numbers of sublevel sets (industry edition only)
+
+### Awards
+
+- 2026: Travel grant, France Chicago Center, University of Chicago, to present at a NeurIPS workshop in Paris
+
+- 2026: IMC Prosperity 4: top 200 of 18,803 teams after two of five rounds, then withdrew for exams (industry edition only)
+
+- 2025: [Thesis Fair](https://github.com/GiorgioMB/UniversityProjects/blob/main/Course%20Related%20Projects/Thesis/Thesis%20Presentation.pdf) speaker: shortlisted by the program director (top 7%) and voted one of six presenters by students
+
+- 2024–25 season: 1^{st} of 12 finalists, Bocconi internal programming contest; represented Bocconi at [ITACPC](https://itacpc.it/) and [ICPC SWERC](https://swerc.eu/2025/)
+
+- 2024: Best Poster Award (of 120), Aalto Science Institute summer research programme, for *[Bridge Sampling Diagnostics](https://giorgiomb.github.io/publications/#prop-3)*
+
+- 2022–2025: Full-ride merit scholarship, Bocconi University, incl. exchange funding for UW (awarded 2024)
+
+### Academic Service & Leadership
+
+- 2026–present: PhD Student Representative, University of Chicago (academic edition only)
+
+- 2022–2025: Student Council member; class and course representative, Bocconi University (academic edition only)
+
+### Skills
+
+- **Programming:** Python (PyTorch, scikit-learn, XGBoost, pandas, Selenium), R (Stan, rstanarm, package development), SQL
+- **Tools:** Git, Docker, Linux, Slurm, Neo4j, Lean 4, LaTeX; **Languages:** Italian (native), English (fluent)
+
+## Publications
+
+URL: https://giorgiomb.github.io/publications/
+
+### The Min-Cut Formulation of Ollivier–Ricci Curvature
+
+Proposition I. For any one-step random walk, Ollivier–Ricci curvature comes from one minimum cut, with no distance matrix and no linear program.
+
+The Min-Cut Formulation of Ollivier–Ricci Curvature. Giorgio Micaletto. *arXiv:2611.32528*, 2026.
+
+Links: [arXiv](https://arxiv.org/abs/2611.32528), [Code](https://github.com/GiorgioMB/orcut), [Package](https://pypi.org/project/faster-or-curvature/), [Demo](https://giorgiomb.github.io/projects/min-cut/).
+
+Abstract: Computing Ollivier-Ricci curvature normally requires a local distance matrix and a linear program per edge, prompting workarounds based on entropic regularization or combinatorial proxies. We show that exact curvature needs neither. For any one-step measures, the Kantorovich dual has an integral three-level optimum, reducing each edge to one minimum s-t cut on a distance-free network linear in the read adjacency lists. This solves instances requiring quadratically many distance queries in linear time, while a converse reduction shows that no exact algorithm can beat bipartite matching. Our solver is a median 6 times (up to 506 times) faster than distance construction plus POT’s C++ simplex, 441 times faster than GraphRicciCurvature, and 23 times faster than graph min-cost flow. The whole-graph times of POT are estimated from a degree-stratified sample of edges, with every edge whose local distance matrix would exceed 5 · 10⁷ entries counted at zero time, so up to sampling error they are lower bounds. Even given the distances, Sinkhorn iterations at GraphRicciCurvature’s regularization are a median 12 times slower, and combinatorial proxies alter edge rankings, missing the bulk of the most negatively curved ones.
+
+BibTeX:
+```bibtex
+@article{micaletto2026mincut,
+  title   = {The Min-Cut Formulation of {Ollivier-Ricci} Curvature},
+  author  = {Micaletto, Giorgio},
+  journal = {arXiv preprint arXiv:2611.32528},
+  year    = {2026},
+}
+```
+
+Note: Its solver is the one Proposition II measures its speedups against.
+
+### From Proxy to Certificate: Two-Sided Ollivier–Ricci Bounds from Balanced Forman Curvature
+
+Proposition II. The Balanced Forman curvature of an edge certifies a two-sided interval for its lazy Ollivier–Ricci curvature, without solving any optimal transport problem.
+
+From Proxy to Certificate: Two-Sided Ollivier–Ricci Bounds from Balanced Forman Curvature. Giorgio Micaletto and Tebe Nigrelli. *arXiv:2603.13535*, 2026.
+
+Links: [arXiv](https://arxiv.org/abs/2603.13535), [Code](https://github.com/GiorgioMB/Curvature-Transfer-Code), [Lean proof](https://github.com/GiorgioMB/BF-OR-Lean), [Poster](https://giorgiomb.github.io/assets/pdf/scalable-graph-curvature-poster.pdf), [Demo](https://giorgiomb.github.io/projects/local-data/).
+
+Abstract: Balanced Forman (BF) curvature is used in graph learning as a cheap stand-in for Ollivier-Ricci (OR) curvature, yet it does not lower-bound OR curvature. We show that the BF value of an edge certifies a two-sided interval for its lazy OR curvature without solving any optimal transport problem, that BF coincides with a quadrangle-augmented Jost-Liu (JL) bound with its positive parts removed, and that when the 2-hop neighborhood is available, the interval can be sharpened at a cost of O(*d*_{max}^{2.5}) per edge. On 23 benchmark graphs, our quadrangle-augmented bound is tighter than the bounds of JL and Tian-Lubberts-Weber (TLW) on 13.8-100% of the edges and reduces their mean gap to the exact curvature by a median of 31.2%; intersected with the bounds of TLW, the intervals settle the curvature sign of more than half of the edges on 21 of the 23 graphs. On 15 real networks with up to 1,049,866 edges, a certify-then-solve procedure answers sign queries exactly while solving a median of 5.9 times fewer transport problems, for median speedups of 2× over exact evaluation, measured against a min-cut solver that is itself about two orders of magnitude faster than the widely used GraphRicciCurvature. The main results are machine-checked in Lean 4.
+
+BibTeX:
+```bibtex
+@article{micaletto2026scalable,
+  title   = {From Proxy to Certificate: Two-Sided {Ollivier-Ricci} Bounds from Balanced {Forman} Curvature},
+  author  = {Micaletto, Giorgio and Nigrelli, Tebe},
+  journal = {arXiv preprint arXiv:2603.13535},
+  year    = {2026},
+}
+```
+
+Note: An earlier version, Scalable Graph Curvature, was accepted (non-archival) at the NeurIPS 2026 workshop on optimal transport and structured data in Paris.
+
+Note: The main results are formalised in Lean; proofs that would need more than Mathlib provides are not.
+
+### Bridge Sampling Diagnostics
+
+Proposition III. However wrong a bridge sampling estimate is, the Monte Carlo standard error it reports can never exceed √(log 3) ≈ 1.05. Near that ceiling, the error bar stops measuring the error and only says that the estimator has saturated.
+
+Bridge Sampling Diagnostics. Giorgio Micaletto and Aki Vehtari. *arXiv:2508.14487*, 2025.
+
+Links: [arXiv](https://arxiv.org/abs/2508.14487), [Code](https://github.com/GiorgioMB/bridgesampling_paper_code), [Demo](https://giorgiomb.github.io/projects/bridge-sampling/).
+
+Abstract: In Bayesian statistics, the marginal likelihood is used for model selection and averaging, yet it is often challenging to compute accurately for complex models. Approaches such as bridge sampling, while effective, suffer from high variance when the proposal distribution overlaps poorly with the target posterior. To quantify this variance, we present a closed-form Monte Carlo standard error (MCSE) estimator for bridge sampling, extending classical variance approximations with a multi-chain effective-sample-size correction for autocorrelated MCMC draws and an exact log-scale variance. We show that the MCSE estimate itself is structurally capped at about 1.05, so values near this cap signal saturation rather than precision, and our calibration experiments show that the MCSE can be trusted when it is below 0.3. Furthermore, we introduce a hybrid score-matching proposal that regularizes the sample covariance using the local posterior geometry, significantly improving the stability of the estimator, and we demonstrate the efficacy of these methods using increasingly difficult simulated posteriors and real posteriors from the posteriordb database.
+
+BibTeX:
+```bibtex
+@article{micaletto2025bridge,
+  title   = {Bridge Sampling Diagnostics},
+  author  = {Micaletto, Giorgio and Vehtari, Aki},
+  journal = {arXiv preprint arXiv:2508.14487},
+  year    = {2025},
+}
+```
+
+## Projects
+
+URL: https://giorgiomb.github.io/projects/
+
+### To try in your browser
+
+#### Ollivier–Ricci curvature as a minimum cut
+
+Problem. To compute the exact Ollivier–Ricci curvature of an edge without a distance matrix or a linear program.
+
+Open the demo
+
+#### What an edge’s local data can tell
+
+Problem. To bound the Ollivier–Ricci curvature of an edge from its local data alone, and to know how tight any such bound can be.
+
+Open the demo
+
+#### Saturation of the bridge sampling error estimate
+
+Problem. To tell, from its reported Monte Carlo standard error, whether a bridge sampling estimate of the marginal likelihood can be believed.
+
+Open the demo
+
+### To read about
+
+#### SPORF on current Python
+
+A maintained fork of the SPORF random forest package that installs and runs on Python 3.8 to 3.14.
+
+Read the details
+
+#### Water quality prediction from location and date
+
+My solo entry to the 2026 EY AI & Data Challenge, which predicted water quality at South African monitoring stations from location and date alone and reached the semifinal.
+
+Read the details
+
+## Ollivier–Ricci curvature as a minimum cut
+
+URL: https://giorgiomb.github.io/projects/min-cut/
+
+Problem. To compute the exact Ollivier–Ricci curvature of an edge without a distance matrix or a linear program.
+
+Ollivier–Ricci curvature compares the random walks at the two ends of an edge by the cost of moving one onto the other, κ = 1 − W₁, and that cost is usually a linear program over a matrix of graph distances. When both endpoints have degree *d*, the matrix has (d + 1)² entries, and solving the program exactly takes O(d³ log d) time. In [The Min-Cut Formulation of Ollivier–Ricci Curvature](https://arxiv.org/abs/2611.32528) (Proposition I), I show that for any one-step random walk, the dual of that program has an optimum with three levels, so the curvature of an edge is one minimum cut on a network built from adjacency lists alone.
+
+Note: The curvature is due to [Ollivier (2009)](https://doi.org/10.1016/j.jfa.2008.11.001); *W*₁ is the Wasserstein distance for the shortest-path metric.
+
+Note: The O(d³ log d) bound is [Orlin’s (1993)](https://doi.org/10.1287/opre.41.2.338), for transportation problems.
+
+Click an edge of the graph to see its network, its minimum cut and its curvature.
+
+(An interactive demo runs here in the browser: https://giorgiomb.github.io/projects/min-cut/)
+
+### What you are seeing
+
+The upper figure is the graph, with the chosen edge drawn thick. The walks from its two ends spread their mass over the ends’ neighbours. Where both put mass, the common part stays put, and the rest has to move from the red vertices to the blue ones, each drawn in proportion to its share. The lines are an optimal plan for that move: solid between neighbours, dashed between vertices two steps apart, dotted between vertices three apart.
+
+The same cost can be found without a plan, by numbering the vertices. Give each red vertex a potential of 1, 2 or 3 and each blue vertex one of 0, 1 or 2, so that no red vertex sits more than its distance above any blue one. The numbering that makes the red masses times their potentials, minus the blue masses times theirs, as large as possible gives exactly the cost of the best plan. Those are the numbers inside the vertices.
+
+The lower figure finds that numbering with one cut. Each vertex of the upper figure has two nodes in it, one in each band: a red vertex’s nodes ask whether its potential is at least 3 and at least 2, a blue vertex’s whether it is at least 2 and at least 1. An arc means that one yes forces another, so that no pair breaks the distance rule: an adjacent pair needs two arcs, a pair two steps apart one, a pair three apart none. The lines from *s* and to *t* carry the masses, a yes earning a red vertex’s mass and paying a blue one’s, and a minimum cut picks the answers worth the most. Its yes answers are the filled nodes, its arcs are the yellow ones, and its capacity *F* gives the cost, W₁ = 3A − F, where *A* is the mass that moves.
+
+Note: Rows are sorted by potential, so the yes answers gather at the top of each band.
+
+### How it is computed
+
+Everything runs in your browser from the graph’s adjacency lists. The maximum flow is Dinic’s algorithm on integer masses, so every number is an exact fraction.
+
+The karate club is [Zachary’s](https://www.jstor.org/stable/3629752), 34 members and 78 friendships. The random geometric graph is the largest component of 800 random points in the unit square at expected degree 8, shown at a fixed scale around the chosen edge.
+
+## What an edge’s local data can tell
+
+URL: https://giorgiomb.github.io/projects/local-data/
+
+Problem. To bound the Ollivier–Ricci curvature of an edge from its local data alone, and to know how tight any such bound can be.
+
+A fast bound on the curvature of an edge reads only its local data: the lists of the two endpoints and of the neighbours of the endpoint of lower degree, with the degrees in them. In [From Proxy to Certificate](https://arxiv.org/abs/2603.13535) (Proposition II), Tebe Nigrelli and I show that this data confines the curvature to an interval, the attainable range, that no bound from the same data can narrow. The TQ bound, computed from it in one pass, always contains the range.
+
+Read the rest, the lists of the other endpoint’s neighbours, and the data holds every input of [The Min-Cut Formulation of Ollivier–Ricci Curvature](https://arxiv.org/abs/2611.32528) (Proposition I), which gives the curvature exactly; its [demo](https://giorgiomb.github.io/projects/min-cut/) shows how.
+
+(An interactive demo runs here in the browser: https://giorgiomb.github.io/projects/local-data/)
+
+### What you are seeing
+
+*See the whole graph* shows every edge, coloured by what its local data says about the sign of its curvature: red where every graph with that data has it negative, blue where none does, yellow where the data cannot tell. Click an edge to focus on it.
+
+The upper figure is the chosen edge and what its local data contains. Red vertices are neighbours of the endpoint of lower degree only, and their lists are read; blue vertices are neighbours of the other endpoint only, and their lists are not; yellow vertices are neighbours of both. Hollow points are the other neighbours of the red vertices. The solid lines are the edges the data contains.
+
+A red and a blue vertex are at distance 2 if some vertex is next to both, and at distance 3 otherwise, and the curvature depends on which. When the data cannot tell, the pair is open. Each dashed line is an edge that would put an open pair at distance 2: it joins a blue vertex to a hollow point or to another blue vertex. The data allows it because the degrees it gives leave some edges of those vertices unexplained, and the number by a vertex is how many it still has free.
+
+Every choice of dashed lines is a graph with the same local data, and *Unknown edges* sets them all at once. With none, every open pair stays at distance 3 and the curvature is the lowest the data allows; with the ones that raise it most, it is the highest; with the real ones, it is the edge’s actual curvature. The lowest and the highest bound the attainable range, in yellow in the lower figure, inside the TQ bound in grey. The red dot is the curvature of the graph on the page, the blue mark that of the real graph.
+
+When the range lies on one side of 0, the local data settles the sign of the curvature, and a bound such as TQ can answer without solving a transport problem. When it straddles 0, no such bound can, and the edge has to go to a solver. The paper’s screen-then-solve works this way: it answers what the bound settles and solves only the rest.
+
+### How it is computed
+
+The curvature of each completion is computed in your browser by one minimum cut, as in the [min-cut demo](https://giorgiomb.github.io/projects/min-cut/), from the distances that completion gives. The upper end of each range, the edges that attain it, and the TQ bound were computed in advance with the paper’s [code](https://github.com/GiorgioMB/Curvature-Transfer-Code) and [orcut](https://github.com/GiorgioMB/orcut). On every edge of both graphs, the curvatures computed here agree with them, and the real graph’s with orcut’s exact value.
+
+The karate club is [Zachary’s](https://www.jstor.org/stable/3629752), 34 members and 78 friendships. The random geometric graph is the largest component of 800 random points in the unit square at expected degree 8, the same graph as in the min-cut demo, shown at a fixed scale around the chosen edge.
+
+## Saturation of the bridge sampling error estimate
+
+URL: https://giorgiomb.github.io/projects/bridge-sampling/
+
+Problem. To tell, from its reported Monte Carlo standard error, whether a bridge sampling estimate of the marginal likelihood can be believed.
+
+Bridge sampling estimates the marginal likelihood of a Bayesian model and reports a Monte Carlo standard error (MCSE) with it. In [Bridge Sampling Diagnostics](https://arxiv.org/abs/2508.14487) (Proposition III), [Aki Vehtari](https://users.aalto.fi/~ave/) and I show that this error estimate has a ceiling: however badly the estimate fails, the MCSE cannot exceed √(log 3) ≈ 1.05.
+
+The figure runs bridge sampling on a Gaussian posterior whose answer is known, so the error it reports, in red, can be set against the error it makes, in blue. Each point averages 20 runs.
+
+(An interactive demo runs here in the browser: https://giorgiomb.github.io/projects/bridge-sampling/)
+
+### What you are seeing
+
+With the standard proposal, a Gaussian fitted with the sample covariance of the draws, the two lines agree until the sample covariance grows too noisy for the dimension. Then the reported error flattens below the ceiling while the actual error keeps climbing. More draws push the breakdown further out, but slowly. The MCSE does cross 0.3 shortly before it breaks down, which is why the paper recommends trusting it only below that.
+
+The hybrid proposal combines the sample covariance with the inverse covariance of the posterior’s gradients, taking their midpoint in the affine-invariant geometry of covariance matrices. For a Gaussian posterior that midpoint is the true covariance, which is why its lines stay low and together here. Real posteriors are not Gaussian, but across the 41 posteriors in the paper the hybrid proposal kept the actual error within a factor of 1.4 of the reported one.
+
+### How it is computed
+
+The posterior is N(0, Σ), with variances spread from 0.1 to 10 and its normalising constant dropped. Each run draws independent samples, fits the proposal on half of them, and uses the other half, with as many proposal draws, for the estimate. The estimator uses the bridge function of [Meng and Wong (1996)](https://www.jstor.org/stable/24306045), starts from the median log ratio as the [bridgesampling](https://github.com/quentingronau/bridgesampling) R package does, and computes the MCSE with the formula from the paper. Everything runs in your browser.
+
+Note: The code for the paper’s experiments is [on GitHub](https://github.com/GiorgioMB/bridgesampling_paper_code).
+
+## SPORF on current Python
+
+URL: https://giorgiomb.github.io/projects/sporf/
+
+A maintained fork of the SPORF random forest package that installs and runs on Python 3.8 to 3.14.
+
+[SPORF](https://github.com/neurodata/SPORF) is a random forest that splits on sparse random linear combinations of features, where an ordinary forest splits on one feature at a time. Its Python package no longer builds on recent versions of Python and pip, and [my fork](https://github.com/GiorgioMB/SPORF_Available/tree/staging) makes it work again. I started it in May 2024 as a quick fix to get SPORF running on Colab, and brought it up to date properly in October 2026.
+
+Note: Sparse projection oblique randomer forests are due to [Tomita and others](https://arxiv.org/abs/1506.03410).
+
+### What the fork changes
+
+It restores the unsupervised forests, URF and URerF, and fixes a data race in the C++ code that updates their similarity matrix.
+
+It removes an unused Eigen dependency and modernises the build, so the package installs with current pip on Python 3.8 to 3.14.
+
+It makes scikit-learn 1.6 and later recognise the classifier, updates the tests for current scikit-learn, makes the unsupervised forests respect `random_state`, and adds continuous integration.
+
+The changes are proposed upstream in [neurodata/SPORF#361](https://github.com/neurodata/SPORF/pull/361).
+
+## Water quality prediction from location and date
+
+URL: https://giorgiomb.github.io/projects/ey-water-quality/
+
+My solo entry to the 2026 EY AI & Data Challenge, which predicted water quality at South African monitoring stations from location and date alone and reached the semifinal.
+
+The challenge asked for three measures (total alkalinity, electrical conductance and dissolved reactive phosphorus) given only each sample’s coordinates and date. My entry placed in the top 10 of 953 teams.
+
+### Approach
+
+Features. Built at each location and date from public sources: Landsat surface reflectance and spectral indices through the STAC APIs of the Microsoft Planetary Computer, terrain, land cover, surface water, geology, climate and soil properties, and auxiliary chemistry from South Africa’s Department of Water and Sanitation.
+
+Validation. Spatial GroupKFold cross-validation. A nearest-neighbour encoder of nearby chemistry is refit inside each fold, so that no fold sees its neighbours’ targets, and adversarial validation checks for shift between training and test locations.
+
+Note: The figure shows the idea: the land is cut into blocks and each block in turn is held out, so no station is predicted from targets in its own block.
+
+Model. Gradient-boosted trees (XGBoost, LightGBM, CatBoost), extra trees and a per-station LSTM, combined by a ridge meta-learner fit on out-of-fold predictions and averaged over several seeds.
+
+Note: The code is [on GitHub](https://github.com/GiorgioMB/GradProjects/tree/main/EY%20Competition).

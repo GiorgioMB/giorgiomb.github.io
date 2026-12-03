@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Giorgio Micaletto</title>
+<script>try{var t=localStorage.getItem("treatise-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="description" content="Interactive demos and write-ups by Giorgio Micaletto: Ollivier–Ricci curvature as a minimum cut, what an edge’s local data can tell about it, the bridge sampling error ceiling, SPORF and water-quality prediction.">
+<link rel="icon" href="/assets/treatise/favicon.svg?v=5f5688a25d" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/treatise/apple-touch-icon.png">
+<link rel="canonical" href="https://giorgiomb.github.io/projects/">
+<link rel="alternate" type="text/plain" href="https://giorgiomb.github.io/llms-full.txt" title="The whole site as plain text">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects · Giorgio Micaletto">
+<meta property="og:description" content="Interactive demos and write-ups by Giorgio Micaletto: Ollivier–Ricci curvature as a minimum cut, what an edge’s local data can tell about it, the bridge sampling error ceiling, SPORF and water-quality prediction.">
+<meta property="og:url" content="https://giorgiomb.github.io/projects/">
+<meta property="og:image" content="https://giorgiomb.github.io/assets/treatise/og.png?v=1569c403be">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Giorgio Micaletto, PhD student in Statistics at the University of Chicago, beside an engraving of the solid from Dürer’s Melencolia I.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/treatise/treatise.min.css?v=e96f581eff">
+</head>
+<body>
+<header class="page-head">
+  <nav class="running-head" aria-label="Main">
+    <a href="/">About</a>
+    <a href="/publications/">Publications</a>
+    <a href="/projects/" aria-current="page">Projects</a>
+    <a href="/cv/">CV</a>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><svg viewbox="0 0 20 20" aria-hidden="true"><defs><clippath id="tt-half"><path d="M10 2.75A7.25 7.25 0 0 0 10 17.25Z"></path></clippath></defs><g clip-path="url(#tt-half)" stroke="currentColor" stroke-width="1"><line x1="0" y1="4" x2="4" y2="0"></line><line x1="0" y1="7" x2="7" y2="0"></line><line x1="0" y1="10" x2="10" y2="0"></line><line x1="0" y1="13" x2="13" y2="0"></line><line x1="0" y1="16" x2="16" y2="0"></line><line x1="0" y1="19" x2="19" y2="0"></line><line x1="0" y1="22" x2="22" y2="0"></line></g><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.3"></circle></svg></button>
+  </nav>
+</header>
+
+<main class="folio" id="main">
+  <div class="page-title">
+    <h1>Projects</h1>
+  </div>
+
+  <figure class="pair frontis">
+    <div class="plate-frame"><canvas class="plate" data-plate="mazzocchio" tabindex="0" role="img" aria-label="An engraved mazzocchio, a ring of thirty-two faceted segments with alternate facets shaded, like a chequered headdress frame. Drag it, or use the arrow keys, to turn it."></canvas></div>
+    <figcaption class="gloss"><p><span class="tav">Tav. III</span>A mazzocchio, the faceted ring of Florentine headdresses that <a href="https://en.wikipedia.org/wiki/Paolo_Uccello" rel="external nofollow noopener" target="_blank">Paolo Uccello</a> drew to master perspective. Drag to turn it.</p></figcaption>
+  </figure>
+
+  <h2>To try in your browser</h2>
+
+  <article class="pair problem" id="tav-6">
+    <div>
+      <h3>Ollivier–Ricci curvature as a minimum cut</h3>
+      <p><span class="runin">Problem.</span> To compute the exact Ollivier–Ricci curvature of an edge without a distance matrix or a linear program.</p>
+      <a class="open" href="/projects/min-cut/">Open the demo</a>
+    </div>
+    <figure>
+      <svg class="byrne" viewbox="10 14 174 148" style="width:87.0%" role="img" aria-label="Diagram: a source on the left joined in red to three nodes, three nodes joined in blue to a sink on the right, and black arcs between the two columns; a dashed curve then cuts the network in two, and the one red and one blue line it crosses turn yellow.">
+        <g stroke="var(--b-red)" stroke-width="5" stroke-linecap="round"><line x1="26" y1="100" x2="82" y2="52" data-d="0" data-t=".55"></line><line x1="26" y1="100" x2="82" y2="100" data-d="0" data-t=".55"></line><line x1="26" y1="100" x2="82" y2="148" data-d="0" data-t=".55"></line></g>
+        <g stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><line x1="82" y1="52" x2="118" y2="52" data-d=".35" data-t=".45"></line><line x1="82" y1="100" x2="118" y2="52" data-d=".35" data-t=".45"></line><line x1="82" y1="148" x2="118" y2="100" data-d=".35" data-t=".45"></line><line x1="82" y1="148" x2="118" y2="148" data-d=".35" data-t=".45"></line></g>
+        <g stroke="var(--b-blue)" stroke-width="5" stroke-linecap="round"><line x1="118" y1="52" x2="174" y2="100" data-d=".6" data-t=".55"></line><line x1="118" y1="100" x2="174" y2="100" data-d=".6" data-t=".55"></line><line x1="118" y1="148" x2="174" y2="100" data-d=".6" data-t=".55"></line></g>
+        <g stroke="var(--b-yellow)" stroke-width="5" stroke-linecap="round"><line x1="26" y1="100" x2="82" y2="148" data-d="1.85" data-t=".45"></line><line x1="118" y1="52" x2="174" y2="100" data-d="1.85" data-t=".45"></line></g>
+        <path d="M150 20 C 152 50, 140 80, 112 92 C 90 102, 70 124, 50 136 S 26 150, 16 156" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="7 6" data-d="1.35"></path>
+        <g fill="var(--ink)"><circle cx="26" cy="100" r="5.5" data-d=".05"></circle><circle cx="174" cy="100" r="5.5" data-d=".05"></circle><circle cx="82" cy="52" r="4.2" data-d="1.0"></circle><circle cx="82" cy="100" r="4.2" data-d="1.0"></circle><circle cx="82" cy="148" r="4.2" data-d="1.0"></circle><circle cx="118" cy="52" r="4.2" data-d="1.0"></circle><circle cx="118" cy="100" r="4.2" data-d="1.0"></circle><circle cx="118" cy="148" r="4.2" data-d="1.0"></circle></g>
+      </svg>
+    <figcaption><span class="tav">Tav. VI</span></figcaption></figure>
+  </article>
+  <article class="pair problem" id="tav-7">
+    <div>
+      <h3>What an edge’s local data can tell</h3>
+      <p><span class="runin">Problem.</span> To bound the Ollivier–Ricci curvature of an edge from its local data alone, and to know how tight any such bound can be.</p>
+      <a class="open" href="/projects/local-data/">Open the demo</a>
+    </div>
+    <figure>
+      <svg class="byrne" viewbox="21 53 158 139" style="width:79.0%" role="img" aria-label="Diagram: an edge in black with a common neighbour, their triangle shaded yellow; two neighbours of one endpoint joined to it in red and two of the other joined in blue; solid lines for what the local data shows, then dashed ones for edges it allows but does not show.">
+        <polygon points="72,112 100,62 128,112" fill="var(--b-yellow)" data-d=".55" data-t=".7" data-spread="up"></polygon>
+        <g stroke="var(--b-red)" stroke-width="5" stroke-linecap="round"><line x1="72" y1="112" x2="30" y2="74" data-d="0" data-t=".5"></line><line x1="72" y1="112" x2="36" y2="158" data-d="0" data-t=".5"></line></g>
+        <g stroke="var(--b-blue)" stroke-width="5" stroke-linecap="round"><line x1="128" y1="112" x2="170" y2="74" data-d=".15" data-t=".5"></line><line x1="128" y1="112" x2="164" y2="158" data-d=".15" data-t=".5"></line></g>
+        <g stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><line x1="72" y1="112" x2="128" y2="112" data-d=".3" data-t=".45"></line><line x1="72" y1="112" x2="100" y2="62" data-d=".3" data-t=".45"></line><line x1="128" y1="112" x2="100" y2="62" data-d=".3" data-t=".45"></line><line x1="36" y1="158" x2="100" y2="184" data-d=".45" data-t=".4" stroke-width="3"></line></g>
+        <g fill="var(--ink)"><circle cx="72" cy="112" r="5.5" data-d=".95"></circle><circle cx="128" cy="112" r="5.5" data-d=".95"></circle><circle cx="100" cy="62" r="4.5" data-d="1.0"></circle><circle cx="30" cy="74" r="4.5" data-d="1.0"></circle><circle cx="36" cy="158" r="4.5" data-d="1.0"></circle><circle cx="170" cy="74" r="4.5" data-d="1.0"></circle><circle cx="164" cy="158" r="4.5" data-d="1.0"></circle><circle cx="100" cy="184" r="3.8" data-d="1.05"></circle></g>
+        <g fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="6 5"><path d="M164 158 L100 184" data-d="1.35"></path><path d="M170 74 L164 158" data-d="1.45"></path></g>
+      </svg>
+    <figcaption><span class="tav">Tav. VII</span></figcaption></figure>
+  </article>
+
+  <article class="pair problem" id="tav-8">
+    <div>
+      <h3>Saturation of the bridge sampling error estimate</h3>
+      <p><span class="runin">Problem.</span> To tell, from its reported Monte Carlo standard error, whether a bridge sampling estimate of the marginal likelihood can be believed.</p>
+      <a class="open" href="/projects/bridge-sampling/">Open the demo</a>
+    </div>
+    <figure>
+      <svg class="byrne" viewbox="18 23 170 156" style="width:85.0%" role="img" aria-label="Diagram: reported and actual error agree along a black line, then split: the actual error keeps rising in blue while the reported error in red flattens under a dashed ceiling, with the gap between them in yellow.">
+        <path d="M86 118 L 178 30 L 178 67 C 148 70, 118 88, 86 118 Z" fill="var(--b-yellow)" data-d=".95" data-t=".85" data-spread="right"></path>
+        <line x1="24" y1="62" x2="182" y2="62" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="7 6" data-d="0"></line>
+        <path d="M86 118 L 178 30" fill="none" stroke="var(--b-blue)" stroke-width="5" stroke-linecap="round" data-d=".95" data-t=".85"></path>
+        <path d="M86 118 C 118 88, 148 70, 178 67" fill="none" stroke="var(--b-red)" stroke-width="5" stroke-linecap="round" data-d=".95" data-t=".85"></path>
+        <path d="M28 172 C 50 160, 72 140, 86 118" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" data-d=".1" data-t=".8"></path>
+      </svg>
+    <figcaption><span class="tav">Tav. VIII</span></figcaption></figure>
+  </article>
+
+  <h2>To read about</h2>
+
+  <article class="pair problem" id="tav-9">
+    <div>
+      <h3>SPORF on current Python</h3>
+      <p>A maintained fork of the SPORF random forest package that installs and runs on Python 3.8 to 3.14.</p>
+      <a class="open" href="/projects/sporf/">Read the details</a>
+    </div>
+    <figure>
+      <svg class="byrne" viewbox="29 16 155 176" style="width:77.5%" role="img" aria-label="Diagram: red and blue points separated by an oblique black line, with a dashed vertical line that would split them less cleanly.">
+        <line x1="100" y1="22" x2="100" y2="186" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="7 6"></line>
+        <line x1="36" y1="174" x2="174" y2="36" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"></line>
+        <g fill="var(--b-red)"><circle cx="40" cy="90" r="6"></circle><circle cx="55" cy="120" r="6"></circle><circle cx="70" cy="70" r="6"></circle><circle cx="72" cy="124" r="6"></circle><circle cx="92" cy="100" r="6"></circle><circle cx="46" cy="148" r="6"></circle><circle cx="118" cy="72" r="6"></circle><circle cx="136" cy="54" r="6"></circle></g>
+        <g fill="var(--b-blue)"><circle cx="88" cy="150" r="6"></circle><circle cx="70" cy="168" r="6"></circle><circle cx="112" cy="132" r="6"></circle><circle cx="142" cy="110" r="6"></circle><circle cx="162" cy="82" r="6"></circle><circle cx="174" cy="140" r="6"></circle><circle cx="126" cy="162" r="6"></circle></g>
+      </svg>
+    <figcaption><span class="tav">Tav. IX</span></figcaption></figure>
+  </article>
+
+  <article class="pair problem" id="tav-10">
+    <div>
+      <h3>Water quality prediction from location and date</h3>
+      <p>My solo entry to the 2026 EY AI &amp; Data Challenge, which predicted water quality at South African monitoring stations from location and date alone and reached the semifinal.</p>
+      <a class="open" href="/projects/ey-water-quality/">Read the details</a>
+    </div>
+    <figure>
+      <svg class="byrne" viewbox="0 14 200 172" style="width:100.0%" role="img" aria-label="Diagram: the land divided into square blocks, eight in yellow and one held out in red, with a blue river running across them and black dots for the monitoring stations along it.">
+        <g fill="var(--b-yellow)">
+          <rect x="18" y="18" width="50" height="50"></rect><rect x="75" y="18" width="50" height="50"></rect><rect x="132" y="18" width="50" height="50"></rect>
+          <rect x="18" y="75" width="50" height="50"></rect><rect x="75" y="75" width="50" height="50"></rect>
+          <rect x="18" y="132" width="50" height="50"></rect><rect x="75" y="132" width="50" height="50"></rect><rect x="132" y="132" width="50" height="50"></rect>
+        </g>
+        <rect x="132" y="75" width="50" height="50" fill="var(--b-red)"></rect>
+        <path d="M8 44 C 48 30, 70 70, 100 96 S 150 92, 168 112 S 178 160, 192 176" fill="none" stroke="var(--b-blue)" stroke-width="6.5" stroke-linecap="round"></path>
+        <g fill="var(--ink)"><circle cx="36" cy="40" r="5"></circle><circle cx="74" cy="72" r="5"></circle><circle cx="104" cy="98" r="5"></circle><circle cx="148" cy="96" r="5"></circle><circle cx="168" cy="113" r="5"></circle><circle cx="182" cy="160" r="5"></circle></g>
+      </svg>
+    <figcaption><span class="tav">Tav. X</span></figcaption></figure>
+  </article>
+
+  <footer class="colophon">
+    <svg class="mark" viewbox="0 0 40 36" aria-hidden="true"><polygon points="4,32 36,32 20,4" fill="var(--b-yellow)"></polygon><line x1="4" y1="32" x2="36" y2="32" stroke="var(--b-blue)" stroke-width="3" stroke-linecap="round"></line><line x1="4" y1="32" x2="20" y2="4" stroke="var(--b-red)" stroke-width="3" stroke-linecap="round"></line><line x1="36" y1="32" x2="20" y2="4" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></line></svg>
+    <p data-colophon>Set in Newsreader, by Production Type.</p>
+    <p>Some old cheat codes still work here, from the retro games I spent more hours on than I’d like to admit.</p>
+    <p class="visually-hidden">The same text without the layout, for language models and other readers: <a href="/llms.txt">llms.txt</a>, an index, and <a href="/llms-full.txt">llms-full.txt</a>, every page.</p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script defer src="/assets/treatise/plates.min.js?v=9d4c83a6a3"></script>
+<script defer src="/assets/treatise/shared.min.js?v=a709811e79"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("treatise-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>Ollivier–Ricci curvature as a minimum cut · Giorgio Micaletto</title>
+<meta name="description" content="The exact Ollivier–Ricci curvature of an edge from one minimum cut, with the network, the cut and its certificate, as an interactive demo.">
+<link rel="icon" href="/assets/treatise/favicon.svg?v=5f5688a25d" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/treatise/apple-touch-icon.png">
+<link rel="canonical" href="https://giorgiomb.github.io/projects/min-cut/">
+<link rel="alternate" type="text/plain" href="https://giorgiomb.github.io/llms-full.txt" title="The whole site as plain text">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ollivier–Ricci curvature as a minimum cut · Giorgio Micaletto">
+<meta property="og:description" content="The exact Ollivier–Ricci curvature of an edge from one minimum cut, with the network, the cut and its certificate, as an interactive demo.">
+<meta property="og:url" content="https://giorgiomb.github.io/projects/min-cut/">
+<meta property="og:image" content="https://giorgiomb.github.io/assets/treatise/og.png?v=1569c403be">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Giorgio Micaletto, PhD student in Statistics at the University of Chicago, beside an engraving of the solid from Dürer’s Melencolia I.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/treatise/treatise.min.css?v=e96f581eff">
+<link rel="stylesheet" href="/assets/treatise/demos.min.css?v=1950967367">
+</head>
+<body>
+<header class="page-head">
+  <nav class="running-head" aria-label="Main">
+    <a href="/">About</a>
+    <a href="/publications/">Publications</a>
+    <a href="/projects/" aria-current="page">Projects</a>
+    <a href="/cv/">CV</a>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><svg viewbox="0 0 20 20" aria-hidden="true"><defs><clippath id="tt-half"><path d="M10 2.75A7.25 7.25 0 0 0 10 17.25Z"></path></clippath></defs><g clip-path="url(#tt-half)" stroke="currentColor" stroke-width="1"><line x1="0" y1="4" x2="4" y2="0"></line><line x1="0" y1="7" x2="7" y2="0"></line><line x1="0" y1="10" x2="10" y2="0"></line><line x1="0" y1="13" x2="13" y2="0"></line><line x1="0" y1="16" x2="16" y2="0"></line><line x1="0" y1="19" x2="19" y2="0"></line><line x1="0" y1="22" x2="22" y2="0"></line></g><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.3"></circle></svg></button>
+  </nav>
+</header>
+
+<main class="folio" id="main">
+<div class="pair demo-head">
+  <div>
+    <h1>Ollivier–Ricci curvature as a minimum cut</h1>
+    <p class="problem"><span class="runin">Problem.</span> To compute the exact Ollivier–Ricci curvature of an edge without a distance matrix or a linear program.</p>
+  </div>
+  <figure class="demo-fig"><svg class="byrne" viewbox="10 14 174 148" style="width:87.0%" role="img" aria-label="Diagram: a source on the left joined in red to three nodes, three nodes joined in blue to a sink on the right, and black arcs between the two columns; a dashed curve then cuts the network in two, and the one red and one blue line it crosses turn yellow.">
+        <g stroke="var(--b-red)" stroke-width="5" stroke-linecap="round"><line x1="26" y1="100" x2="82" y2="52" data-d="0" data-t=".55"></line><line x1="26" y1="100" x2="82" y2="100" data-d="0" data-t=".55"></line><line x1="26" y1="100" x2="82" y2="148" data-d="0" data-t=".55"></line></g>
+        <g stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><line x1="82" y1="52" x2="118" y2="52" data-d=".35" data-t=".45"></line><line x1="82" y1="100" x2="118" y2="52" data-d=".35" data-t=".45"></line><line x1="82" y1="148" x2="118" y2="100" data-d=".35" data-t=".45"></line><line x1="82" y1="148" x2="118" y2="148" data-d=".35" data-t=".45"></line></g>
+        <g stroke="var(--b-blue)" stroke-width="5" stroke-linecap="round"><line x1="118" y1="52" x2="174" y2="100" data-d=".6" data-t=".55"></line><line x1="118" y1="100" x2="174" y2="100" data-d=".6" data-t=".55"></line><line x1="118" y1="148" x2="174" y2="100" data-d=".6" data-t=".55"></line></g>
+        <g stroke="var(--b-yellow)" stroke-width="5" stroke-linecap="round"><line x1="26" y1="100" x2="82" y2="148" data-d="1.85" data-t=".45"></line><line x1="118" y1="52" x2="174" y2="100" data-d="1.85" data-t=".45"></line></g>
+        <path d="M150 20 C 152 50, 140 80, 112 92 C 90 102, 70 124, 50 136 S 26 150, 16 156" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="7 6" data-d="1.35"></path>
+        <g fill="var(--ink)"><circle cx="26" cy="100" r="5.5" data-d=".05"></circle><circle cx="174" cy="100" r="5.5" data-d=".05"></circle><circle cx="82" cy="52" r="4.2" data-d="1.0"></circle><circle cx="82" cy="100" r="4.2" data-d="1.0"></circle><circle cx="82" cy="148" r="4.2" data-d="1.0"></circle><circle cx="118" cy="52" r="4.2" data-d="1.0"></circle><circle cx="118" cy="100" r="4.2" data-d="1.0"></circle><circle cx="118" cy="148" r="4.2" data-d="1.0"></circle></g>
+      </svg><figcaption><span class="tav">Tav. VI</span></figcaption></figure>
+</div>
+<div class="pair">
+  <p>Ollivier–Ricci curvature compares the random walks at the two ends of an edge by the cost of moving one onto the other, <span class="math"><i>κ</i> = 1 − <i>W</i><sub>1</sub></span>, and that cost is usually a linear program over a matrix of graph distances. When both endpoints have degree <i>d</i>, the matrix has <span class="math">(<i>d</i> + 1)<sup>2</sup></span> entries, and solving the program exactly takes <span class="math"><i>O</i>(<i>d</i><sup>3</sup> log <i>d</i>)</span> time. In <a href="https://arxiv.org/abs/2611.32528" rel="external nofollow noopener" target="_blank">The Min-Cut Formulation of Ollivier–Ricci Curvature</a> (Proposition I), I show that for any one-step random walk, the dual of that program has an optimum with three levels, so the curvature of an edge is one minimum cut on a network built from adjacency lists alone.</p>
+  <aside class="gloss"><p>The curvature is due to <a href="https://doi.org/10.1016/j.jfa.2008.11.001" rel="external nofollow noopener" target="_blank">Ollivier (2009)</a>; <i>W</i><sub>1</sub> is the Wasserstein distance for the shortest-path metric.</p>
+<p>The <span class="math"><i>O</i>(<i>d</i><sup>3</sup> log <i>d</i>)</span> bound is <a href="https://doi.org/10.1287/opre.41.2.338" rel="external nofollow noopener" target="_blank">Orlin’s (1993)</a>, for transportation problems.</p></aside>
+</div>
+<div class="pair">
+  <p>Click an edge of the graph to see its network, its minimum cut and its curvature.</p>
+  <aside class="gloss"></aside>
+</div>
+
+<div id="min-cut" class="demo" data-src="/assets/json/graphs/">
+  <div class="controls">
+    <fieldset>
+      <legend>Graph</legend>
+      <div class="seg">
+        <input type="radio" id="mc-karate" name="mc-graph" value="karate" checked><label for="mc-karate">Karate club</label>
+        <input type="radio" id="mc-rgg" name="mc-graph" value="rgg-d8-s0"><label for="mc-rgg">Random geometric</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Measure</legend>
+      <div class="seg">
+        <input type="radio" id="mc-lazy" name="mc-measure" value="lazy" checked><label for="mc-lazy">Lazy walk</label>
+        <input type="radio" id="mc-nonlazy" name="mc-measure" value="nonlazy"><label for="mc-nonlazy">Non-lazy walk</label>
+        <input type="radio" id="mc-lly" name="mc-measure" value="lly"><label for="mc-lly">Lin–Lu–Yau</label>
+      </div>
+    </fieldset>
+    <button type="button" class="action mc-random">Pick another edge</button>
+  </div>
+  <div class="mc-graph"></div>
+  <p class="mc-legend">
+    <span class="mc-dot mc-dot-send">sends net mass</span>
+    <span class="mc-dot mc-dot-recv">receives it</span>
+    <span>number inside: its potential</span>
+    <span class="mc-key">plan at distance 1</span>
+    <span class="mc-key mc-key-d2">at distance 2</span>
+    <span class="mc-key mc-key-d3">at distance 3</span>
+  </p>
+  <div class="mc-net"></div>
+  <p class="mc-legend">
+    <span class="mc-dot mc-dot-in">yes, on the source side</span>
+    <span class="mc-dot mc-dot-out">no</span>
+    <span class="mc-key mc-key-cut">the cut</span>
+    <span class="mc-key">arc carrying flow</span>
+    <span class="mc-key mc-key-d2">arc for a pair at distance 2</span>
+  </p>
+  <div class="readout mc-readout"></div>
+  <p class="sr-only mc-live" aria-live="polite"></p>
+  <p class="status mc-status"></p>
+</div>
+<script src="/assets/js/mincut-core.js"></script>
+<script src="/assets/js/mincut-demo.js"></script>
+
+<h2>What you are seeing</h2>
+<div class="pair">
+  <p>The upper figure is the graph, with the chosen edge drawn thick. The walks from its two ends spread their mass over the ends’ neighbours. Where both put mass, the common part stays put, and the rest has to move from the red vertices to the blue ones, each drawn in proportion to its share. The lines are an optimal plan for that move: solid between neighbours, dashed between vertices two steps apart, dotted between vertices three apart.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>The same cost can be found without a plan, by numbering the vertices. Give each red vertex a potential of 1, 2 or 3 and each blue vertex one of 0, 1 or 2, so that no red vertex sits more than its distance above any blue one. The numbering that makes the red masses times their potentials, minus the blue masses times theirs, as large as possible gives exactly the cost of the best plan. Those are the numbers inside the vertices.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>The lower figure finds that numbering with one cut. Each vertex of the upper figure has two nodes in it, one in each band: a red vertex’s nodes ask whether its potential is at least 3 and at least 2, a blue vertex’s whether it is at least 2 and at least 1. An arc means that one yes forces another, so that no pair breaks the distance rule: an adjacent pair needs two arcs, a pair two steps apart one, a pair three apart none. The lines from <i>s</i> and to <i>t</i> carry the masses, a yes earning a red vertex’s mass and paying a blue one’s, and a minimum cut picks the answers worth the most. Its yes answers are the filled nodes, its arcs are the yellow ones, and its capacity <i>F</i> gives the cost, <span class="math"><i>W</i><sub>1</sub> = 3<i>A</i> − <i>F</i></span>, where <i>A</i> is the mass that moves.</p>
+  <aside class="gloss"><p>Rows are sorted by potential, so the yes answers gather at the top of each band.</p></aside>
+</div>
+
+<h2>How it is computed</h2>
+<div class="pair">
+  <p>Everything runs in your browser from the graph’s adjacency lists. The maximum flow is Dinic’s algorithm on integer masses, so every number is an exact fraction.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>The karate club is <a href="https://www.jstor.org/stable/3629752" rel="external nofollow noopener" target="_blank">Zachary’s</a>, 34 members and 78 friendships. The random geometric graph is the largest component of 800 random points in the unit square at expected degree 8, shown at a fixed scale around the chosen edge.</p>
+  <aside class="gloss"></aside>
+</div>
+
+  <footer class="colophon">
+    <svg class="mark" viewbox="0 0 40 36" aria-hidden="true"><polygon points="4,32 36,32 20,4" fill="var(--b-yellow)"></polygon><line x1="4" y1="32" x2="36" y2="32" stroke="var(--b-blue)" stroke-width="3" stroke-linecap="round"></line><line x1="4" y1="32" x2="20" y2="4" stroke="var(--b-red)" stroke-width="3" stroke-linecap="round"></line><line x1="36" y1="32" x2="20" y2="4" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></line></svg>
+    <p data-colophon>Set in Newsreader, by Production Type.</p>
+    <p>Some old cheat codes still work here, from the retro games I spent more hours on than I’d like to admit.</p>
+    <p class="visually-hidden">The same text without the layout, for language models and other readers: <a href="/llms.txt">llms.txt</a>, an index, and <a href="/llms-full.txt">llms-full.txt</a>, every page.</p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script defer src="/assets/treatise/shared.min.js?v=a709811e79"></script>
+</body>
+</html>

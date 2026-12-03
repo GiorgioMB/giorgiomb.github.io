@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications · Giorgio Micaletto</title>
+<script>try{var t=localStorage.getItem("treatise-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="description" content="Preprints by Giorgio Micaletto on Ollivier–Ricci curvature of graphs and on bridge sampling, each with its main result, abstract, code and BibTeX.">
+<link rel="icon" href="/assets/treatise/favicon.svg?v=5f5688a25d" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/treatise/apple-touch-icon.png">
+<link rel="canonical" href="https://giorgiomb.github.io/publications/">
+<link rel="alternate" type="text/plain" href="https://giorgiomb.github.io/llms-full.txt" title="The whole site as plain text">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Publications · Giorgio Micaletto">
+<meta property="og:description" content="Preprints by Giorgio Micaletto on Ollivier–Ricci curvature of graphs and on bridge sampling, each with its main result, abstract, code and BibTeX.">
+<meta property="og:url" content="https://giorgiomb.github.io/publications/">
+<meta property="og:image" content="https://giorgiomb.github.io/assets/treatise/og.png?v=1569c403be">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Giorgio Micaletto, PhD student in Statistics at the University of Chicago, beside an engraving of the solid from Dürer’s Melencolia I.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/treatise/treatise.min.css?v=e96f581eff">
+</head>
+<body>
+<header class="page-head">
+  <nav class="running-head" aria-label="Main">
+    <a href="/">About</a>
+    <a href="/publications/" aria-current="page">Publications</a>
+    <a href="/projects/">Projects</a>
+    <a href="/cv/">CV</a>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><svg viewbox="0 0 20 20" aria-hidden="true"><defs><clippath id="tt-half"><path d="M10 2.75A7.25 7.25 0 0 0 10 17.25Z"></path></clippath></defs><g clip-path="url(#tt-half)" stroke="currentColor" stroke-width="1"><line x1="0" y1="4" x2="4" y2="0"></line><line x1="0" y1="7" x2="7" y2="0"></line><line x1="0" y1="10" x2="10" y2="0"></line><line x1="0" y1="13" x2="13" y2="0"></line><line x1="0" y1="16" x2="16" y2="0"></line><line x1="0" y1="19" x2="19" y2="0"></line><line x1="0" y1="22" x2="22" y2="0"></line></g><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.3"></circle></svg></button>
+  </nav>
+</header>
+
+<main class="folio" id="main">
+  <div class="page-title">
+    <h1>Publications</h1>
+  </div>
+
+  <figure class="pair frontis">
+    <div class="plate-frame"><canvas class="plate" data-plate="rhombi" tabindex="0" role="img" aria-label="An engraved rhombicuboctahedron in Leonardo's hollow form: each face is an open frame, so the far side shows through. Drag it, or use the arrow keys, to turn it."></canvas></div>
+    <figcaption class="gloss"><p><span class="tav">Tav. II</span>A rhombicuboctahedron in the hollow form <a href="https://en.wikipedia.org/wiki/Leonardo_da_Vinci" rel="external nofollow noopener" target="_blank">Leonardo</a> drew for <a href="https://en.wikipedia.org/wiki/Luca_Pacioli" rel="external nofollow noopener" target="_blank">Luca Pacioli</a>’s <a href="https://en.wikipedia.org/wiki/Divina_proportione" rel="external nofollow noopener" target="_blank"><cite>De divina proportione</cite></a> (1509). Drag to turn it.</p></figcaption>
+  </figure>
+
+  <h2 class="visually-hidden">Propositions</h2>
+
+  <article class="pair prop" id="prop-1" style="margin-top:3.2rem">
+    <div>
+      <p class="statement"><span class="tav">Proposition I.</span>For any one-step random walk, Ollivier–Ricci curvature comes from one minimum cut, with no distance matrix and no linear program.</p>
+      <p class="cite"><span class="title">The Min-Cut Formulation of Ollivier–Ricci Curvature.</span> Giorgio Micaletto. <i>arXiv:2611.32528</i>, 2026.</p>
+      <div class="instruments">
+        <a href="https://arxiv.org/abs/2611.32528" rel="external nofollow noopener" target="_blank">arXiv</a>
+        <a href="https://github.com/GiorgioMB/orcut" rel="external nofollow noopener" target="_blank">Code</a>
+        <a href="https://pypi.org/project/faster-or-curvature/" rel="external nofollow noopener" target="_blank">Package</a>
+        <a href="/projects/min-cut/">Demo</a>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="abs3">Abstract</button>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="bib3">BibTeX</button>
+      </div>
+      <p class="abstract" id="abs3" hidden data-as-of="2026-12-01">Computing Ollivier-Ricci curvature normally requires a local distance matrix and a linear program per edge, prompting workarounds based on entropic regularization or combinatorial proxies. We show that exact curvature needs neither. For any one-step measures, the Kantorovich dual has an integral three-level optimum, reducing each edge to one minimum s-t cut on a distance-free network linear in the read adjacency lists. This solves instances requiring quadratically many distance queries in linear time, while a converse reduction shows that no exact algorithm can beat bipartite matching. Our solver is a median 6 times (up to 506 times) faster than distance construction plus POT’s C++ simplex, 441 times faster than GraphRicciCurvature, and 23 times faster than graph min-cost flow. The whole-graph times of POT are estimated from a degree-stratified sample of edges, with every edge whose local distance matrix would exceed 5 · 10<sup>7</sup> entries counted at zero time, so up to sampling error they are lower bounds. Even given the distances, Sinkhorn iterations at GraphRicciCurvature’s regularization are a median 12 times slower, and combinatorial proxies alter edge rankings, missing the bulk of the most negatively curved ones.</p>
+      <pre class="bib" id="bib3" hidden>@article{micaletto2026mincut,
+  title   = {The Min-Cut Formulation of {Ollivier-Ricci} Curvature},
+  author  = {Micaletto, Giorgio},
+  journal = {arXiv preprint arXiv:2611.32528},
+  year    = {2026},
+}</pre>
+    </div>
+    <aside class="gloss">
+      <p>Its solver is the one <a href="#prop-2">Proposition II</a> measures its speedups against.</p>
+    </aside>
+  </article>
+
+  <article class="pair prop" id="prop-2">
+    <div>
+      <p class="statement"><span class="tav">Proposition II.</span>The Balanced Forman curvature of an edge certifies a two-sided interval for its lazy Ollivier–Ricci curvature, without solving any optimal transport problem.</p>
+      <p class="cite"><span class="title">From Proxy to Certificate: Two-Sided Ollivier–Ricci Bounds from Balanced Forman Curvature.</span> Giorgio Micaletto and Tebe Nigrelli. <i>arXiv:2603.13535</i>, 2026.</p>
+      <div class="instruments">
+        <a href="https://arxiv.org/abs/2603.13535" rel="external nofollow noopener" target="_blank">arXiv</a>
+        <a href="https://github.com/GiorgioMB/Curvature-Transfer-Code" rel="external nofollow noopener" target="_blank">Code</a>
+        <a href="https://github.com/GiorgioMB/BF-OR-Lean" rel="external nofollow noopener" target="_blank">Lean proof</a>
+        <a href="/assets/pdf/scalable-graph-curvature-poster.pdf">Poster</a>
+        <a href="/projects/local-data/">Demo</a>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="abs1">Abstract</button>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="bib1">BibTeX</button>
+      </div>
+      <p class="abstract" id="abs1" hidden data-as-of="2026-11-04">Balanced Forman (BF) curvature is used in graph learning as a cheap stand-in for Ollivier-Ricci (OR) curvature, yet it does not lower-bound OR curvature. We show that the BF value of an edge certifies a two-sided interval for its lazy OR curvature without solving any optimal transport problem, that BF coincides with a quadrangle-augmented Jost-Liu (JL) bound with its positive parts removed, and that when the 2-hop neighborhood is available, the interval can be sharpened at a cost of O(<i>d</i><sub>max</sub><sup>2.5</sup>) per edge. On 23 benchmark graphs, our quadrangle-augmented bound is tighter than the bounds of JL and Tian-Lubberts-Weber (TLW) on 13.8-100% of the edges and reduces their mean gap to the exact curvature by a median of 31.2%; intersected with the bounds of TLW, the intervals settle the curvature sign of more than half of the edges on 21 of the 23 graphs. On 15 real networks with up to 1,049,866 edges, a certify-then-solve procedure answers sign queries exactly while solving a median of 5.9 times fewer transport problems, for median speedups of 2× over exact evaluation, measured against a min-cut solver that is itself about two orders of magnitude faster than the widely used GraphRicciCurvature. The main results are machine-checked in Lean 4.</p>
+      <pre class="bib" id="bib1" hidden>@article{micaletto2026scalable,
+  title   = {From Proxy to Certificate: Two-Sided {Ollivier-Ricci} Bounds from Balanced {Forman} Curvature},
+  author  = {Micaletto, Giorgio and Nigrelli, Tebe},
+  journal = {arXiv preprint arXiv:2603.13535},
+  year    = {2026},
+}</pre>
+    </div>
+    <aside class="gloss">
+      <p>An earlier version, <span style="font-style:normal">Scalable Graph Curvature</span>, was accepted (non-archival) at the NeurIPS 2026 workshop on optimal transport and structured data in Paris.</p>
+      <p>The main results are formalised in Lean; proofs that would need more than Mathlib provides are not.</p>
+    </aside>
+  </article>
+
+  <article class="pair prop" id="prop-3">
+    <div>
+      <p class="statement"><span class="tav">Proposition III.</span>However wrong a bridge sampling estimate is, the Monte Carlo standard error it reports can never exceed √(log 3) ≈ 1.05. Near that ceiling, the error bar stops measuring the error and only says that the estimator has saturated.</p>
+      <p class="cite"><span class="title">Bridge Sampling Diagnostics.</span> Giorgio Micaletto and Aki Vehtari. <i>arXiv:2508.14487</i>, 2025.</p>
+      <div class="instruments">
+        <a href="https://arxiv.org/abs/2508.14487" rel="external nofollow noopener" target="_blank">arXiv</a>
+        <a href="https://github.com/GiorgioMB/bridgesampling_paper_code" rel="external nofollow noopener" target="_blank">Code</a>
+        <a href="/projects/bridge-sampling/">Demo</a>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="abs2">Abstract</button>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="bib2">BibTeX</button>
+      </div>
+      <p class="abstract" id="abs2" hidden data-as-of="2026-08-18">In Bayesian statistics, the marginal likelihood is used for model selection and averaging, yet it is often challenging to compute accurately for complex models. Approaches such as bridge sampling, while effective, suffer from high variance when the proposal distribution overlaps poorly with the target posterior. To quantify this variance, we present a closed-form Monte Carlo standard error (MCSE) estimator for bridge sampling, extending classical variance approximations with a multi-chain effective-sample-size correction for autocorrelated MCMC draws and an exact log-scale variance. We show that the MCSE estimate itself is structurally capped at about 1.05, so values near this cap signal saturation rather than precision, and our calibration experiments show that the MCSE can be trusted when it is below 0.3. Furthermore, we introduce a hybrid score-matching proposal that regularizes the sample covariance using the local posterior geometry, significantly improving the stability of the estimator, and we demonstrate the efficacy of these methods using increasingly difficult simulated posteriors and real posteriors from the posteriordb database.</p>
+      <pre class="bib" id="bib2" hidden>@article{micaletto2025bridge,
+  title   = {Bridge Sampling Diagnostics},
+  author  = {Micaletto, Giorgio and Vehtari, Aki},
+  journal = {arXiv preprint arXiv:2508.14487},
+  year    = {2025},
+}</pre>
+    </div>
+    <aside class="gloss"></aside>
+  </article>
+
+  <footer class="colophon">
+    <svg class="mark" viewbox="0 0 40 36" aria-hidden="true"><polygon points="4,32 36,32 20,4" fill="var(--b-yellow)"></polygon><line x1="4" y1="32" x2="36" y2="32" stroke="var(--b-blue)" stroke-width="3" stroke-linecap="round"></line><line x1="4" y1="32" x2="20" y2="4" stroke="var(--b-red)" stroke-width="3" stroke-linecap="round"></line><line x1="36" y1="32" x2="20" y2="4" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></line></svg>
+    <p data-colophon>Set in Newsreader, by Production Type.</p>
+    <p>Some old cheat codes still work here, from the retro games I spent more hours on than I’d like to admit.</p>
+    <p class="visually-hidden">The same text without the layout, for language models and other readers: <a href="/llms.txt">llms.txt</a>, an index, and <a href="/llms-full.txt">llms-full.txt</a>, every page.</p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script defer src="/assets/treatise/plates.min.js?v=9d4c83a6a3"></script>
+<script defer src="/assets/treatise/shared.min.js?v=a709811e79"></script>
+</body>
+</html>

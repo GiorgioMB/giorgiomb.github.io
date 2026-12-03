@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var t=localStorage.getItem("treatise-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<title>What an edge’s local data can tell · Giorgio Micaletto</title>
+<meta name="description" content="The Ollivier–Ricci curvature an edge can have, given only the lists a fast bound reads, against the TQ bound and the real value, as an interactive demo.">
+<link rel="icon" href="/assets/treatise/favicon.svg?v=5f5688a25d" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/treatise/apple-touch-icon.png">
+<link rel="canonical" href="https://giorgiomb.github.io/projects/local-data/">
+<link rel="alternate" type="text/plain" href="https://giorgiomb.github.io/llms-full.txt" title="The whole site as plain text">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What an edge’s local data can tell · Giorgio Micaletto">
+<meta property="og:description" content="The Ollivier–Ricci curvature an edge can have, given only the lists a fast bound reads, against the TQ bound and the real value, as an interactive demo.">
+<meta property="og:url" content="https://giorgiomb.github.io/projects/local-data/">
+<meta property="og:image" content="https://giorgiomb.github.io/assets/treatise/og.png?v=1569c403be">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Giorgio Micaletto, PhD student in Statistics at the University of Chicago, beside an engraving of the solid from Dürer’s Melencolia I.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/treatise/treatise.min.css?v=e96f581eff">
+<link rel="stylesheet" href="/assets/treatise/demos.min.css?v=1950967367">
+</head>
+<body>
+<header class="page-head">
+  <nav class="running-head" aria-label="Main">
+    <a href="/">About</a>
+    <a href="/publications/">Publications</a>
+    <a href="/projects/" aria-current="page">Projects</a>
+    <a href="/cv/">CV</a>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><svg viewbox="0 0 20 20" aria-hidden="true"><defs><clippath id="tt-half"><path d="M10 2.75A7.25 7.25 0 0 0 10 17.25Z"></path></clippath></defs><g clip-path="url(#tt-half)" stroke="currentColor" stroke-width="1"><line x1="0" y1="4" x2="4" y2="0"></line><line x1="0" y1="7" x2="7" y2="0"></line><line x1="0" y1="10" x2="10" y2="0"></line><line x1="0" y1="13" x2="13" y2="0"></line><line x1="0" y1="16" x2="16" y2="0"></line><line x1="0" y1="19" x2="19" y2="0"></line><line x1="0" y1="22" x2="22" y2="0"></line></g><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.3"></circle></svg></button>
+  </nav>
+</header>
+
+<main class="folio" id="main">
+<div class="pair demo-head">
+  <div>
+    <h1>What an edge’s local data can tell</h1>
+    <p class="problem"><span class="runin">Problem.</span> To bound the Ollivier–Ricci curvature of an edge from its local data alone, and to know how tight any such bound can be.</p>
+  </div>
+  <figure class="demo-fig"><svg class="byrne" viewbox="21 53 158 139" style="width:79.0%" role="img" aria-label="Diagram: an edge in black with a common neighbour, their triangle shaded yellow; two neighbours of one endpoint joined to it in red and two of the other joined in blue; solid lines for what the local data shows, then dashed ones for edges it allows but does not show.">
+        <polygon points="72,112 100,62 128,112" fill="var(--b-yellow)" data-d=".55" data-t=".7" data-spread="up"></polygon>
+        <g stroke="var(--b-red)" stroke-width="5" stroke-linecap="round"><line x1="72" y1="112" x2="30" y2="74" data-d="0" data-t=".5"></line><line x1="72" y1="112" x2="36" y2="158" data-d="0" data-t=".5"></line></g>
+        <g stroke="var(--b-blue)" stroke-width="5" stroke-linecap="round"><line x1="128" y1="112" x2="170" y2="74" data-d=".15" data-t=".5"></line><line x1="128" y1="112" x2="164" y2="158" data-d=".15" data-t=".5"></line></g>
+        <g stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><line x1="72" y1="112" x2="128" y2="112" data-d=".3" data-t=".45"></line><line x1="72" y1="112" x2="100" y2="62" data-d=".3" data-t=".45"></line><line x1="128" y1="112" x2="100" y2="62" data-d=".3" data-t=".45"></line><line x1="36" y1="158" x2="100" y2="184" data-d=".45" data-t=".4" stroke-width="3"></line></g>
+        <g fill="var(--ink)"><circle cx="72" cy="112" r="5.5" data-d=".95"></circle><circle cx="128" cy="112" r="5.5" data-d=".95"></circle><circle cx="100" cy="62" r="4.5" data-d="1.0"></circle><circle cx="30" cy="74" r="4.5" data-d="1.0"></circle><circle cx="36" cy="158" r="4.5" data-d="1.0"></circle><circle cx="170" cy="74" r="4.5" data-d="1.0"></circle><circle cx="164" cy="158" r="4.5" data-d="1.0"></circle><circle cx="100" cy="184" r="3.8" data-d="1.05"></circle></g>
+        <g fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="6 5"><path d="M164 158 L100 184" data-d="1.35"></path><path d="M170 74 L164 158" data-d="1.45"></path></g>
+      </svg><figcaption><span class="tav">Tav. VII</span></figcaption></figure>
+</div>
+<div class="pair">
+  <p>A fast bound on the curvature of an edge reads only its local data: the lists of the two endpoints and of the neighbours of the endpoint of lower degree, with the degrees in them. In <a href="https://arxiv.org/abs/2603.13535" rel="external nofollow noopener" target="_blank">From Proxy to Certificate</a> (Proposition II), Tebe Nigrelli and I show that this data confines the curvature to an interval, the attainable range, that no bound from the same data can narrow. The TQ bound, computed from it in one pass, always contains the range.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>Read the rest, the lists of the other endpoint’s neighbours, and the data holds every input of <a href="https://arxiv.org/abs/2611.32528" rel="external nofollow noopener" target="_blank">The Min-Cut Formulation of Ollivier–Ricci Curvature</a> (Proposition I), which gives the curvature exactly; its <a href="/projects/min-cut/">demo</a> shows how.</p>
+  <aside class="gloss"></aside>
+</div>
+
+<div id="local-data" class="demo" data-src="/assets/json/local-data/">
+  <div class="controls">
+    <fieldset>
+      <legend>Graph</legend>
+      <div class="seg">
+        <input type="radio" id="ld-karate" name="ld-graph" value="karate" checked><label for="ld-karate">Karate club</label>
+        <input type="radio" id="ld-rgg" name="ld-graph" value="rgg-d8-s0"><label for="ld-rgg">Random geometric</label>
+      </div>
+    </fieldset>
+    <button type="button" class="action ld-wholebtn" data-view="local">See the whole graph</button>
+    <button type="button" class="action ld-random">Pick another edge</button>
+  </div>
+  <div class="ld-graph"></div>
+  <p class="mc-legend" data-view="whole" hidden>
+    <span class="mc-key mc-key-red">curvature negative, whatever the unknown edges</span>
+    <span class="mc-key mc-key-blue">not negative, whatever they are</span>
+    <span class="mc-key mc-key-yellow">the local data cannot tell</span>
+  </p>
+  <p class="mc-legend" data-view="local">
+    <span class="mc-dot mc-dot-send">neighbour of the lower-degree end only, list read</span>
+    <span class="mc-dot mc-dot-recv">neighbour of the other end only, list not read</span>
+    <span class="mc-dot mc-dot-c">neighbour of both</span>
+    <span class="mc-dot mc-dot-z">other neighbour of a red vertex</span>
+    <span class="mc-key mc-key-d2">edge the data allows</span>
+  </p>
+  <fieldset class="ld-ways" data-view="local">
+    <legend>Unknown edges</legend>
+    <div class="ld-ways-row">
+      <button type="button" data-way="none" aria-pressed="true">none</button>
+      <button type="button" data-way="best" aria-pressed="false">the ones that raise the curvature most</button>
+      <button type="button" data-way="real" aria-pressed="false">the real ones</button>
+    </div>
+  </fieldset>
+  <div class="ld-line" data-view="local"></div>
+  <p class="mc-legend" data-view="local">
+    <span class="mc-key mc-key-faint">TQ bound</span>
+    <span class="mc-key mc-key-range">attainable range</span>
+    <span class="mc-dot mc-dot-send">this completion</span>
+    <span class="mc-key mc-key-true">the graph itself</span>
+  </p>
+  <div class="readout ld-readout"></div>
+  <div class="ld-stats"></div>
+  <p class="sr-only ld-live" aria-live="polite"></p>
+  <p class="status ld-status"></p>
+</div>
+<script src="/assets/js/mincut-core.js"></script>
+<script src="/assets/js/local-core.js"></script>
+<script src="/assets/js/local-demo.js"></script>
+
+<h2>What you are seeing</h2>
+<div class="pair">
+  <p><i>See the whole graph</i> shows every edge, coloured by what its local data says about the sign of its curvature: red where every graph with that data has it negative, blue where none does, yellow where the data cannot tell. Click an edge to focus on it.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>The upper figure is the chosen edge and what its local data contains. Red vertices are neighbours of the endpoint of lower degree only, and their lists are read; blue vertices are neighbours of the other endpoint only, and their lists are not; yellow vertices are neighbours of both. Hollow points are the other neighbours of the red vertices. The solid lines are the edges the data contains.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>A red and a blue vertex are at distance 2 if some vertex is next to both, and at distance 3 otherwise, and the curvature depends on which. When the data cannot tell, the pair is open. Each dashed line is an edge that would put an open pair at distance 2: it joins a blue vertex to a hollow point or to another blue vertex. The data allows it because the degrees it gives leave some edges of those vertices unexplained, and the number by a vertex is how many it still has free.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>Every choice of dashed lines is a graph with the same local data, and <i>Unknown edges</i> sets them all at once. With none, every open pair stays at distance 3 and the curvature is the lowest the data allows; with the ones that raise it most, it is the highest; with the real ones, it is the edge’s actual curvature. The lowest and the highest bound the attainable range, in yellow in the lower figure, inside the TQ bound in grey. The red dot is the curvature of the graph on the page, the blue mark that of the real graph.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>When the range lies on one side of 0, the local data settles the sign of the curvature, and a bound such as TQ can answer without solving a transport problem. When it straddles 0, no such bound can, and the edge has to go to a solver. The paper’s screen-then-solve works this way: it answers what the bound settles and solves only the rest.</p>
+  <aside class="gloss"></aside>
+</div>
+
+<h2>How it is computed</h2>
+<div class="pair">
+  <p>The curvature of each completion is computed in your browser by one minimum cut, as in the <a href="/projects/min-cut/">min-cut demo</a>, from the distances that completion gives. The upper end of each range, the edges that attain it, and the TQ bound were computed in advance with the paper’s <a href="https://github.com/GiorgioMB/Curvature-Transfer-Code" rel="external nofollow noopener" target="_blank">code</a> and <a href="https://github.com/GiorgioMB/orcut" rel="external nofollow noopener" target="_blank">orcut</a>. On every edge of both graphs, the curvatures computed here agree with them, and the real graph’s with orcut’s exact value.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>The karate club is <a href="https://www.jstor.org/stable/3629752" rel="external nofollow noopener" target="_blank">Zachary’s</a>, 34 members and 78 friendships. The random geometric graph is the largest component of 800 random points in the unit square at expected degree 8, the same graph as in the min-cut demo, shown at a fixed scale around the chosen edge.</p>
+  <aside class="gloss"></aside>
+</div>
+
+  <footer class="colophon">
+    <svg class="mark" viewbox="0 0 40 36" aria-hidden="true"><polygon points="4,32 36,32 20,4" fill="var(--b-yellow)"></polygon><line x1="4" y1="32" x2="36" y2="32" stroke="var(--b-blue)" stroke-width="3" stroke-linecap="round"></line><line x1="4" y1="32" x2="20" y2="4" stroke="var(--b-red)" stroke-width="3" stroke-linecap="round"></line><line x1="36" y1="32" x2="20" y2="4" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></line></svg>
+    <p data-colophon>Set in Newsreader, by Production Type.</p>
+    <p>Some old cheat codes still work here, from the retro games I spent more hours on than I’d like to admit.</p>
+    <p class="visually-hidden">The same text without the layout, for language models and other readers: <a href="/llms.txt">llms.txt</a>, an index, and <a href="/llms-full.txt">llms-full.txt</a>, every page.</p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script defer src="/assets/treatise/shared.min.js?v=a709811e79"></script>
+</body>
+</html>
