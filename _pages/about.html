@@ -88,7 +88,7 @@ permalink: /
     <aside class="gloss"><p>For example, the MCSE of bridge sampling is reliable only below 0.3, and near 1.05 it provides no information beyond saturation (<a href="/projects/bridge-sampling/">see the demo</a>).</p></aside>
   </div>
   <div class="pair prop">
-    <p class="statement">Data admit a learnable representation that can stand in for a data-generating process one would otherwise have to specify. Only some data, such as many medical measurements, lie on a low-dimensional manifold of bounded curvature and positive reach. For most, the representation is a sparse, nonnegative combination of a few directions from a dictionary larger than its dimension, so it lies near a union of cones with a common apex rather than on a manifold.</p>
+    <p class="statement">Data admit a learnable representation that can stand in for a data-generating process one would otherwise have to specify. For most data, the representation is a sparse, nonnegative combination of a few directions from a dictionary larger than its dimension, so it lies near a union of cones with a common apex.</p>
     <aside class="gloss"><p>On more features than dimensions, see <a href="https://arxiv.org/abs/2209.10652">Elhage and others (2022)</a>.</p></aside>
   </div>
   <div class="pair prop">
@@ -122,7 +122,7 @@ permalink: /
     <aside class="gloss"></aside>
   </div>
   <div class="pair prop">
-    <p>I used to think a generative model generalises by learning a smoothed version of its training distribution. On such representations it cannot: fitting the training points exactly only gives them back, and smoothing or averaging them leaves the cones, since the midpoint of two representations built from different directions falls between them, nearer the apex. Whatever a generative model gets right beyond its training set has to come from an inductive bias.</p>
+    <p>I used to think a generative model learns a distribution on a manifold and samples new points from it, smoothing the manifold too much, which I took to be why tails come out poorly. On such representations there is no manifold to learn: fitting the training points only gives them back, and smoothing or averaging them leaves the cones, since the midpoint of two representations built from different directions falls between them, nearer the apex. Whatever a generative model gets right beyond its training set has to come from an inductive bias.</p>
     <aside class="gloss"><p>The score of a finite training set only regenerates its examples (<a href="https://arxiv.org/abs/2412.20292">Kamb and Ganguli, 2025</a>).</p></aside>
   </div>
 
