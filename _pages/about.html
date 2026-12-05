@@ -114,16 +114,16 @@ permalink: /
 
   <h2>Errata</h2>
   <div class="pair prop">
-    <p>I used to think that if data lie on a manifold, geometric methods are the natural way to study them. I still think data have structure, but it is rarely a manifold tame enough to estimate. Curvature is the clearest case: estimated from a point cloud it is noisy, and the sample has to be far denser than real data usually are before the estimate means anything.</p>
-    <aside class="gloss"><p>For example, Ollivier curvature of random geometric graphs converges to Ricci curvature only after a generalisation to mesoscopic neighbourhoods (<a href="https://arxiv.org/abs/2008.01209">van der Hoorn and others, 2020</a>).</p></aside>
+    <p>I used to think a generative model learns a distribution on a manifold and samples new points from it, smoothing the manifold too much, which I took to be why tails come out poorly. I now think such representations lie on a union of cones, not a single manifold, and there fitting the training points only gives them back, while smoothing or averaging them leaves the cones, since the midpoint of two representations built from different directions falls between them, nearer the apex. Whatever a generative model gets right beyond its training set has to come from an inductive bias.</p>
+    <aside class="gloss"><p>The score of a finite training set only regenerates its examples (<a href="https://arxiv.org/abs/2412.20292">Kamb and Ganguli, 2025</a>).</p></aside>
   </div>
   <div class="pair prop">
     <p>I thought Ollivier–Ricci curvature would be easy to bound by Balanced Forman curvature, since a cruder rule already holds: on an edge whose endpoints have degrees <i>d<sub>i</sub></i> and <i>d<sub>j</sub></i> and which lies on <i>T</i> triangles, it sits between <span class="math">−2 + 3<i>T</i>/max(<i>d<sub>i</sub></i>, <i>d<sub>j</sub></i>)</span> and <span class="math"><i>T</i>/max(<i>d<sub>i</sub></i>, <i>d<sub>j</sub></i>)</span>, a loosened form of the bound of <a href="https://arxiv.org/abs/1103.4037">Jost and Liu</a>. Balanced Forman also counts the 4-cycles through the edge, and turning it into a two-sided bound took <a href="https://arxiv.org/abs/2603.13535">a paper</a>.</p>
     <aside class="gloss"></aside>
   </div>
   <div class="pair prop">
-    <p>I used to think a generative model learns a distribution on a manifold and samples new points from it, smoothing the manifold too much, which I took to be why tails come out poorly. I now think such representations lie on a union of cones, not a single manifold, and there fitting the training points only gives them back, while smoothing or averaging them leaves the cones, since the midpoint of two representations built from different directions falls between them, nearer the apex. Whatever a generative model gets right beyond its training set has to come from an inductive bias.</p>
-    <aside class="gloss"><p>The score of a finite training set only regenerates its examples (<a href="https://arxiv.org/abs/2412.20292">Kamb and Ganguli, 2025</a>).</p></aside>
+    <p>I used to think that if data lie on a manifold, geometric methods are the natural way to study them. Even when they do, the geometry is hard to estimate from samples. Curvature is the clearest case: estimated from a point cloud it is noisy, and the sample has to be far denser than real data usually are before the estimate means anything.</p>
+    <aside class="gloss"><p>For example, Ollivier curvature of random geometric graphs converges to Ricci curvature only after a generalisation to mesoscopic neighbourhoods (<a href="https://arxiv.org/abs/2008.01209">van der Hoorn and others, 2020</a>).</p></aside>
   </div>
 
   <h2>Correspondence</h2>
