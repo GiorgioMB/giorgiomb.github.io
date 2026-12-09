@@ -199,7 +199,7 @@ class Page:
             if links:
                 out.append("Links: " + ", ".join(links) + ".")
         elif "cv-tools" in c:
-            out.append(f"PDF: [academic edition]({SITE}/assets/pdf/cv.pdf), [industry edition]({SITE}/assets/pdf/cv-industry.pdf).")
+            out.append(f"PDF: [academic edition]({SITE}/assets/pdf/Micaletto-CV.pdf), [industry edition]({SITE}/assets/pdf/Micaletto-CV-Industry.pdf).")
         elif "demo" in c and n.tag == "div":
             out.append(f"(An interactive demo runs here in the browser: {SITE + self.url})")
         elif "pair" in c:
@@ -349,8 +349,8 @@ def main():
     lines.append("## Optional")
     lines.append(
         f"- [Full text of the site]({SITE}/llms-full.txt): every page in Markdown, without the layout\n"
-        f"- [CV, academic edition (PDF)]({SITE}/assets/pdf/cv.pdf)\n"
-        f"- [CV, industry edition (PDF)]({SITE}/assets/pdf/cv-industry.pdf)"
+        f"- [CV, academic edition (PDF)]({SITE}/assets/pdf/Micaletto-CV.pdf)\n"
+        f"- [CV, industry edition (PDF)]({SITE}/assets/pdf/Micaletto-CV-Industry.pdf)"
     )
     index = "\n\n".join(lines).strip() + "\n"
     # llm.txt, without the s, is a common guess; it serves the same index

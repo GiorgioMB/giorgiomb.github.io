@@ -2,7 +2,7 @@
 """Build the CV page and PDFs from _cv/main.tex.
 
     python3 _tools/cv.py          writes _pages/cv.html
-    python3 _tools/cv.py --pdf    also compiles assets/pdf/cv.pdf and assets/pdf/cv-industry.pdf
+    python3 _tools/cv.py --pdf    also compiles assets/pdf/Micaletto-CV.pdf and assets/pdf/Micaletto-CV-Industry.pdf
 
 The .tex has one switch, \\ifindustry. The page carries both versions and lets the reader choose;
 the PDFs are compiled once with the switch off (academic) and once with it on (industry).
@@ -442,8 +442,8 @@ nav_order: 4
 <link rel="icon" href="/assets/treatise/favicon.svg?v=@V_FAVICON@" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/treatise/apple-touch-icon.png">
 <link rel="canonical" href="@SITE@/cv/">
-<link rel="alternate" type="application/pdf" href="@SITE@/assets/pdf/cv.pdf" title="CV, academic edition (PDF)">
-<link rel="alternate" type="application/pdf" href="@SITE@/assets/pdf/cv-industry.pdf" title="CV, industry edition (PDF)">
+<link rel="alternate" type="application/pdf" href="@SITE@/assets/pdf/Micaletto-CV.pdf" title="CV, academic edition (PDF)">
+<link rel="alternate" type="application/pdf" href="@SITE@/assets/pdf/Micaletto-CV-Industry.pdf" title="CV, industry edition (PDF)">
 <link rel="alternate" type="text/plain" href="@SITE@/llms-full.txt" title="The whole site as plain text">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="CV · Giorgio Micaletto">
@@ -485,7 +485,7 @@ nav_order: 4
           <input type="radio" id="cv-academic" name="cv-version" value="academic" checked><label for="cv-academic">Academic edition</label>
           <input type="radio" id="cv-industry" name="cv-version" value="industry"><label for="cv-industry">Industry edition</label>
         </div>
-        <a class="cv-pdf" href="/assets/pdf/cv.pdf">PDF of this edition</a>
+        <a class="cv-pdf" href="/assets/pdf/Micaletto-CV.pdf">PDF of this edition</a>
       </div>
       @EDITIONS@
     </div>
@@ -502,7 +502,7 @@ nav_order: 4
   const main = document.getElementById("main"), pdf = document.querySelector(".cv-pdf");
   const show = (v) => {
     main.dataset.show = v;
-    pdf.href = v === "industry" ? "/assets/pdf/cv-industry.pdf" : "/assets/pdf/cv.pdf";
+    pdf.href = v === "industry" ? "/assets/pdf/Micaletto-CV-Industry.pdf" : "/assets/pdf/Micaletto-CV.pdf";
     document.getElementById("cv-" + v).checked = true;
   };
   document.querySelectorAll('input[name="cv-version"]').forEach((r) =>
@@ -593,7 +593,7 @@ def fingerprints():
 
 def compile_pdfs(tex):
     os.makedirs(PDF_DIR, exist_ok=True)
-    for industry, name in [(False, "cv.pdf"), (True, "cv-industry.pdf")]:
+    for industry, name in [(False, "Micaletto-CV.pdf"), (True, "Micaletto-CV-Industry.pdf")]:
         src = re.sub(r"^\\industry(true|false)\s*$", "\\\\industry" + ("true" if industry else "false"), tex, count=1, flags=re.M)
         with tempfile.TemporaryDirectory() as d:
             with open(os.path.join(d, "cv.tex"), "w", encoding="utf-8") as f:

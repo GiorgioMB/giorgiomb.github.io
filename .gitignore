@@ -15,6 +15,6 @@ node_modules/
 vendor
 
 # compiled from _cv/main.tex by the deploy workflow
-assets/pdf/cv.pdf
-assets/pdf/cv-industry.pdf
+assets/pdf/Micaletto-CV.pdf
+assets/pdf/Micaletto-CV-Industry.pdf
 __pycache__/
