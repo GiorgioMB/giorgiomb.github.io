@@ -1,0 +1,39 @@
+# Giorgio Micaletto
+
+> PhD student in Statistics at the University of Chicago. Much of my work asks when an answer can be checked instead of trusted. Before Chicago, I did my bachelor’s at [Bocconi University](https://www.unibocconi.it/) (2022–2025) and spent the summer of 2024 at Aalto University working with [Aki Vehtari](https://users.aalto.fi/~ave/), as an intern in the [AScI International Summer Research Programme](https://www.aalto.fi/en/aalto-university-science-institute-asci/aalto-university-science-institute-international-summer-research-programme). I stayed on as a remote visiting research fellow through December 2026.
+
+The site is set out as a small treatise, and its labels are stylistic. Each paper is listed as a numbered proposition, stated by its main result. Numbered plates (Tav. I, Tav. IV, …) are illustrations or interactive figures. On the home page, the postulates are research positions, the conjectures open problems, and the errata views the author has revised.
+
+## Pages
+
+- [About](https://giorgiomb.github.io/): Giorgio Micaletto is a PhD student in Statistics at the University of Chicago, working on exact and certified Ollivier–Ricci curvature of graphs and on Monte Carlo error estimates for bridge sampling.
+- [CV](https://giorgiomb.github.io/cv/): CV of Giorgio Micaletto, PhD student in Statistics at the University of Chicago: education, publications, research experience, projects, awards and skills, in an academic and an industry edition.
+- [Publications](https://giorgiomb.github.io/publications/): Preprints by Giorgio Micaletto on Ollivier–Ricci curvature of graphs and on bridge sampling, each with its main result, abstract, code and BibTeX.
+- [Projects](https://giorgiomb.github.io/projects/): Interactive demos and write-ups by Giorgio Micaletto: Ollivier–Ricci curvature as a minimum cut, what an edge’s local data can tell about it, the bridge sampling error ceiling, SPORF and water-quality prediction.
+
+## Publications
+
+- [The Min-Cut Formulation of Ollivier–Ricci Curvature](https://arxiv.org/abs/2611.32528): Giorgio Micaletto. *arXiv:2611.32528*, 2026. For any one-step random walk, Ollivier–Ricci curvature comes from one minimum cut, with no distance matrix and no linear program.
+- [From Proxy to Certificate: Two-Sided Ollivier–Ricci Bounds from Balanced Forman Curvature](https://arxiv.org/abs/2603.13535): Giorgio Micaletto and Tebe Nigrelli. *arXiv:2603.13535*, 2026. The Balanced Forman curvature of an edge certifies a two-sided interval for its lazy Ollivier–Ricci curvature, without solving any optimal transport problem.
+- [Bridge Sampling Diagnostics](https://arxiv.org/abs/2508.14487): Giorgio Micaletto and Aki Vehtari. *arXiv:2508.14487*, 2025. However wrong a bridge sampling estimate is, the Monte Carlo standard error it reports can never exceed √(log 3) ≈ 1.05. Near that ceiling, the error bar stops measuring the error and only says that the estimator has saturated.
+
+## Projects
+
+- [Ollivier–Ricci curvature as a minimum cut](https://giorgiomb.github.io/projects/min-cut/): Problem. To compute the exact Ollivier–Ricci curvature of an edge without a distance matrix or a linear program.
+- [What an edge’s local data can tell](https://giorgiomb.github.io/projects/local-data/): Problem. To bound the Ollivier–Ricci curvature of an edge from its local data alone, and to know how tight any such bound can be.
+- [Saturation of the bridge sampling error estimate](https://giorgiomb.github.io/projects/bridge-sampling/): Problem. To tell, from its reported Monte Carlo standard error, whether a bridge sampling estimate of the marginal likelihood can be believed.
+- [SPORF on current Python](https://giorgiomb.github.io/projects/sporf/): A maintained fork of the SPORF random forest package that installs and runs on Python 3.8 to 3.14.
+- [Water quality prediction from location and date](https://giorgiomb.github.io/projects/ey-water-quality/): My solo entry to the 2026 EY AI & Data Challenge, which predicted water quality at South African monitoring stations from location and date alone and reached the semifinal.
+
+## Contact
+
+- E-mail: gmicaletto@uchicago.edu
+- Google Scholar: https://scholar.google.com/citations?user=Wlw7t8wAAAAJ
+- GitHub: https://github.com/GiorgioMB
+- LinkedIn: https://www.linkedin.com/in/giorgio-micaletto
+
+## Optional
+
+- [Full text of the site](https://giorgiomb.github.io/llms-full.txt): every page in Markdown, without the layout
+- [CV, academic edition (PDF)](https://giorgiomb.github.io/assets/pdf/Micaletto-CV.pdf)
+- [CV, industry edition (PDF)](https://giorgiomb.github.io/assets/pdf/Micaletto-CV-Industry.pdf)
