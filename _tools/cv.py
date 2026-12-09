@@ -285,7 +285,7 @@ def chronology(rows, today):
     W, L, R, top, RH = 800, 6, 6, 34, 25
     H = top + RH * len(rows) + 6
     X = lambda t: L + (t - y0) / (y1 - y0) * (W - L - R)
-    out = [f'<svg viewBox="0 0 {W} {H}" class="cv-chrono-svg" role="group" aria-label="The entries below on a time axis, from {y0} to {y1}">']
+    out = [f'<svg viewBox="0 0 {W} {H}" class="cv-chrono-svg" role="group" aria-label="The entries below on a time axis, from {y0} to {y1}" data-y0="{y0}" data-y1="{y1}" data-x0="{L}" data-x1="{W - R}">']
     for y in range(y0, y1 + 1):
         x = X(y)
         out.append(f'<line x1="{x:.1f}" y1="{top - 12}" x2="{x:.1f}" y2="{H}" class="cv-tick"/>')
@@ -298,10 +298,11 @@ def chronology(rows, today):
         done = min(b, xt) if r["expected"] else b
         cls = "cv-bar-study" if r["study"] else "cv-bar-work"
         label = html.escape(r["label"])
-        out.append(f'<a href="#{r["id"]}"><title>{label}, {html.escape(r["dates"])}</title>')
+        live = ' data-present="1"' if r.get("present") else ""
+        out.append(f'<a href="#{r["id"]}" data-start="{r["start"]:.4f}" data-end="{r["end"]:.4f}"{live}><title>{label}, {html.escape(r["dates"])}</title>')
         out.append(f'<rect x="{a:.1f}" y="{y - 4.5:.1f}" width="{max(done - a, 2):.1f}" height="9" class="{cls}"/>')
-        if r["expected"] and b > done:
-            out.append(f'<rect x="{done:.1f}" y="{y - 4.5:.1f}" width="{b - done:.1f}" height="9" class="cv-bar-ahead"/>')
+        if r["expected"]:
+            out.append(f'<rect x="{done:.1f}" y="{y - 4.5:.1f}" width="{max(b - done, 0):.1f}" height="9" class="cv-bar-ahead"/>')
         fits_right = b + 8 + 6.3 * len(r["label"]) <= W
         tx, anchor = (b + 8, "start") if fits_right else (a - 8, "end")
         out.append(f'<text x="{tx:.1f}" y="{y + 4:.1f}" text-anchor="{anchor}" class="cv-label">{label}</text></a>')
@@ -368,7 +369,7 @@ def entries(blocks, papers, projects, today):
                 short = re.split(r" – | \(", plain_of(b["title"]))[0].strip()
                 place = org["name"] if org else ""
                 label = short if (not place or "University" in short) else short + ", " + place
-                rows.append({"start": sp[0], "end": sp[1], "expected": sp[2], "id": rid, "label": label, "dates": plain_of(b["dates"]), "study": section.lower().startswith("education")})
+                rows.append({"start": sp[0], "end": sp[1], "expected": sp[2], "present": bool(re.search(r"present", b["dates"], re.I)), "id": rid, "label": label, "dates": plain_of(b["dates"]), "study": section.lower().startswith("education")})
         elif kind == "more":
             parts.append(f'    <p class="cv-more"{vattr(v)}>{crosslink(b["html"])}</p>\n')
         elif kind == "list-open":
@@ -511,6 +512,29 @@ nav_order: 4
     })
   );
   if (location.hash === "#industry") show("industry");
+
+  // The chronology's "today" moves on its own, a week at a time: it is set to the Monday of this week.
+  const svg = document.querySelector(".cv-chrono-svg");
+  if (svg) {
+    const d = new Date(), monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7));
+    const now = monday.getFullYear() + monday.getMonth() / 12 + (monday.getDate() - 1) / 365;
+    const y0 = +svg.dataset.y0, y1 = +svg.dataset.y1, x0 = +svg.dataset.x0, x1 = +svg.dataset.x1;
+    const X = (t) => x0 + ((Math.min(Math.max(t, y0), y1) - y0) / (y1 - y0)) * (x1 - x0);
+    const xt = X(now);
+    svg.querySelectorAll("a[data-start]").forEach((a) => {
+      const start = +a.dataset.start, end = a.dataset.present ? now : +a.dataset.end;
+      const [done, ahead] = a.querySelectorAll("rect");
+      const xa = X(start), xb = X(end), xd = ahead ? Math.min(xb, xt) : xb;
+      done.setAttribute("width", Math.max(xd - xa, 2).toFixed(1));
+      if (ahead) {
+        ahead.setAttribute("x", xd.toFixed(1));
+        ahead.setAttribute("width", Math.max(xb - xd, 0).toFixed(1));
+      }
+    });
+    const line = svg.querySelector(".cv-today"), tag = svg.querySelector(".cv-today-label");
+    if (line) { line.setAttribute("x1", xt.toFixed(1)); line.setAttribute("x2", xt.toFixed(1)); }
+    if (tag) tag.setAttribute("x", (xt - 5).toFixed(1));
+  }
 })();
 </script>
 <script defer src="/assets/treatise/plates.min.js?v=@V_PLATES@"></script>
@@ -591,6 +615,7 @@ def main():
         about = f.read()
     papers, projects = site_index()
     d = datetime.date.today()
+    d -= datetime.timedelta(days=d.weekday())
     today = d.year + (d.month - 1) / 12 + (d.day - 1) / 365
     with open(PAGE, "w", encoding="utf-8") as f:
         f.write(render(contacts, web, blocks, about, fingerprints(), papers, projects, today))
