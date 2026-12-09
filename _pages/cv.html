@@ -71,7 +71,7 @@ nav_order: 4
         </div>
         <a class="cv-pdf" href="/assets/pdf/cv.pdf">PDF of this edition</a>
       </div>
-      <p class="cv-editions-note"><span class="runin">Editions.</span> The academic edition includes coursework and service; the industry edition swaps them for a simulated-annealing project and a trading competition. The PDF follows the edition you choose.</p>
+      <p class="cv-editions-note"><span class="runin">Editions.</span> The academic edition adds talks, software, coursework and service; the industry edition fits on one page and adds a simulated-annealing project and a trading competition. The PDF follows the edition you choose.</p>
     </div>
     <aside class="gloss"></aside>
   </div>
@@ -203,13 +203,49 @@ nav_order: 4
     </ul>
   </section>
 
-  <section class="cv-section">
+  <section class="cv-section" data-version="academic">
+    <h2>Talks &amp; Posters</h2>
+    <div class="pair cv-dated" data-version="academic">
+      <p>Poster, <i>Scalable Graph Curvature</i>, NeurIPS 2026 workshop <i>Bridging Optimal Transport, Learning and Structured Data</i>, Paris. <a href="https://giorgiomb.github.io/assets/pdf/scalable-graph-curvature-poster.pdf">Poster</a></p>
+      <aside class="gloss date"><p>2026</p></aside>
+    </div>
+    <div class="pair cv-dated" data-version="academic">
+      <p>Talk, <i>Ricci Curvature, Flow and Graph Convolutional Networks</i>, thesis fair. <a href="https://github.com/GiorgioMB/UniversityProjects/blob/main/Course%20Related%20Projects/Thesis/Thesis%20Presentation.pdf">Slides</a></p>
+      <aside class="gloss date"><p>2025</p></aside>
+    </div>
+    <div class="pair cv-dated" data-version="academic">
+      <p>Poster, <i><a href="/publications/#prop-3">Bridge Sampling Diagnostics</a></i>, Aalto Science Institute summer research programme</p>
+      <aside class="gloss date"><p>2024</p></aside>
+    </div>
+  </section>
+
+  <section class="cv-section" data-version="academic">
+    <h2>Software</h2>
+    <div class="pair cv-dated" data-version="academic">
+      <p><a href="https://github.com/GiorgioMB/orcut">orcut</a> and <a href="https://pypi.org/project/faster-or-curvature/">faster-or-curvature</a>: exact Ollivier–Ricci curvature of graphs from one minimum cut per edge, with two-sided bounds and screening</p>
+      <aside class="gloss date"><p>2026</p><p><a href="/projects/local-data/">The project on this site</a></p></aside>
+    </div>
+    <div class="pair cv-dated" data-version="academic">
+      <p><a href="https://github.com/quentingronau/bridgesampling">bridgesampling</a>: the Monte Carlo standard error and a CmdStanR method, with Aki Vehtari (merged)</p>
+      <aside class="gloss date"><p>2025</p><p><a href="/projects/bridge-sampling/">The project on this site</a></p></aside>
+    </div>
+    <div class="pair cv-dated" data-version="academic">
+      <p><a href="https://github.com/GiorgioMB/SPORF_Available/tree/staging">SPORF</a>: maintained fork of the oblique random forest package that builds on Python 3.8–3.14 and fixes a data race in its C++ core; proposed upstream (<a href="https://github.com/neurodata/SPORF/pull/361">PR #361</a>)</p>
+      <aside class="gloss date"><p>2024, revised 2026</p><p><a href="/projects/sporf/">The project on this site</a></p></aside>
+    </div>
+    <div class="pair cv-dated" data-version="academic">
+      <p><a href="https://github.com/n-kall/priorsense">priorsense</a>: automated log-prior evaluation for rstanarm models</p>
+      <aside class="gloss date"><p>2024</p></aside>
+    </div>
+  </section>
+
+  <section class="cv-section" data-version="industry">
     <h2>Selected Projects</h2>
-    <div class="pair cv-dated">
+    <div class="pair cv-dated" data-version="industry">
       <p><a href="https://github.com/GiorgioMB/SPORF_Available/tree/staging">SPORF</a> (open source): Maintained fork of this oblique random forest package, proposed upstream (<a href="https://github.com/neurodata/SPORF/pull/361">PR #361</a>): fixed a data race in the C++ similarity-matrix update, and made it build on Python 3.8–3.14</p>
       <aside class="gloss date"><p>Oct 2026</p><p><a href="/projects/sporf/">The project on this site</a></p></aside>
     </div>
-    <div class="pair cv-dated">
+    <div class="pair cv-dated" data-version="industry">
       <p><a href="https://github.com/GiorgioMB/GradProjects/tree/main/EY%20Competition">EY AI &amp; Data Challenge</a>: Semifinalist, top 10 of 953 teams, competing solo. Predicted water quality at South African stations from location and date alone, with 50+ features from satellite imagery, terrain and land use, and spatial cross-validation</p>
       <aside class="gloss date"><p>Mar 2026</p><p><a href="/projects/ey-water-quality/">The project on this site</a></p></aside>
     </div>
@@ -228,6 +264,10 @@ nav_order: 4
     <div class="pair cv-dated" data-version="industry">
       <p>IMC Prosperity 4: top 200 of 18,803 teams after two of five rounds, then withdrew for exams</p>
       <aside class="gloss date"><p>2026</p></aside>
+    </div>
+    <div class="pair cv-dated" data-version="academic">
+      <p>Semifinalist, <a href="https://github.com/GiorgioMB/GradProjects/tree/main/EY%20Competition">EY AI &amp; Data Challenge</a>: top 10 of 953 teams, competing solo</p>
+      <aside class="gloss date"><p>2026</p><p><a href="/projects/ey-water-quality/">The project on this site</a></p></aside>
     </div>
     <div class="pair cv-dated">
       <p><a href="https://github.com/GiorgioMB/UniversityProjects/blob/main/Course%20Related%20Projects/Thesis/Thesis%20Presentation.pdf">Thesis Fair</a> speaker: shortlisted by the program director (top 7%) and voted one of six presenters by students</p>

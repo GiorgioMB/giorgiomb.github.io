@@ -1,8 +1,13 @@
-\documentclass[10pt,letterpaper]{article}
-
 \newif\ifindustry
 \industrytrue
 
+\ifindustry
+\documentclass[10pt,letterpaper]{article}
+\else
+\documentclass[11pt,letterpaper]{article}
+\fi
+
+\ifindustry
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{mathptmx}
@@ -42,11 +47,56 @@
 \setlength{\parskip}{0pt}
 \frenchspacing
 \hyphenpenalty=10000
+\else
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sc,osf]{mathpazo}
+\usepackage[letterpaper, body={6.5in, 8.8in}, left=1in, top=1in, headsep=0.3in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{sectsty}
+\definecolor{linkblue}{RGB}{31,76,143}
+\usepackage[colorlinks=true, urlcolor=linkblue, linkcolor=linkblue]{hyperref}
+
+\hypersetup{pdftitle={Giorgio Micaletto: Curriculum Vitae}, pdfauthor={Giorgio Micaletto}, pdfsubject={Curriculum Vitae}}
+
+\sectionfont{\rmfamily\mdseries\Large}
+\subsectionfont{\rmfamily\mdseries\itshape\large}
+
+\newcommand{\lk}[1]{#1}
+\newcommand{\ninept}{\small}
+
+\newcommand{\paper}[5]{\item #1 (#2). \textit{#3.}\if\relax\detokenize{#4}\relax\else\ #4.\fi\if\relax\detokenize{#5}\relax\else\ Available on \href{https://arxiv.org/abs/#5}{arXiv}.\fi}
+
+\newcommand{\cvsection}[1]{\section*{#1}}
+
+\newcommand{\org}[2]{\par\medskip\noindent\textbf{#1}, #2\par\nopagebreak}
+\newcommand{\role}[2]{\par\noindent #1\hfill #2\par\nopagebreak}
+
+\newcommand{\webintro}[1]{}
+\newcommand{\webeditions}[1]{}
+\newcommand{\webmore}[1]{}
+
+\setlist[itemize]{label=\textbullet, leftmargin=1.5em, itemsep=1.5pt, parsep=0pt, topsep=3pt, partopsep=0pt, beginpenalty=10000}
+
+\pagestyle{myheadings}
+\markright{Giorgio Micaletto}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\frenchspacing
+\fi
+
+\ifindustry
+\newcommand{\me}[1]{#1}
+\else
+\newcommand{\me}[1]{\textbf{#1}}
+\fi
 
 \begin{document}
 \fontsize{10pt}{11.3pt}\selectfont
 \raggedright
 
+\ifindustry
 {\centering\fontsize{22pt}{26pt}\selectfont Giorgio Micaletto\par}
 {\centering\fontsize{11pt}{14.8pt}\selectfont
   \href{mailto:gmicaletto@uchicago.edu}{\lk{gmicaletto@uchicago.edu}} \textbar{}
@@ -54,10 +104,32 @@
   \href{https://www.linkedin.com/in/giorgio-micaletto/}{\lk{LinkedIn}} \textbar{}
   \href{https://github.com/GiorgioMB}{\lk{GitHub}} \textbar{}
   \href{https://scholar.google.com/citations?user=Wlw7t8wAAAAJ}{\lk{Google Scholar}}\par}
+\else
+\thispagestyle{empty}
+{\huge Giorgio Micaletto}\par
+\vspace{0.05in}
+{\large PhD Student in Statistics}\par
+\vspace{-0.05in}
+\noindent\rule{\linewidth}{0.4pt}\par
+\vspace{0.12in}
+\noindent\begin{minipage}[t]{0.47\linewidth}
+  Department of Statistics\\
+  University of Chicago\\
+  Chicago, IL
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\linewidth}
+  \begin{tabular}[t]{@{}l@{\hspace{0.9em}}l@{}}
+    Email: & \href{mailto:gmicaletto@uchicago.edu}{gmicaletto@uchicago.edu}\\
+    Homepage: & \href{https://giorgiomb.github.io}{giorgiomb.github.io}\\
+    GitHub: & \href{https://github.com/GiorgioMB}{github.com/GiorgioMB}\\
+    Scholar: & \href{https://scholar.google.com/citations?user=Wlw7t8wAAAAJ}{Google Scholar profile}
+  \end{tabular}
+\end{minipage}\par
+\fi
 
 \webintro{The record in full; the papers and their demos are on the \href{/publications/}{\lk{publications}} and \href{/projects/}{\lk{projects}} pages.}
 
-\webeditions{The academic edition includes coursework and service; the industry edition swaps them for a simulated-annealing project and a trading competition. The PDF follows the edition you choose.}
+\webeditions{The academic edition adds talks, software, coursework and service; the industry edition fits on one page and adds a simulated-annealing project and a trading competition. The PDF follows the edition you choose.}
 
 \cvsection{Education}
 \org{University of Chicago}{Chicago, IL}
@@ -81,15 +153,15 @@
 
 \cvsection{Publications \& Preprints}
 \begin{itemize}
-  \paper{Micaletto, G.}{2026}
+  \paper{\me{Micaletto, G.}}{2026}
         {The Min-Cut Formulation of Ollivier-Ricci Curvature}
         {Exact curvature from one minimum cut per edge, 441$\times$ faster than GraphRicciCurvature}
         {2611.32528}
-  \paper{Micaletto, G. \& Nigrelli, T.}{2026}
+  \paper{\me{Micaletto, G.} \& Nigrelli, T.}{2026}
         {From Proxy to Certificate: Two-Sided Ollivier--Ricci Bounds from Balanced Forman Curvature}
         {NeurIPS Workshop on Geometric Distributional Deep Learning. Main results checked in Lean~4}
         {2603.13535}
-  \paper{Micaletto, G. \& \href{https://users.aalto.fi/~ave/index.html}{\lk{Vehtari, A.}}}{2025}
+  \paper{\me{Micaletto, G.} \& \href{https://users.aalto.fi/~ave/index.html}{\lk{Vehtari, A.}}}{2025}
         {Bridge Sampling Diagnostics}
         {Resubmitted to The American Statistician}
         {2508.14487}
@@ -127,6 +199,24 @@
   \item Rewrote the team's motif-counting code for a project predicting VC funding from founder--investor co-funding networks (2M entries; both one-mode projections, with multi-edges), cutting runtime by 82\% versus the original code
 \end{itemize}
 
+\ifindustry\else
+\cvsection{Talks \& Posters}
+\begin{itemize}
+  \item Poster, \textit{Scalable Graph Curvature}, NeurIPS 2026 workshop \textit{Bridging Optimal Transport, Learning and Structured Data}, Paris (2026). \href{https://giorgiomb.github.io/assets/pdf/scalable-graph-curvature-poster.pdf}{\lk{Poster}}
+  \item Talk, \textit{Ricci Curvature, Flow and Graph Convolutional Networks}, thesis fair (2025). \href{https://github.com/GiorgioMB/UniversityProjects/blob/main/Course\%20Related\%20Projects/Thesis/Thesis\%20Presentation.pdf}{\lk{Slides}}
+  \item Poster, \textit{Bridge Sampling Diagnostics}, Aalto Science Institute summer research programme (2024)
+\end{itemize}
+
+\cvsection{Software}
+\begin{itemize}
+  \item \href{https://github.com/GiorgioMB/orcut}{\lk{orcut}} and \href{https://pypi.org/project/faster-or-curvature/}{\lk{faster-or-curvature}} (2026): exact Ollivier--Ricci curvature of graphs from one minimum cut per edge, with two-sided bounds and screening
+  \item \href{https://github.com/quentingronau/bridgesampling}{\lk{bridgesampling}} (2025): the Monte Carlo standard error and a CmdStanR method, with Aki Vehtari (merged)
+  \item \href{https://github.com/GiorgioMB/SPORF_Available/tree/staging}{\lk{SPORF}} (2024, revised 2026): maintained fork of the oblique random forest package that builds on Python 3.8--3.14 and fixes a data race in its C++ core; proposed upstream (\href{https://github.com/neurodata/SPORF/pull/361}{\lk{PR \#361}})
+  \item \href{https://github.com/n-kall/priorsense}{\lk{priorsense}} (2024): automated log-prior evaluation for rstanarm models
+\end{itemize}
+\fi
+
+\ifindustry
 \cvsection{Selected Projects}
 \begin{itemize}
   \item \href{https://github.com/GiorgioMB/SPORF_Available/tree/staging}{\lk{SPORF}} (Oct 2026, open source): Maintained fork of this oblique random forest package, proposed upstream (\href{https://github.com/neurodata/SPORF/pull/361}{\lk{PR \#361}}): fixed a data race in the C++ similarity-matrix update, and made it build on Python 3.8--3.14
@@ -135,12 +225,16 @@
   \item \href{https://github.com/GiorgioMB/UniversityProjects/blob/main/Course\%20Related\%20Projects/Computer\%20Programming}{\lk{Softmax-Biased Simulated Annealing}} (Dec 2023): Proved convergence to the global minima under logarithmic cooling via Hajek's theorem, though the proposal breaks Boltzmann detailed balance; mapped the basins with zeroth Betti numbers of sublevel sets
 \fi
 \end{itemize}
+\fi
 
 \cvsection{Awards}
 \begin{itemize}
   \item Travel grant, France Chicago Center, University of Chicago, to present at a NeurIPS workshop in Paris (2026)
   \ifindustry
   \item IMC Prosperity 4 (2026): top 200 of 18,803 teams after two of five rounds, then withdrew for exams
+  \fi
+  \ifindustry\else
+  \item Semifinalist, \href{https://github.com/GiorgioMB/GradProjects/tree/main/EY\%20Competition}{\lk{EY AI \& Data Challenge}}: top 10 of 953 teams, competing solo (2026)
   \fi
   \item \href{https://github.com/GiorgioMB/UniversityProjects/blob/main/Course\%20Related\%20Projects/Thesis/Thesis\%20Presentation.pdf}{\lk{Thesis Fair}} speaker (2025): shortlisted by the program director (top 7\%) and voted one of six presenters by students
   \item 1\textsuperscript{st} of 12 finalists, Bocconi internal programming contest; represented Bocconi at \href{https://itacpc.it/}{\lk{ITACPC}} and \href{https://swerc.eu/2025/}{\lk{ICPC SWERC}} (2024--25 season)
