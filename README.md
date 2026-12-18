@@ -49,7 +49,7 @@ writes it before each build, and the weekly build turns it over in January.
 
 ## Portrait
 
-The portrait beside the contact details is an engraving after a photograph, made by `_tools/engrave.py`
+The portrait beside the opening paragraph is an engraving after a photograph, made by `_tools/engrave.py`
 from a head-and-shoulders photo on a plain wall: `python3 _tools/engrave.py photo.jpg` writes
 `assets/treatise/portrait.svg` (the shadows in ink, for the light theme), `portrait-dark.svg` (the lights
 in ink, for the dark theme) and `portrait.jpg` (the photo, for the schema.org description). The two SVGs
