@@ -12,6 +12,10 @@ styles and scripts in `assets/treatise/`. The three interactive demos keep their
 Every push to `main` is built with Jekyll and published to the `gh-pages` branch by the
 "Deploy site" workflow.
 
+Since the pages are plain HTML, Jekyll needs only three plugins: jekyll-link-attributes, which opens
+external links in a new tab, jekyll-sitemap, and jekyll-terser, which minifies the scripts in `assets/js/`.
+Pull requests to `main` are built the same way but not published, so a change to the build can be tried there.
+
 ## The CV
 
 The CV is written once, in `_cv/main.tex`, with its `\ifindustry` switch. `_tools/cv.py` turns it into
