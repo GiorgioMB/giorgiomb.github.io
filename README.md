@@ -12,6 +12,10 @@ styles and scripts in `assets/treatise/`. The three interactive demos keep their
 Every push to `main` is built with Jekyll and published to the `gh-pages` branch by the
 "Deploy site" workflow.
 
+Since the pages are plain HTML, Jekyll needs only three plugins: jekyll-link-attributes, which opens
+external links in a new tab, jekyll-sitemap, and jekyll-terser, which minifies the scripts in `assets/js/`.
+Pull requests to `main` are built the same way but not published, so a change to the build can be tried there.
+
 ## The CV
 
 The CV is written once, in `_cv/main.tex`, with its `\ifindustry` switch. `_tools/cv.py` turns it into
@@ -23,7 +27,8 @@ the `.tex` is enough.
 
 `robots.txt` allows everything and points to the sitemap. After each build, `_tools/llms.py` writes
 `/llms.txt`, a short index, and `/llms-full.txt`, the text of every page without the layout; every
-page links to the latter, and the home and CV pages describe their author in schema.org terms.
+page names the latter in a `<link rel="alternate">` in its head, and the home and CV pages describe
+their author in schema.org terms.
 
 ## Abstracts
 
@@ -38,3 +43,6 @@ Tav. I to V are fixed: the home page, the publications page, the projects page a
 the 404 has Tav. N. The projects are numbered from Tav. VI in the order they appear on the projects page,
 by `_tools/plates.py`, which the deploy runs before each build. Add, remove or reorder a project on that
 page and the numbers follow.
+
+The imprint at the foot of the title page, "Chicago, MMXXVI", carries the year of the build. `_tools/imprint.py`
+writes it before each build, and the weekly build turns it over in January.

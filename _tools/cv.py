@@ -547,10 +547,8 @@ nav_order: 4
 
 def render(contacts, web, blocks, about_html, assets, papers, projects, today):
     body, rows = entries(blocks, papers, projects, today)
-    # the e-mail is drawn in the page's type, as on the home page; the other contacts are links
-    m = re.search(r'<button type="button" class="address"[\s\S]*?</button>', about_html)
-    contact = [m.group(0)] if m else []
-    contact += [f'<a href="{html.escape(u)}">{html.escape(t)}</a>' for u, t in contacts if not u.startswith("mailto:") and "giorgiomb.github.io" not in u]
+    # the contacts in the CV's header, as links, without the link back to this site
+    contact = [f'<a href="{html.escape(u)}">{html.escape(t)}</a>' for u, t in contacts if "giorgiomb.github.io" not in u]
     nav = re.search(r'<nav class="running-head"[\s\S]*?</nav>', about_html).group(0)
     nav = nav.replace(' aria-current="page"', "").replace('<a href="/cv/">CV</a>', '<a href="/cv/" aria-current="page">CV</a>')
     colophon = re.search(r'<footer class="colophon">[\s\S]*?</footer>', about_html).group(0)

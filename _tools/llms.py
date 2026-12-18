@@ -93,10 +93,6 @@ def is_(tag=None, cls=None):
 
 # ---------- HTML to Markdown ----------
 
-def email(n):
-    return "".join(chr(int(k) - 7) for k in n.attrs["data-k"].split(","))
-
-
 def plain_text(n):
     if isinstance(n, str):
         return n
@@ -114,7 +110,7 @@ def skip(n):
         n.tag in ("script", "style", "svg", "canvas", "nav", "footer", "figure", "input", "label", "img", "noscript", "template")
         or n.attrs.get("aria-hidden") == "true"
         or "visually-hidden" in c
-        or (n.tag == "button" and "address" not in c)
+        or n.tag == "button"
         or any(k in c for k in ("toast", "imprint", "canon", "portrait"))
     )
 
@@ -133,8 +129,6 @@ class Page:
             return re.sub(r"\s+", " ", n)
         if skip(n):
             return ""
-        if n.tag == "button" and "address" in n.cls:
-            return email(n)
         if "math" in n.cls or n.tag in ("sub", "sup"):
             return re.sub(r"\s+", " ", plain_text(n))
         inner = "".join(self.inline(c) for c in n.children)
@@ -252,9 +246,10 @@ def page_markdown(site, url):
     h1 = root.find(is_("h1"))
     title = pg.line(h1) if h1 else url
     out = [f"## {title}", f"URL: {SITE}{url}"]
-    sub = root.find(is_("p", "subtitle"))
-    if sub:
-        out.append(pg.line(sub))
+    for cls in ("subtitle", "motto"):
+        p = root.find(is_("p", cls))
+        if p:
+            out.append(pg.line(p))
     main = root.find(is_("main"))
     body = []
     pg.blocks(main, body, 1)
@@ -297,8 +292,9 @@ def main():
 
     # ----- llms.txt -----
     sub = pg.line(home.find(is_("p", "subtitle")))
-    opening = pg.line(home.find(is_("p", "opening")))
-    addr = home.find(lambda n: n.tag == "button" and "address" in n.cls)
+    motto = home.find(is_("p", "motto"))
+    opening = (pg.line(motto) + " " if motto else "") + pg.line(home.find(is_("p", "opening")))
+    addr = home.find(lambda n: n.tag == "a" and n.attrs.get("href", "").startswith("mailto:"))
     pubs = parse(os.path.join(site, "publications", "index.html"))
     pp = Page("/publications/")
     lines = [
@@ -334,7 +330,7 @@ def main():
             proj.append(f"- [{prj.line(h3)}]({SITE}{a.attrs['href']}): {prj.line(p) if p else ''}")
     lines.append("\n".join(proj))
     lines.append("## Contact")
-    contact = [f"- E-mail: {email(addr)}"] if addr else []
+    contact = [f"- E-mail: {addr.attrs['href'][len('mailto:'):]}"] if addr else []
     corr = home.find(lambda n: n.tag == "h2" and pg.line(n) == "Correspondence")
     if corr:
         sib = corr.parent.children[corr.parent.children.index(corr) + 1 :]
