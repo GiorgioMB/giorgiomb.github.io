@@ -46,3 +46,12 @@ page and the numbers follow.
 
 The imprint at the foot of the title page, "Chicago, MMXXVI", carries the year of the build. `_tools/imprint.py`
 writes it before each build, and the weekly build turns it over in January.
+
+## Portrait
+
+The portrait beside the contact details is an engraving after a photograph, made by `_tools/engrave.py`
+from a head-and-shoulders photo on a plain wall: `python3 _tools/engrave.py photo.jpg` writes
+`assets/treatise/portrait.svg` (the shadows in ink, for the light theme), `portrait-dark.svg` (the lights
+in ink, for the dark theme) and `portrait.jpg` (the photo, for the schema.org description). The two SVGs
+are CSS masks over the ink colour; after regenerating them, update their `?v=` fingerprints in
+`treatise.min.css`. The script needs numpy and opencv-python and is not run by the deploy.

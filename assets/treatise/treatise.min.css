@@ -226,8 +226,11 @@ svg.b-drawn .b-dot{transform:scale(1);transition:transform .38s cubic-bezier(.3,
 .math{white-space:nowrap}
 sub,sup{line-height:0}
 
-/* portrait, in the margin of the contact section */
-.portrait img{display:block;width:9.5rem;max-width:100%;height:auto}
+/* portrait, in the margin of the contact section: an engraving after a photograph (_tools/engrave.py), used as a mask
+   over the ink, so it follows the theme; the dark theme draws the lights instead of the shadows */
+.portrait .engraving{display:block;width:11rem;max-width:100%;aspect-ratio:4/5;background:var(--ink);-webkit-mask:url("portrait.svg?v=d80951b476") center/100% 100% no-repeat;mask:url("portrait.svg?v=d80951b476") center/100% 100% no-repeat}
+:root[data-theme="dark"] .portrait .engraving{-webkit-mask-image:url("portrait-dark.svg?v=d877676dc8");mask-image:url("portrait-dark.svg?v=d877676dc8")}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .portrait .engraving{-webkit-mask-image:url("portrait-dark.svg?v=d877676dc8");mask-image:url("portrait-dark.svg?v=d877676dc8")}}
 canvas.plate[data-plate="cube"]{cursor:pointer}
 
 /* ---------- CV: entries in the text column, places and dates in the margin, the edition chosen at the top ---------- */
