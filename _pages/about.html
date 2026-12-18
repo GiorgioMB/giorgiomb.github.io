@@ -115,7 +115,7 @@ permalink: /
 
   <h2>Errata</h2>
   <div class="pair prop">
-    <p>I used to think a generative model learns a distribution on a manifold and samples new points from it, smoothing the manifold too much, which I took to be why tails come out poorly. I now think such representations lie on a union of cones, not a single manifold, and there fitting the training points only gives them back, while smoothing or averaging them leaves the cones, since the midpoint of two representations built from different directions falls between them, nearer the apex. Whatever a generative model gets right beyond its training set has to come from an inductive bias.</p>
+    <p>I used to think a generative model learns a distribution on a manifold and samples new points from it, and that it smooths the manifold too much, which I took to be why tails come out poorly. I now think the representations lie near a union of cones with a common apex, as in the second postulate, rather than on one manifold. Fitting the training points then only gives them back, and smoothing or averaging them leaves the cones: the midpoint of two representations built from different directions falls between the cones, nearer the apex. Whatever a generative model gets right beyond its training set has to come from an inductive bias.</p>
     <aside class="gloss"><p>The score of a finite training set only regenerates its examples (<a href="https://arxiv.org/abs/2412.20292">Kamb and Ganguli, 2025</a>).</p></aside>
   </div>
   <div class="pair prop">
