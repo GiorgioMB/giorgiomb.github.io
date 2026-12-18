@@ -23,7 +23,8 @@ the `.tex` is enough.
 
 `robots.txt` allows everything and points to the sitemap. After each build, `_tools/llms.py` writes
 `/llms.txt`, a short index, and `/llms-full.txt`, the text of every page without the layout; every
-page links to the latter, and the home and CV pages describe their author in schema.org terms.
+page names the latter in a `<link rel="alternate">` in its head, and the home and CV pages describe
+their author in schema.org terms.
 
 ## Abstracts
 
