@@ -246,9 +246,10 @@ def page_markdown(site, url):
     h1 = root.find(is_("h1"))
     title = pg.line(h1) if h1 else url
     out = [f"## {title}", f"URL: {SITE}{url}"]
-    sub = root.find(is_("p", "subtitle"))
-    if sub:
-        out.append(pg.line(sub))
+    for cls in ("subtitle", "motto"):
+        p = root.find(is_("p", cls))
+        if p:
+            out.append(pg.line(p))
     main = root.find(is_("main"))
     body = []
     pg.blocks(main, body, 1)
@@ -291,7 +292,8 @@ def main():
 
     # ----- llms.txt -----
     sub = pg.line(home.find(is_("p", "subtitle")))
-    opening = pg.line(home.find(is_("p", "opening")))
+    motto = home.find(is_("p", "motto"))
+    opening = (pg.line(motto) + " " if motto else "") + pg.line(home.find(is_("p", "opening")))
     addr = home.find(lambda n: n.tag == "a" and n.attrs.get("href", "").startswith("mailto:"))
     pubs = parse(os.path.join(site, "publications", "index.html"))
     pp = Page("/publications/")
