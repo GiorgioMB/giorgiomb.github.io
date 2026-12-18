@@ -104,6 +104,7 @@ jobs:
           pip3 install --upgrade nbconvert
           python3 _tools/arxiv.py
           python3 _tools/plates.py
+          python3 _tools/imprint.py
           python3 _tools/cv.py --pdf
           export JEKYLL_ENV=production
           bundle exec jekyll build

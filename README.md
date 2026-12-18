@@ -39,3 +39,6 @@ Tav. I to V are fixed: the home page, the publications page, the projects page a
 the 404 has Tav. N. The projects are numbered from Tav. VI in the order they appear on the projects page,
 by `_tools/plates.py`, which the deploy runs before each build. Add, remove or reorder a project on that
 page and the numbers follow.
+
+The imprint at the foot of the title page, "Chicago, MMXXVI", carries the year of the build. `_tools/imprint.py`
+writes it before each build, and the weekly build turns it over in January.
