@@ -1,13 +1,13 @@
 ---
 layout: treatise
 title: What an edge’s local data can tell
-description: The Ollivier–Ricci curvature an edge can have, given only the lists a fast bound reads, against the TQ bound and the real value, as an interactive demo.
+description: The lowest and the highest Ollivier–Ricci curvature an edge can have given its local data, against the TQ bound and the real value, as an interactive demo.
 permalink: /projects/local-data/
 ---
 <div class="pair demo-head">
   <div>
     <h1>What an edge’s local data can tell</h1>
-    <p class="problem"><span class="runin">Problem.</span> To bound the Ollivier–Ricci curvature of an edge from its local data alone, and to know how tight any such bound can be.</p>
+    <p class="problem"><span class="runin">Problem.</span> To find how much of an edge’s Ollivier–Ricci curvature is settled one step before its transport problem can be set up.</p>
   </div>
   <figure class="demo-fig"><svg class="byrne" viewBox="21 53 158 139" style="width:79.0%" role="img" aria-label="Diagram: an edge in black with a common neighbour, their triangle shaded yellow; two neighbours of one endpoint joined to it in red and two of the other joined in blue; solid lines for what the local data shows, then dashed ones for edges it allows but does not show.">
         <polygon points="72,112 100,62 128,112" fill="var(--b-yellow)" data-d=".55" data-t=".7" data-spread="up"/>
@@ -16,14 +16,18 @@ permalink: /projects/local-data/
         <g stroke="var(--ink)" stroke-width="4" stroke-linecap="round"><line x1="72" y1="112" x2="128" y2="112" data-d=".3" data-t=".45"/><line x1="72" y1="112" x2="100" y2="62" data-d=".3" data-t=".45"/><line x1="128" y1="112" x2="100" y2="62" data-d=".3" data-t=".45"/><line x1="36" y1="158" x2="100" y2="184" data-d=".45" data-t=".4" stroke-width="3"/></g>
         <g fill="var(--ink)"><circle cx="72" cy="112" r="5.5" data-d=".95"/><circle cx="128" cy="112" r="5.5" data-d=".95"/><circle cx="100" cy="62" r="4.5" data-d="1.0"/><circle cx="30" cy="74" r="4.5" data-d="1.0"/><circle cx="36" cy="158" r="4.5" data-d="1.0"/><circle cx="170" cy="74" r="4.5" data-d="1.0"/><circle cx="164" cy="158" r="4.5" data-d="1.0"/><circle cx="100" cy="184" r="3.8" data-d="1.05"/></g>
         <g fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="6 5"><path d="M164 158 L100 184" data-d="1.35"/><path d="M170 74 L164 158" data-d="1.45"/></g>
-      </svg><figcaption><span class="tav">Tav. VII</span></figcaption></figure>
+      </svg><figcaption><span class="tav">Tav. VI</span></figcaption></figure>
 </div>
 <div class="pair">
-  <p>A fast bound on the curvature of an edge reads only its local data: the lists of the two endpoints and of the neighbours of the endpoint of lower degree, with the degrees in them. In <a href="https://arxiv.org/abs/2603.13535">From Proxy to Certificate</a> (Proposition II), Tebe Nigrelli and I show that this data confines the curvature to an interval, the attainable range, that no bound from the same data can narrow. The TQ bound, computed from it in one pass, always contains the range.</p>
+  <p>The exact curvature of an edge takes the neighbour lists of all the neighbours of both endpoints. Its local data stops one step short: the lists of the two endpoints and of the neighbours of the one of lower degree, with the degrees of the vertices on them. The lists it leaves out, those of the vertices next to the other endpoint only, are most of the reading when that endpoint is a hub.</p>
   <aside class="gloss"></aside>
 </div>
 <div class="pair">
-  <p>Read the rest, the lists of the other endpoint’s neighbours, and the data holds every input of <a href="https://arxiv.org/abs/2611.32528">The Min-Cut Formulation of Ollivier–Ricci Curvature</a> (Proposition I), which gives the curvature exactly; its <a href="/projects/min-cut/">demo</a> shows how.</p>
+  <p>In <a href="https://arxiv.org/abs/2603.13535">Local Limits and Fast Bounds for Ollivier–Ricci Curvature</a> (Proposition I), Tebe Nigrelli and I find the attainable range: the lowest and the highest curvature the edge can have, over all graphs that share its local data. Some graph attains each end, so no bound that reads only this data can be tighter, and no predictor, learned or not, more accurate. The Triangle–Quadrangle (TQ) bound encloses the range, in the time it takes to read the data.</p>
+  <aside class="gloss"><p>A predictor that reads only the local data gives the same answer on the graphs at both ends, so on one of them it is off by at least half the range.</p></aside>
+</div>
+<div class="pair">
+  <p>With the missing lists as well, the curvature is one minimum cut, as in <a href="https://arxiv.org/abs/2611.32528">The Min-Cut Formulation of Ollivier–Ricci Curvature</a> (Proposition II); its <a href="/projects/min-cut/">demo</a> shows how.</p>
   <aside class="gloss"></aside>
 </div>
 
@@ -78,24 +82,30 @@ permalink: /projects/local-data/
 
 <h2>What you are seeing</h2>
 <div class="pair">
-  <p><i>See the whole graph</i> shows every edge, coloured by what its local data says about the sign of its curvature: red where every graph with that data has it negative, blue where none does, yellow where the data cannot tell. Click an edge to focus on it.</p>
+  <p><i>See the whole graph</i> colours every edge by what its local data says about the sign of its curvature: red where every graph with that data has it negative, blue where none does, yellow where the data cannot tell. Click an edge to focus on it.</p>
   <aside class="gloss"></aside>
 </div>
 <div class="pair">
-  <p>The upper figure is the chosen edge and what its local data contains. Red vertices are neighbours of the endpoint of lower degree only, and their lists are read; blue vertices are neighbours of the other endpoint only, and their lists are not; yellow vertices are neighbours of both. Hollow points are the other neighbours of the red vertices. The solid lines are the edges the data contains.</p>
+  <p>The upper figure is the chosen edge and its local data. Red vertices are neighbours of the endpoint of lower degree only, and their lists are read; blue vertices are neighbours of the other endpoint only, and their lists are not; yellow vertices are neighbours of both. Hollow points are the other neighbours of the red vertices. The solid lines are the edges the data contains.</p>
   <aside class="gloss"></aside>
 </div>
 <div class="pair">
-  <p>A red and a blue vertex are at distance 2 if some vertex is next to both, and at distance 3 otherwise, and the curvature depends on which. When the data cannot tell, the pair is open. Each dashed line is an edge that would put an open pair at distance 2: it joins a blue vertex to a hollow point or to another blue vertex. The data allows it because the degrees it gives leave some edges of those vertices unexplained, and the number by a vertex is how many it still has free.</p>
+  <p>The data fixes every distance the transport uses, except between some of the red and blue vertices. Such a pair is open: it is at distance 2 if the two have a common neighbour that the data does not show, and at distance 3 otherwise. Each dashed line is an edge that would put an open pair at distance 2, from a blue vertex to a hollow point or to another blue vertex. The data allows it because the degrees leave some edges of both its ends unexplained; the number by a vertex is how many it still has free.</p>
+  <aside class="gloss"><p>Such an edge closes a cycle of length 5 through the chosen one. Triangles and 4-cycles are in the local data; cycles of length 5 are what it cannot see.</p></aside>
+</div>
+<div class="pair">
+  <p>Every choice of dashed lines within those numbers completes the data to a graph that shares it. Click a line to add or remove it, or let <i>Unknown edges</i> set them all at once: with none, the curvature is the lowest the data allows; with the ones that raise it most, the highest; with the real ones, the edge’s own. The lower figure places them on one line: the attainable range in yellow, the TQ bound around it in grey, a red dot for this completion and a blue mark for the real graph.</p>
+  <aside class="gloss"></aside>
+</div>
+
+<h2>What it is for</h2>
+<div class="pair">
+  <p>When the range lies on one side of 0, the local data settles the sign of the curvature, and the TQ bound can often say so without solving a transport problem. When it does not, no function of this data can, and the edge has to go to a solver. The paper’s screen-then-solve works this way: it answers what the bound settles and solves only the rest. On 23 networks of up to 117 million edges, it finds the negatively curved ones a median of 3.4 times faster than solving every edge, and up to 16.7 times.</p>
   <aside class="gloss"></aside>
 </div>
 <div class="pair">
-  <p>Every choice of dashed lines is a graph with the same local data, and <i>Unknown edges</i> sets them all at once. With none, every open pair stays at distance 3 and the curvature is the lowest the data allows; with the ones that raise it most, it is the highest; with the real ones, it is the edge’s actual curvature. The lowest and the highest bound the attainable range, in yellow in the lower figure, inside the TQ bound in grey. The red dot is the curvature of the graph on the page, the blue mark that of the real graph.</p>
-  <aside class="gloss"></aside>
-</div>
-<div class="pair">
-  <p>When the range lies on one side of 0, the local data settles the sign of the curvature, and a bound such as TQ can answer without solving a transport problem. When it straddles 0, no such bound can, and the edge has to go to a solver. The paper’s screen-then-solve works this way: it answers what the bound settles and solves only the rest.</p>
-  <aside class="gloss"></aside>
+  <p>When the range is a single point, the local data determines the curvature exactly. On hyperbolic random graphs, a model of networks with hubs and clusters, the paper proves that this happens on almost every edge as the graph grows denser, at temperature 0. At temperatures between 0 and 1 the width of the range still tends to 0.</p>
+  <aside class="gloss"><p>The temperature sets how strictly distance decides the edges: at 0, two points are joined exactly when they are close enough. The proofs are for the infinite limit of the model.</p></aside>
 </div>
 
 <h2>How it is computed</h2>
