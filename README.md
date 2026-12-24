@@ -44,6 +44,18 @@ the 404 has Tav. N. The projects are numbered from Tav. VI in the order they app
 by `_tools/plates.py`, which the deploy runs before each build. Add, remove or reorder a project on that
 page and the numbers follow.
 
+## Propositions
+
+The papers are numbered from Proposition I in the order they appear on the publications page, by
+`_tools/propositions.py`, which the deploy runs before each build. To add one, copy an article to where it
+belongs on that page and give it a short name as its `id`, such as `id="min-cut"`; the script writes its
+number, and the ids of its abstract and BibTeX. The number moves when a paper is added above, the name does
+not, so mention a paper elsewhere with a link to its name, `<a href="/publications/#min-cut">Proposition II</a>`,
+or `\href{/publications/\#min-cut}{\lk{Proposition II}}` in `_cv/main.tex`, and the number in it follows. A paper
+without a name, a name used twice or a link to a missing one stops the build, and the live site stays as it was.
+
+## Imprint
+
 The imprint at the foot of the title page, "Chicago, MMXXVI", carries the year of the build. `_tools/imprint.py`
 writes it before each build, and the weekly build turns it over in January.
 

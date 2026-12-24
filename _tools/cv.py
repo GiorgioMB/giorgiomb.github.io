@@ -219,7 +219,7 @@ def site_index():
     with open(os.path.join(ROOT, "_pages", "publications.html"), encoding="utf-8") as f:
         pubs = f.read()
     papers = {}
-    for m in re.finditer(r'<article class="pair prop"[^>]*?id="(prop-\d+)"[^>]*>([\s\S]*?)</article>', pubs):
+    for m in re.finditer(r'<article class="pair prop"[^>]*?id="([a-z0-9-]+)"[^>]*>([\s\S]*?)</article>', pubs):
         anchor, art = m.groups()
         ax = re.search(r'href="https://arxiv\.org/abs/([0-9.]+)"', art)
         st = re.search(r'<p class="statement"><span class="tav">(Proposition [IVX]+)\.</span>([\s\S]*?)</p>', art)

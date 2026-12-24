@@ -108,6 +108,7 @@ h2{font:italic 400 1.75rem/1.2 var(--serif);margin:3.6rem 0 1rem}
 
 /* propositions (publications) */
 .prop + .prop{margin-top:3.4rem}
+.visually-hidden + .prop{margin-top:3.2rem}
 .prop .statement{font-size:1.32rem;line-height:1.45}
 .prop .checked{margin-top:.9rem}
 .prop .cite{margin-top:.9rem;font-size:1rem;line-height:1.5}
