@@ -1,0 +1,126 @@
+---
+layout: treatise
+title: Overlap as electrical resistance
+description: How many draws it takes to compare two distributions that hardly overlap, and how much each one added in between helps, read off an electrical network, as an interactive demo.
+permalink: /projects/overlap-resistance/
+---
+<div class="pair demo-head">
+  <div>
+    <h1>Overlap as electrical resistance</h1>
+    <p class="problem"><span class="runin">Problem.</span> To tell how many draws it takes to compare the normalising constants of two distributions that hardly overlap.</p>
+  </div>
+  <figure class="demo-fig"><svg class="byrne" viewBox="4 36 202 150" style="width:100%" role="img" aria-label="Diagram: four bell curves on a line, the first red, the last blue and two in black between them; below the line, wires join each to the next, thick where the curves overlap much and one thin yellow wire across the widest gap, with a long dashed wire from the first to the last.">
+        <path d="M49 104 C 63.9 104, 67.0 42, 80 42 S 96.1 104, 111 104" fill="none" stroke="var(--ink)" stroke-width="3" data-d=".35" data-t=".7"/>
+        <path d="M87 104 C 101.9 104, 105.0 42, 118 42 S 134.1 104, 149 104" fill="none" stroke="var(--ink)" stroke-width="3" data-d=".5" data-t=".7"/>
+        <path d="M7 104 C 21.9 104, 25.0 42, 38 42 S 54.1 104, 69 104" fill="none" stroke="var(--b-red)" stroke-width="5" stroke-linecap="round" data-d="0" data-t=".7"/>
+        <path d="M141 104 C 155.9 104, 159.0 42, 172 42 S 188.1 104, 203 104" fill="none" stroke="var(--b-blue)" stroke-width="5" stroke-linecap="round" data-d=".15" data-t=".7"/>
+        <path d="M38 104 A 67.0 74 0 0 0 172 104" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="7 6" data-d="1.7"/>
+        <g fill="none" stroke="var(--ink)"><path d="M38 104 A 21.0 21 0 0 0 80 104" stroke-width="8" data-d=".95" data-t=".45"/><path d="M80 104 A 19.0 20 0 0 0 118 104" stroke-width="10" data-d="1.1" data-t=".45"/></g>
+        <path d="M118 104 A 27.0 28 0 0 0 172 104" fill="none" stroke="var(--b-yellow)" stroke-width="4" data-d="1.3" data-t=".45"/>
+        <g fill="var(--ink)"><circle cx="38" cy="104" r="5" data-d="0.80"/><circle cx="80" cy="104" r="5" data-d="0.88"/><circle cx="118" cy="104" r="5" data-d="0.96"/><circle cx="172" cy="104" r="5" data-d="1.04"/></g>
+      </svg><figcaption><span class="tav">Tav. VI</span></figcaption></figure>
+</div>
+<div class="pair">
+  <p>The evidence for one model against another, and the free energy between two states of a molecule, are both ratios of normalising constants. To estimate such a ratio, one takes draws from both distributions and compares them where they overlap. When they hardly do, almost no draw is of use, and the number needed explodes. The remedy is to draw from other distributions as well, placed in between like stepping stones.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>The standard estimator for draws from many distributions, MBAR, guesses which of them each draw came from. In <a href="https://arxiv.org/abs/2610.17403">Finite-Sample Bounds for Estimating Normalizing Constants by Classification</a>, I show that its error follows the law of electrical resistance. Give every distribution a terminal, and join every two with a wire that conducts as well as they overlap: the error of the ratio between two of them is set by the resistance between their terminals.</p>
+  <aside class="gloss"><p>MBAR is the multistate Bennett acceptance ratio of <a href="https://doi.org/10.1063/1.2978177">Shirts and Chodera (2008)</a>, a multinomial logistic regression.</p><p>The overlap of two distributions is the chance that, for a draw from the pool, a first guess at its origin names the one and a second guess the other.</p></aside>
+</div>
+<div class="pair">
+  <p>Drag the distributions in between, or change how many there are.</p>
+  <aside class="gloss"></aside>
+</div>
+
+<div id="overlap-resistance" class="demo">
+  <div class="controls">
+    <fieldset>
+      <legend>In between</legend>
+      <div class="seg">
+        <input type="radio" id="rs-count-0" name="rs-count" value="0"><label for="rs-count-0">0</label>
+        <input type="radio" id="rs-count-1" name="rs-count" value="1"><label for="rs-count-1">1</label>
+        <input type="radio" id="rs-count-2" name="rs-count" value="2"><label for="rs-count-2">2</label>
+        <input type="radio" id="rs-count-3" name="rs-count" value="3" checked><label for="rs-count-3">3</label>
+        <input type="radio" id="rs-count-4" name="rs-count" value="4"><label for="rs-count-4">4</label>
+        <input type="radio" id="rs-count-5" name="rs-count" value="5"><label for="rs-count-5">5</label>
+        <input type="radio" id="rs-count-6" name="rs-count" value="6"><label for="rs-count-6">6</label>
+        <input type="radio" id="rs-count-7" name="rs-count" value="7"><label for="rs-count-7">7</label>
+        <input type="radio" id="rs-count-8" name="rs-count" value="8"><label for="rs-count-8">8</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Distance between the ends</legend>
+      <div class="seg">
+        <input type="radio" id="rs-distance-4" name="rs-distance" value="4"><label for="rs-distance-4">4</label>
+        <input type="radio" id="rs-distance-8" name="rs-distance" value="8" checked><label for="rs-distance-8">8</label>
+        <input type="radio" id="rs-distance-12" name="rs-distance" value="12"><label for="rs-distance-12">12</label>
+      </div>
+    </fieldset>
+    <button type="button" class="action rs-even">Space evenly</button>
+  </div>
+  <div class="rs-net"></div>
+  <p class="mc-legend">
+    <span><span class="mc-dot mc-dot-send"></span><span class="mc-dot mc-dot-recv">the two to compare</span></span>
+    <span class="mc-dot mc-dot-out">in between: drag</span>
+    <span class="mc-key">a wire, as thick as the overlap</span>
+    <span class="mc-key mc-key-yellow">the wire that loses most</span>
+  </p>
+  <p class="readout rs-readout" aria-live="polite"></p>
+  <p class="mc-aside rs-aside"></p>
+  <div class="rs-two">
+    <div class="rs-half">
+      <h3>Draws needed for a standard error of 0.1</h3>
+      <div class="rs-cost"></div>
+    </div>
+    <div class="rs-half">
+      <h3>MBAR on fresh draws, against the prediction</h3>
+      <div class="rs-test"></div>
+      <p class="mc-legend"><span class="mc-key mc-key-blue">errors of 400 estimates</span><span class="mc-key mc-key-red">predicted</span></p>
+      <div class="controls">
+    <fieldset>
+      <legend>Draws from each</legend>
+      <div class="seg">
+        <input type="radio" id="rs-n-20" name="rs-n" value="20"><label for="rs-n-20">20</label>
+        <input type="radio" id="rs-n-100" name="rs-n" value="100" checked><label for="rs-n-100">100</label>
+        <input type="radio" id="rs-n-500" name="rs-n" value="500"><label for="rs-n-500">500</label>
+      </div>
+    </fieldset>
+        <button type="button" class="action rs-again">Draw again</button>
+      </div>
+      <p class="rs-verdict"></p>
+    </div>
+  </div>
+</div>
+<script src="/assets/js/resistance-core.js"></script>
+<script src="/assets/js/resistance-demo.js"></script>
+
+<h2>What you are seeing</h2>
+<div class="pair">
+  <p>Above the line are the distributions; below it is their network. A wire is dashed when the overlap is next to nothing. Current from red to blue takes every route at once, just as the estimator uses every pair. The yellow wire is the one in which most is lost: the gap most worth filling. When two gaps cost about the same, neither is marked.</p>
+  <aside class="gloss"><p>The resistance is also a travel time. Take a draw from the distribution you are at, guess where it came from, and move there: the resistance is the average number of steps from red to blue and back.</p></aside>
+</div>
+<div class="pair">
+  <p>The left figure counts the draws needed in all, shared equally, for a standard error of 0.1 on the log of the ratio, or about 10% on the ratio. At a distance of 8, a single distribution in the middle cuts the count from 4 million to 17,000, although the same draws are now split three ways. After three or four there is little left to gain.</p>
+  <aside class="gloss"></aside>
+</div>
+<div class="pair">
+  <p>The right figure tests the law by running the estimator. The errors follow the prediction even with 20 draws from each, as long as neighbours overlap. With nothing in between at a distance of 8, almost no draw falls where the two meet, and the prediction is far too large. That is no comfort: the standard error that bridge sampling reports from the draws themselves is then too small.</p>
+  <aside class="gloss"><p>That standard error has a ceiling, however wrong the estimate is: see the <a href="/projects/bridge-sampling/">bridge sampling demo</a>.</p></aside>
+</div>
+
+<h2>What the paper proves</h2>
+<div class="pair">
+  <p>The prediction is the variance in the limit of many draws, long known in matrix form. The paper writes it as a resistance, and proves what holds at a finite number of draws: once there are enough, the error of MBAR is bounded through the same resistance, and no estimator that uses only the draws can do better by more than a constant factor, on this problem or one close to it. Enough is meant for every problem at once, so it is more than this one needs: with three in between at a distance of 8, the bound starts at about 180,000 draws, while the prediction already fits at 100.</p>
+  <aside class="gloss"><p>Using only the draws means not integrating the densities directly, which is possible here but not in high dimension. The bound is for a probability of 95%.</p></aside>
+</div>
+<div class="pair">
+  <p>The prediction and the bounds both use the true overlaps, which are known here but not in a real run. They say how many draws a problem needs, not how far to trust the draws one already has.</p>
+  <aside class="gloss"></aside>
+</div>
+
+<h2>How it is computed</h2>
+<div class="pair">
+  <p>The distributions are normal with variance 1 and equal normalising constants, so the log of every ratio is 0 and each estimate is its own error. The overlaps are integrals over a fine grid, and the resistance <span class="math"><i>R</i></span> between red and blue comes from solving the network. With <span class="math"><i>K</i></span> distributions and <span class="math"><i>N</i></span> draws in all, the predicted variance is <span class="math">(<i>R</i> − 2<i>K</i>)/<i>N</i></span>. MBAR is fitted by Newton’s method. Everything runs in your browser.</p>
+  <aside class="gloss"></aside>
+</div>

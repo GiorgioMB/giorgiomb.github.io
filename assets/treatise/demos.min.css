@@ -184,3 +184,35 @@ code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace}
 .demo .mc-key-red::before{border-top-color:var(--b-red)}
 .demo .mc-key-blue::before{border-top-color:var(--b-blue)}
 .demo .mc-key-yellow::before{border-top-color:var(--b-yellow)}
+
+/* ---------- Overlap demo. Red and blue: the two distributions compared; ink: those in between; yellow: the wire that loses most ---------- */
+.demo .rs-net{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.demo .rs-net svg,.demo .rs-half svg{display:block;width:100%;height:auto;overflow:visible}
+.demo .rs-wire{fill:none;stroke:var(--ink);stroke-opacity:.8}
+.demo .rs-wire.rs-faint{stroke-dasharray:3 5;stroke-opacity:.55}
+.demo .rs-wire.rs-worst{stroke:var(--b-yellow);stroke-opacity:1}
+.demo .rs-base{stroke:var(--ink);stroke-width:1}
+.demo .rs-bump{stroke-width:2;stroke-linejoin:round;pointer-events:none}
+.demo .rs-bump.rs-mid{stroke:var(--ink);stroke-width:1.4;fill:color-mix(in srgb,var(--ink) 5%,transparent)}
+.demo .rs-bump.rs-first{stroke:var(--b-red);fill:color-mix(in srgb,var(--b-red) 16%,transparent)}
+.demo .rs-bump.rs-last{stroke:var(--b-blue);fill:color-mix(in srgb,var(--b-blue) 16%,transparent)}
+.demo .rs-node{stroke:var(--paper);stroke-width:1.5}
+.demo .rs-node.rs-first{fill:var(--b-red)}
+.demo .rs-node.rs-last{fill:var(--b-blue)}
+.demo .rs-node.rs-mid{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.demo .rs-grab{fill:transparent}
+.demo .rs-handle{cursor:ew-resize;outline:none;touch-action:none}
+.demo .rs-handle:hover .rs-node,.demo .rs-handle:focus-visible .rs-node,.demo .rs-dragging .rs-handle:hover .rs-node{fill:var(--ink)}
+.demo .rs-handle:focus-visible .rs-node{stroke:var(--b-yellow);stroke-width:3}
+.demo .rs-dragging{cursor:ew-resize}
+.demo .rs-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.8rem 2.4rem;margin-top:1.8rem}
+.demo .rs-half h3{margin:0 0 .7rem;font:italic 400 1rem/1.4 var(--serif)}
+.demo .rs-half .controls{gap:.6rem 1.6rem;margin:.8rem 0 0}
+.demo .rs-curve{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-opacity:.55}
+.demo .rs-dot{fill:var(--ink)}
+.demo .rs-you{fill:var(--paper);stroke:var(--ink);stroke-width:2.4}
+.demo .rs-value{fill:var(--ink);font-size:13px;font-weight:500;font-variant-numeric:lining-nums tabular-nums}
+.demo .rs-bar{fill:color-mix(in srgb,var(--b-blue) 55%,transparent)}
+.demo .rs-pred{fill:none;stroke:var(--b-red);stroke-width:2.4}
+.demo .rs-verdict{margin:.6rem 0 0;font-size:.95rem;font-variant-numeric:lining-nums tabular-nums;min-height:4.5em}
+@media (max-width: 40rem){.demo .rs-two{grid-template-columns:minmax(0,1fr)}.demo .rs-verdict{min-height:0}}
