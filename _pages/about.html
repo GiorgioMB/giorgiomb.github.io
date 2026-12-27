@@ -107,6 +107,13 @@ permalink: /
   </div>
   <div class="pair prop">
     <div>
+      <p class="statement">Bridge sampling can have an interval that covers the truth about as often as it claims, for every posterior, proposal and dimension, as long as the draws do come from the posterior. It needs nothing beyond what a run has already computed, and where the estimate fails it grows long instead of staying confidently wrong.</p>
+      <p class="checked"><span class="runin">Status.</span> In the works for independent draws; open for Markov chains.</p>
+    </div>
+    <aside class="gloss"><p>The usual interval, the estimate plus or minus two standard errors, cannot do this: its length has a ceiling, and the error has none (<a href="/projects/bridge-sampling/">see the demo</a>).</p></aside>
+  </div>
+  <div class="pair prop">
+    <div>
       <p class="statement">Bootstrap error bars for deep networks measure the wrong thing. The bootstrap treats each network retrained on a resample as a fresh draw of one estimator, but each retraining settles in a different minimum, so the spread mixes the noise in the data with the randomness of training. Methods built the same way inherit the problem.</p>
       <p class="checked"><span class="runin">Status.</span> Open.</p>
     </div>
