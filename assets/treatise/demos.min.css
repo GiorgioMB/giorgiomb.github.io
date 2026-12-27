@@ -63,6 +63,13 @@ code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace}
 .demo .bd-series-label{font-size:12.5px;font-weight:500}
 .demo .bd-series-label.bd-reported{fill:var(--b-red)}
 .demo .bd-series-label.bd-actual{fill:var(--b-blue)}
+.demo .bd-value{font-size:12.5px;font-weight:500;font-variant-numeric:lining-nums tabular-nums}
+.demo .bd-value.bd-reported{fill:var(--b-red)}
+.demo .bd-value.bd-actual{fill:var(--b-blue)}
+.demo .bd-guide{stroke:var(--gloss);stroke-width:1}
+.demo .bd-box{fill:var(--paper);stroke:var(--faint);stroke-width:1}
+.demo .bd-chart:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.demo .bd-hit{fill:transparent;cursor:crosshair}
 
 
 @media (max-width: 56rem){

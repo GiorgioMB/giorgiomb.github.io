@@ -206,27 +206,6 @@ function symmetrize(A, n) {
     }
   return A;
 }
-// AIRM midpoint (geometric mean) A # B
-function fromEig(values, V, n, fn) {
-  const fv = Array.from(values, (x) => fn(Math.max(x, 1e-12)));
-  const out = Array.from({ length: n }, () => new Float64Array(n));
-  for (let i = 0; i < n; i++)
-    for (let j = i; j < n; j++) {
-      let s = 0;
-      for (let k = 0; k < n; k++) s += V[i][k] * fv[k] * V[j][k];
-      out[i][j] = s;
-      out[j][i] = s;
-    }
-  return out;
-}
-function airmMidpoint(A, B, n) {
-  const eA = symEig(A, n);
-  const Ah = fromEig(eA.values, eA.vectors, n, Math.sqrt),
-    Aih = fromEig(eA.values, eA.vectors, n, (x) => 1 / Math.sqrt(x));
-  const M = symmetrize(matMul(matMul(Aih, B, n), Aih, n), n);
-  const Mh = symFunc(M, n, Math.sqrt);
-  return symmetrize(matMul(matMul(Ah, Mh, n), Ah, n), n);
-}
 function cholesky(A, n) {
   const L = Array.from({ length: n }, () => new Float64Array(n));
   for (let i = 0; i < n; i++) {
@@ -240,6 +219,15 @@ function cholesky(A, n) {
     }
   }
   return L;
+}
+// AIRM midpoint (geometric mean) of A and the inverse of B. The midpoint is unchanged by a change of basis, so with
+// A = L L' it is L (L' B L)^(-1/2) L', which takes one eigendecomposition and no inverse.
+function airmMidpointInv(A, B, n) {
+  const L = cholesky(A, n);
+  if (!L) return null;
+  const Lt = Array.from({ length: n }, (_, i) => Float64Array.from({ length: n }, (_, j) => L[j][i]));
+  const M = symmetrize(matMul(matMul(Lt, B, n), L, n), n);
+  return symmetrize(matMul(matMul(L, symFunc(M, n, (x) => 1 / Math.sqrt(x)), n), Lt, n), n);
 }
 function meanCov(X, n, d) {
   const mu = new Float64Array(d);
@@ -302,8 +290,8 @@ function bridgeRun(d, S, proposal, seed) {
     const sc = new Float64Array(Sfit * d);
     for (let i = 0; i < Sfit; i++) for (let k = 0; k < d; k++) sc[i * d + k] = -fit[i * d + k] / lam[k];
     const I = meanCov(sc, Sfit, d).C; // empirical Fisher information
-    const Sscore = symFunc(I, d, (x) => 1 / x); // its inverse
-    Sigma = airmMidpoint(C, Sscore, d);
+    Sigma = airmMidpointInv(C, I, d); // midpoint of the sample covariance and the inverse of I
+    if (!Sigma) return { failed: true };
   }
   const L = cholesky(Sigma, d);
   if (!L) return { failed: true };
@@ -379,4 +367,4 @@ function bridgeRun(d, S, proposal, seed) {
   return { logZ: rho, trueLogZ, error: rho - trueLogZ, mcse: Math.sqrt(Math.log1p(rv)), failed: false };
 }
 
-if (typeof module !== "undefined") module.exports = { bridgeRun, symEig, airmMidpoint, cholesky, mulberry32, normalSampler };
+if (typeof module !== "undefined") module.exports = { bridgeRun, symEig, airmMidpointInv, cholesky, mulberry32, normalSampler };

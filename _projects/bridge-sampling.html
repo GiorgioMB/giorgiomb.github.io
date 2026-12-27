@@ -22,7 +22,7 @@ permalink: /projects/bridge-sampling/
   <aside class="gloss"></aside>
 </div>
 <div class="pair">
-  <p>The figure runs bridge sampling on a Gaussian posterior whose answer is known, so the error it reports, in red, can be set against the error it makes, in blue. Each point averages 20 runs.</p>
+  <p>The figure runs bridge sampling on a Gaussian posterior whose answer is known, so the error it reports, in red, can be set against the error it makes, in blue. Each point averages 100 runs; hover over the chart, or tap it, for both values.</p>
   <aside class="gloss"></aside>
 </div>
 
@@ -45,7 +45,7 @@ permalink: /projects/bridge-sampling/
     </fieldset>
     <button type="button" class="action bd-run">Run again with new draws</button>
   </div>
-  <div class="chart bd-chart"></div>
+  <div class="chart bd-chart" tabindex="0" role="group" aria-label="Chart of the reported and the actual error by dimension. The left and right arrow keys read the values."></div>
   <p class="readout bd-readout" aria-live="polite"></p>
   <p class="status bd-status"></p>
 </div>
@@ -53,7 +53,7 @@ permalink: /projects/bridge-sampling/
 
 <h2>What you are seeing</h2>
 <div class="pair">
-  <p>With the standard proposal, a Gaussian fitted with the sample covariance of the draws, the two lines agree until the sample covariance grows too noisy for the dimension. Then the reported error flattens below the ceiling while the actual error keeps climbing. More draws push the breakdown further out, but slowly. The MCSE does cross 0.3 shortly before it breaks down, which is why the paper recommends trusting it only below that.</p>
+  <p>With the standard proposal, a Gaussian fitted with the sample covariance of the draws, the two lines agree until the sample covariance grows too noisy for the dimension. Then the reported error flattens below the ceiling while the actual error keeps climbing. More draws push the breakdown further out, but by less than in proportion: twice the draws take the MCSE to 0.3 at about 1.6 times the dimension. The MCSE does cross 0.3 shortly before it breaks down, which is why the paper recommends trusting it only below that. With 500 or 1,000 draws the sample covariance ends up too poor for any run to return an estimate.</p>
   <aside class="gloss"></aside>
 </div>
 <div class="pair">
@@ -63,6 +63,6 @@ permalink: /projects/bridge-sampling/
 
 <h2>How it is computed</h2>
 <div class="pair">
-  <p>The posterior is <span class="math"><i>N</i>(0, <i>Σ</i>)</span>, with variances spread from 0.1 to 10 and its normalising constant dropped. Each run draws independent samples, fits the proposal on half of them, and uses the other half, with as many proposal draws, for the estimate. The estimator uses the bridge function of <a href="https://www.jstor.org/stable/24306045">Meng and Wong (1996)</a>, starts from the median log ratio as the <a href="https://github.com/quentingronau/bridgesampling">bridgesampling</a> R package does, and computes the MCSE with the formula from the paper. Everything runs in your browser.</p>
+  <p>The posterior is <span class="math"><i>N</i>(0, <i>Σ</i>)</span>, with variances spread from 0.1 to 10 and its normalising constant dropped. Each run draws independent samples, fits the proposal on half of them, and uses the other half, with as many proposal draws, for the estimate. The half that fits the proposal has to outnumber the dimensions, so 500 draws stop short of 250. The estimator uses the bridge function of <a href="https://www.jstor.org/stable/24306045">Meng and Wong (1996)</a>, starts from the median log ratio as the <a href="https://github.com/quentingronau/bridgesampling">bridgesampling</a> R package does, and computes the MCSE with the formula from the paper. Everything runs in your browser.</p>
   <aside class="gloss"><p>The code for the paper’s experiments is <a href="https://github.com/GiorgioMB/bridgesampling_paper_code">on GitHub</a>.</p></aside>
 </div>
