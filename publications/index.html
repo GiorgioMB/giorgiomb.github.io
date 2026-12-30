@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications · Giorgio Micaletto</title>
+<script>try{var t=localStorage.getItem("treatise-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="description" content="Preprints by Giorgio Micaletto on Ollivier–Ricci curvature of graphs and on bridge sampling, each with its main result, abstract, code and BibTeX.">
+<link rel="icon" href="/assets/treatise/favicon.svg?v=5f5688a25d" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/treatise/apple-touch-icon.png">
+<link rel="canonical" href="https://giorgiomb.github.io/publications/">
+<link rel="alternate" type="text/plain" href="https://giorgiomb.github.io/llms-full.txt" title="The whole site as plain text">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Publications · Giorgio Micaletto">
+<meta property="og:description" content="Preprints by Giorgio Micaletto on Ollivier–Ricci curvature of graphs and on bridge sampling, each with its main result, abstract, code and BibTeX.">
+<meta property="og:url" content="https://giorgiomb.github.io/publications/">
+<meta property="og:image" content="https://giorgiomb.github.io/assets/treatise/og.png?v=1569c403be">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Giorgio Micaletto, PhD student in Statistics at the University of Chicago, beside an engraving of the solid from Dürer’s Melencolia I.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/treatise/treatise.min.css?v=27735d0c23">
+</head>
+<body>
+<header class="page-head">
+  <nav class="running-head" aria-label="Main">
+    <a href="/">About</a>
+    <a href="/publications/" aria-current="page">Publications</a>
+    <a href="/projects/">Projects</a>
+    <a href="/cv/">CV</a>
+    <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><svg viewbox="0 0 20 20" aria-hidden="true"><defs><clippath id="tt-half"><path d="M10 2.75A7.25 7.25 0 0 0 10 17.25Z"></path></clippath></defs><g clip-path="url(#tt-half)" stroke="currentColor" stroke-width="1"><line x1="0" y1="4" x2="4" y2="0"></line><line x1="0" y1="7" x2="7" y2="0"></line><line x1="0" y1="10" x2="10" y2="0"></line><line x1="0" y1="13" x2="13" y2="0"></line><line x1="0" y1="16" x2="16" y2="0"></line><line x1="0" y1="19" x2="19" y2="0"></line><line x1="0" y1="22" x2="22" y2="0"></line></g><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.3"></circle></svg></button>
+  </nav>
+</header>
+
+<main class="folio" id="main">
+  <div class="page-title">
+    <h1>Publications</h1>
+  </div>
+
+  <figure class="pair frontis">
+    <div class="plate-frame"><canvas class="plate" data-plate="rhombi" tabindex="0" role="img" aria-label="An engraved rhombicuboctahedron in Leonardo's hollow form: each face is an open frame, so the far side shows through. Drag it, or use the arrow keys, to turn it."></canvas></div>
+    <figcaption class="gloss"><p><span class="tav">Tav. II</span>A rhombicuboctahedron in the hollow form <a href="https://en.wikipedia.org/wiki/Leonardo_da_Vinci" rel="external nofollow noopener" target="_blank">Leonardo</a> drew for <a href="https://en.wikipedia.org/wiki/Luca_Pacioli" rel="external nofollow noopener" target="_blank">Luca Pacioli</a>’s <a href="https://en.wikipedia.org/wiki/Divina_proportione" rel="external nofollow noopener" target="_blank"><cite>De divina proportione</cite></a> (1509). Drag to turn it.</p></figcaption>
+  </figure>
+
+  <h2 class="visually-hidden">Propositions</h2>
+
+  <article class="pair prop" id="normalizing-constants">
+    <div>
+      <p class="statement"><span class="tav">Proposition I.</span>The error of a normalising constant estimated by classification is set by how many of the draws the best classifier would mislabel, with no condition on moments. With many distributions, it is set by the resistance of a network whose wires conduct as well as the distributions overlap.</p>
+      <p class="cite"><span class="title">Finite-Sample Bounds for Estimating Normalizing Constants by Classification.</span> Giorgio Micaletto. <i>arXiv:2610.17403</i>, 2026.</p>
+      <div class="instruments">
+        <a href="https://arxiv.org/abs/2610.17403" rel="external nofollow noopener" target="_blank">arXiv</a>
+        <a href="https://github.com/GiorgioMB/bridge-bounds-repo" rel="external nofollow noopener" target="_blank">Code and Lean</a>
+        <a href="/projects/overlap-resistance/">Demo</a>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="abs-normalizing-constants">Abstract</button>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="bib-normalizing-constants">BibTeX</button>
+      </div>
+      <p class="abstract" id="abs-normalizing-constants" hidden data-as-of="2026-12-29">To estimate the normalizing constant <i>Z</i> of a density, one can draw from it and from a known density, fit a logistic regression that tells the two samples apart, and read log <i>Z</i> off the intercept. This is optimal bridge sampling, Bennett’s acceptance ratio, noise-contrastive estimation with known noise and, for <i>K</i> distributions, MBAR. Its large-sample variance is classical, but at every sample size the two samples can be perfectly separated, and the estimate is then 0 or ∞. We show that its finite-sample error is governed by the overlap count <i>N</i><i>H</i>, which is between one half and one times the expected number of the <i>N</i> draws that the Bayes classifier mislabels. If <i>N</i><i>H</i> ≥ 16 log(2/δ), then |log <i>Ẑ</i> − log <i>Z</i>| ≤ 2{log(2/δ)/(<i>N</i><i>H</i>)}<sup>1/2</sup> with probability at least 1 − δ, without moment conditions on the density ratio. The standardized error is within 3.1{<i>N</i><i>H</i>(1 − <i>I</i>)}<sup>−1/2</sup> of normal in Kolmogorov distance, where <i>I</i> = <i>H</i>/(<i>s</i><sub>1</sub><i>s</i><sub>2</sub>) for sampling fractions <i>s</i><sub>1</sub> and <i>s</i><sub>2</sub>; this rate is attained on a two-point family, on which <i>Ẑ</i> ∈ {0,∞} with probability at least <i>e</i><sup>−4<i>N</i><i>H</i></sup>. The proofs rest on an exact reduction: log <i>Ẑ</i> ≤ log <i>Z</i> + <i>t</i> if and only if a sum of <i>N</i> bounded terms is nonpositive. For <i>K</i> distributions, 1/<i>H</i> becomes an effective resistance: the asymptotic variance of log(<i>Z</i><sub><i>k</i></sub>/<i>Z</i><sub><i>l</i></sub>) is (<i>R</i><sub><i>k</i><i>l</i></sub> − <i>s</i><sub><i>k</i></sub><sup>−1</sup> − <i>s</i><sub><i>l</i></sub><sup>−1</sup>)/<i>N</i>, with <i>R</i><sub><i>k</i><i>l</i></sub> the resistance between <i>k</i> and <i>l</i> in the network whose conductances are the pairwise overlaps. MBAR satisfies a Bernstein bound with this variance once <i>N</i> exceeds a constant times {<i>K</i> + log(1/δ)} max<sub><i>i</i>,<i>j</i></sub> <i>R</i><sub><i>i</i><i>j</i></sub>, and every estimator that does not use the base measure has an error of the same order on a neighbouring problem. The two-distribution bounds extend to posterior draws from a reversible Markov chain.</p>
+      <pre class="bib" id="bib-normalizing-constants" hidden>@article{micaletto2026finite,
+  title   = {Finite-Sample Bounds for Estimating Normalizing Constants by Classification},
+  author  = {Micaletto, Giorgio},
+  journal = {arXiv preprint arXiv:2610.17403},
+  year    = {2026},
+}</pre>
+    </div>
+    <aside class="gloss">
+      <p>The main steps behind the proofs are checked in Lean, not the bounds themselves.</p>
+    </aside>
+  </article>
+
+  <article class="pair prop" id="local-limits">
+    <div>
+      <p class="statement"><span class="tav">Proposition II.</span>For any one-step random walk, the local data of an edge, which stops one step short of what a solver reads, confines its Ollivier–Ricci curvature to a range whose ends are both attained. No bound or predictor that reads only this data can do better, and ours encloses the range in the time it takes to read it.</p>
+      <p class="cite"><span class="title">Local Limits and Fast Bounds for Ollivier–Ricci Curvature.</span> Giorgio Micaletto and Tebe Nigrelli. <i>arXiv:2603.13535</i>, 2026.</p>
+      <div class="instruments">
+        <a href="https://arxiv.org/abs/2603.13535" rel="external nofollow noopener" target="_blank">arXiv</a>
+        <a href="https://github.com/GiorgioMB/Curvature-Transfer-Code" rel="external nofollow noopener" target="_blank">Code</a>
+        <a href="https://github.com/GiorgioMB/BF-OR-Lean" rel="external nofollow noopener" target="_blank">Lean</a>
+        <a href="/projects/local-data/">Demo</a>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="abs-local-limits">Abstract</button>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="bib-local-limits">BibTeX</button>
+      </div>
+      <p class="abstract" id="abs-local-limits" hidden data-as-of="2026-12-23">Learning on graphs uses Ollivier-Ricci (OR) curvature to analyze graph neural networks, whose over-squashing theorems concern edges with curvature near its minimum, to pool graphs, and to detect communities. OR curvature takes a transport problem per edge, set up from the neighbor lists of the neighbors of both endpoints. The local data of an edge stops one step short of this input: the neighbor lists of its endpoints and of the neighbors of one of them, with the degrees of the vertices they contain. For any one-step measure, we determine the attainable range of OR curvature over all graphs that share this local data, so no bound or predictor that reads only this data does better, and we give a two-sided bound computed in the time it takes to read it. In the infinite limit of hyperbolic random graphs, the local data determines the curvature of almost every edge as the density grows at temperature 0, and up to a vanishing error below temperature 1. On 26 graphs, the bound settles the sign of at least 73.9% of the edges, and screen-then-solve answers sign queries up to 16.7× faster than solving every edge by minimum cut.</p>
+      <pre class="bib" id="bib-local-limits" hidden>@article{micaletto2026local,
+  title   = {Local Limits and Fast Bounds for {Ollivier-Ricci} Curvature},
+  author  = {Micaletto, Giorgio and Nigrelli, Tebe},
+  journal = {arXiv preprint arXiv:2603.13535},
+  year    = {2026},
+}</pre>
+    </div>
+    <aside class="gloss">
+      <p>It replaces an earlier approach, <span style="font-style:normal">Scalable Graph Curvature</span>, accepted (non-archival) at the NeurIPS 2026 workshop <span style="font-style:normal">Bridging Optimal Transport, Learning and Structured Data: Toward Geometric Distributional Learning</span>, in Paris (<a href="/assets/pdf/scalable-graph-curvature-poster.pdf">poster</a>).</p>
+      <p>The main theorems are checked in Lean, up to standard facts about Poisson processes and one probabilistic step.</p>
+    </aside>
+  </article>
+
+  <article class="pair prop" id="min-cut">
+    <div>
+      <p class="statement"><span class="tav">Proposition III.</span>For any one-step random walk, Ollivier–Ricci curvature comes from one minimum cut, with no distance matrix and no linear program.</p>
+      <p class="cite"><span class="title">The Min-Cut Formulation of Ollivier–Ricci Curvature.</span> Giorgio Micaletto. <i>arXiv:2611.32528</i>, 2026.</p>
+      <div class="instruments">
+        <a href="https://arxiv.org/abs/2611.32528" rel="external nofollow noopener" target="_blank">arXiv</a>
+        <a href="https://github.com/GiorgioMB/orcut" rel="external nofollow noopener" target="_blank">Code</a>
+        <a href="https://pypi.org/project/faster-or-curvature/" rel="external nofollow noopener" target="_blank">Package</a>
+        <a href="/projects/min-cut/">Demo</a>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="abs-min-cut">Abstract</button>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="bib-min-cut">BibTeX</button>
+      </div>
+      <p class="abstract" id="abs-min-cut" hidden data-as-of="2026-12-02">Computing Ollivier-Ricci curvature normally requires a local distance matrix and a linear program per edge, prompting workarounds based on entropic regularization or combinatorial proxies. We show that exact curvature needs neither. For any one-step measures, the Kantorovich dual has an integral three-level optimum, reducing each edge to one minimum s-t cut on a distance-free network linear in the read adjacency lists. This solves instances requiring quadratically many distance queries in linear time, while a converse reduction shows that no exact algorithm can beat bipartite matching. Our solver is a median 6 times (up to 506 times) faster than distance construction plus POT’s C++ simplex, 441 times faster than GraphRicciCurvature, and 23 times faster than graph min-cost flow. The whole-graph times of POT are estimated from a degree-stratified sample of edges, with every edge whose local distance matrix would exceed 5 · 10<sup>7</sup> entries counted at zero time, so up to sampling error they are lower bounds. Even given the distances, Sinkhorn iterations at GraphRicciCurvature’s regularization are a median 12 times slower, and combinatorial proxies alter edge rankings, missing the bulk of the most negatively curved ones.</p>
+      <pre class="bib" id="bib-min-cut" hidden>@article{micaletto2026mincut,
+  title   = {The Min-Cut Formulation of {Ollivier-Ricci} Curvature},
+  author  = {Micaletto, Giorgio},
+  journal = {arXiv preprint arXiv:2611.32528},
+  year    = {2026},
+}</pre>
+    </div>
+    <aside class="gloss">
+      <p>Its solver is the one <a href="#local-limits">Proposition II</a> measures its speedups against.</p>
+    </aside>
+  </article>
+
+  <article class="pair prop" id="bridge-sampling">
+    <div>
+      <p class="statement"><span class="tav">Proposition IV.</span>However wrong a bridge sampling estimate is, the Monte Carlo standard error it reports can never exceed √(log 3) ≈ 1.05. Near that ceiling, the error bar stops measuring the error and only says that the estimator has saturated.</p>
+      <p class="cite"><span class="title">Bridge Sampling Diagnostics.</span> Giorgio Micaletto and Aki Vehtari. <i>arXiv:2508.14487</i>, 2025.</p>
+      <div class="instruments">
+        <a href="https://arxiv.org/abs/2508.14487" rel="external nofollow noopener" target="_blank">arXiv</a>
+        <a href="https://github.com/GiorgioMB/bridgesampling_paper_code" rel="external nofollow noopener" target="_blank">Code</a>
+        <a href="/projects/bridge-sampling/">Demo</a>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="abs-bridge-sampling">Abstract</button>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="bib-bridge-sampling">BibTeX</button>
+      </div>
+      <p class="abstract" id="abs-bridge-sampling" hidden data-as-of="2026-08-18">In Bayesian statistics, the marginal likelihood is used for model selection and averaging, yet it is often challenging to compute accurately for complex models. Approaches such as bridge sampling, while effective, suffer from high variance when the proposal distribution overlaps poorly with the target posterior. To quantify this variance, we present a closed-form Monte Carlo standard error (MCSE) estimator for bridge sampling, extending classical variance approximations with a multi-chain effective-sample-size correction for autocorrelated MCMC draws and an exact log-scale variance. We show that the MCSE estimate itself is structurally capped at about 1.05, so values near this cap signal saturation rather than precision, and our calibration experiments show that the MCSE can be trusted when it is below 0.3. Furthermore, we introduce a hybrid score-matching proposal that regularizes the sample covariance using the local posterior geometry, significantly improving the stability of the estimator, and we demonstrate the efficacy of these methods using increasingly difficult simulated posteriors and real posteriors from the posteriordb database.</p>
+      <pre class="bib" id="bib-bridge-sampling" hidden>@article{micaletto2025bridge,
+  title   = {Bridge Sampling Diagnostics},
+  author  = {Micaletto, Giorgio and Vehtari, Aki},
+  journal = {arXiv preprint arXiv:2508.14487},
+  year    = {2025},
+}</pre>
+    </div>
+    <aside class="gloss"></aside>
+  </article>
+
+  <footer class="colophon">
+    <svg class="mark" viewbox="0 0 40 36" aria-hidden="true"><polygon points="4,32 36,32 20,4" fill="var(--b-yellow)"></polygon><line x1="4" y1="32" x2="36" y2="32" stroke="var(--b-blue)" stroke-width="3" stroke-linecap="round"></line><line x1="4" y1="32" x2="20" y2="4" stroke="var(--b-red)" stroke-width="3" stroke-linecap="round"></line><line x1="36" y1="32" x2="20" y2="4" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"></line></svg>
+    <p data-colophon>Set in Newsreader, by Production Type.</p>
+    <p>Some old cheat codes still work here, from the retro games I spent more hours on than I’d like to admit.</p>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script defer src="/assets/treatise/plates.min.js?v=9d4c83a6a3"></script>
+<script defer src="/assets/treatise/shared.min.js?v=0e2d7e3b7b"></script>
+</body>
+</html>
