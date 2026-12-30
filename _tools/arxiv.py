@@ -15,6 +15,7 @@ import os
 import re
 import sys
 import urllib.request
+import unicodedata
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,6 +36,7 @@ SYMBOLS = {
 }
 WORDS = {"max", "min", "log", "exp", "sup", "inf", "lim", "det", "sin", "cos", "arg", "deg"}
 PLAIN = {"mathtt", "texttt", "mathrm", "textrm", "text", "mathcal", "mathbb", "mathsf", "operatorname", "mathbf", "boldsymbol", "mbox"}
+ACCENTS = {"hat": "\u0302", "widehat": "\u0302", "bar": "\u0304", "tilde": "\u0303", "widetilde": "\u0303", "check": "\u030c", "dot": "\u0307", "vec": "\u20d7"}
 STYLE = {"emph": "em", "textit": "i", "textbf": "strong"}
 
 
@@ -93,8 +95,21 @@ def _math(s):
                 a, i = group(s, i)
                 b, i = group(s, i)
                 out.append(f"{_math(a)}/{_math(b)}")
+            elif name in ACCENTS:
+                # the accent goes on the last letter of its argument, inside the italics
+                a, i = group(s, i)
+                inner = re.sub(r"(\w)(?=(?:</\w+>)*$)", lambda m: unicodedata.normalize("NFC", m.group(1) + ACCENTS[name]), _math(a))
+                out.append(inner)
             elif name in WORDS:
-                out.append(name + (" " if re.match(r"\s*[A-Za-z0-9\\]", s[i:]) else ""))
+                # an operator is set off from what it follows and from its argument, which may come after a script
+                before = re.sub(r"<[^>]+>", "", "".join(out))
+                script = re.match(r"\s*[_^]", s[i:])
+                word = ("\u2009" if re.search(r"[\w)}\]]$", before) else "") + name
+                if script:
+                    tag = "sup" if script.group(0).strip() == "^" else "sub"
+                    a, i = group(s, i + script.end())
+                    word += f"<{tag}>{tidy(_math(a))}</{tag}>"
+                out.append(word + (" " if re.match(r"\s*[A-Za-z0-9\\]", s[i:]) else ""))
             elif name in REL:
                 out.append("\x01" + SYMBOLS[name] + "\x01")
             elif name in BIN:

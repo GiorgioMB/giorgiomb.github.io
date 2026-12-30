@@ -53,9 +53,33 @@ nav_order: 2
 
   <h2 class="visually-hidden">Propositions</h2>
 
+  <article class="pair prop" id="normalizing-constants">
+    <div>
+      <p class="statement"><span class="tav">Proposition I.</span>The error of a normalising constant estimated by classification is set by how many of the draws the best classifier would mislabel, with no condition on moments. With many distributions, it is set by the resistance of a network whose wires conduct as well as the distributions overlap.</p>
+      <p class="cite"><span class="title">Finite-Sample Bounds for Estimating Normalizing Constants by Classification.</span> Giorgio Micaletto. <i>arXiv:2610.17403</i>, 2026.</p>
+      <div class="instruments">
+        <a href="https://arxiv.org/abs/2610.17403">arXiv</a>
+        <a href="https://github.com/GiorgioMB/bridge-bounds-repo">Code and Lean</a>
+        <a href="/projects/overlap-resistance/">Demo</a>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="abs-normalizing-constants">Abstract</button>
+        <button type="button" class="reveal" aria-expanded="false" aria-controls="bib-normalizing-constants">BibTeX</button>
+      </div>
+      <p class="abstract" id="abs-normalizing-constants" hidden data-as-of="2026-12-29">To estimate the normalizing constant <i>Z</i> of a density, one can draw from it and from a known density, fit a logistic regression that tells the two samples apart, and read log <i>Z</i> off the intercept. This is optimal bridge sampling, Bennett’s acceptance ratio, noise-contrastive estimation with known noise and, for <i>K</i> distributions, MBAR. Its large-sample variance is classical, but at every sample size the two samples can be perfectly separated, and the estimate is then 0 or ∞. We show that its finite-sample error is governed by the overlap count <i>N</i><i>H</i>, which is between one half and one times the expected number of the <i>N</i> draws that the Bayes classifier mislabels. If <i>N</i><i>H</i> ≥ 16 log(2/δ), then |log <i>Ẑ</i> − log <i>Z</i>| ≤ 2{log(2/δ)/(<i>N</i><i>H</i>)}<sup>1/2</sup> with probability at least 1 − δ, without moment conditions on the density ratio. The standardized error is within 3.1{<i>N</i><i>H</i>(1 − <i>I</i>)}<sup>−1/2</sup> of normal in Kolmogorov distance, where <i>I</i> = <i>H</i>/(<i>s</i><sub>1</sub><i>s</i><sub>2</sub>) for sampling fractions <i>s</i><sub>1</sub> and <i>s</i><sub>2</sub>; this rate is attained on a two-point family, on which <i>Ẑ</i> ∈ {0,∞} with probability at least <i>e</i><sup>−4<i>N</i><i>H</i></sup>. The proofs rest on an exact reduction: log <i>Ẑ</i> ≤ log <i>Z</i> + <i>t</i> if and only if a sum of <i>N</i> bounded terms is nonpositive. For <i>K</i> distributions, 1/<i>H</i> becomes an effective resistance: the asymptotic variance of log(<i>Z</i><sub><i>k</i></sub>/<i>Z</i><sub><i>l</i></sub>) is (<i>R</i><sub><i>k</i><i>l</i></sub> − <i>s</i><sub><i>k</i></sub><sup>−1</sup> − <i>s</i><sub><i>l</i></sub><sup>−1</sup>)/<i>N</i>, with <i>R</i><sub><i>k</i><i>l</i></sub> the resistance between <i>k</i> and <i>l</i> in the network whose conductances are the pairwise overlaps. MBAR satisfies a Bernstein bound with this variance once <i>N</i> exceeds a constant times {<i>K</i> + log(1/δ)} max<sub><i>i</i>,<i>j</i></sub> <i>R</i><sub><i>i</i><i>j</i></sub>, and every estimator that does not use the base measure has an error of the same order on a neighbouring problem. The two-distribution bounds extend to posterior draws from a reversible Markov chain.</p>
+      <pre class="bib" id="bib-normalizing-constants" hidden>@article{micaletto2026finite,
+  title   = {Finite-Sample Bounds for Estimating Normalizing Constants by Classification},
+  author  = {Micaletto, Giorgio},
+  journal = {arXiv preprint arXiv:2610.17403},
+  year    = {2026},
+}</pre>
+    </div>
+    <aside class="gloss">
+      <p>The main steps behind the proofs are checked in Lean, not the bounds themselves.</p>
+    </aside>
+  </article>
+
   <article class="pair prop" id="local-limits">
     <div>
-      <p class="statement"><span class="tav">Proposition I.</span>For any one-step random walk, the local data of an edge, which stops one step short of what a solver reads, confines its Ollivier–Ricci curvature to a range whose ends are both attained. No bound or predictor that reads only this data can do better, and ours encloses the range in the time it takes to read it.</p>
+      <p class="statement"><span class="tav">Proposition II.</span>For any one-step random walk, the local data of an edge, which stops one step short of what a solver reads, confines its Ollivier–Ricci curvature to a range whose ends are both attained. No bound or predictor that reads only this data can do better, and ours encloses the range in the time it takes to read it.</p>
       <p class="cite"><span class="title">Local Limits and Fast Bounds for Ollivier–Ricci Curvature.</span> Giorgio Micaletto and Tebe Nigrelli. <i>arXiv:2603.13535</i>, 2026.</p>
       <div class="instruments">
         <a href="https://arxiv.org/abs/2603.13535">arXiv</a>
@@ -81,7 +105,7 @@ nav_order: 2
 
   <article class="pair prop" id="min-cut">
     <div>
-      <p class="statement"><span class="tav">Proposition II.</span>For any one-step random walk, Ollivier–Ricci curvature comes from one minimum cut, with no distance matrix and no linear program.</p>
+      <p class="statement"><span class="tav">Proposition III.</span>For any one-step random walk, Ollivier–Ricci curvature comes from one minimum cut, with no distance matrix and no linear program.</p>
       <p class="cite"><span class="title">The Min-Cut Formulation of Ollivier–Ricci Curvature.</span> Giorgio Micaletto. <i>arXiv:2611.32528</i>, 2026.</p>
       <div class="instruments">
         <a href="https://arxiv.org/abs/2611.32528">arXiv</a>
@@ -100,13 +124,13 @@ nav_order: 2
 }</pre>
     </div>
     <aside class="gloss">
-      <p>Its solver is the one <a href="#local-limits">Proposition I</a> measures its speedups against.</p>
+      <p>Its solver is the one <a href="#local-limits">Proposition II</a> measures its speedups against.</p>
     </aside>
   </article>
 
   <article class="pair prop" id="bridge-sampling">
     <div>
-      <p class="statement"><span class="tav">Proposition III.</span>However wrong a bridge sampling estimate is, the Monte Carlo standard error it reports can never exceed √(log 3) ≈ 1.05. Near that ceiling, the error bar stops measuring the error and only says that the estimator has saturated.</p>
+      <p class="statement"><span class="tav">Proposition IV.</span>However wrong a bridge sampling estimate is, the Monte Carlo standard error it reports can never exceed √(log 3) ≈ 1.05. Near that ceiling, the error bar stops measuring the error and only says that the estimator has saturated.</p>
       <p class="cite"><span class="title">Bridge Sampling Diagnostics.</span> Giorgio Micaletto and Aki Vehtari. <i>arXiv:2508.14487</i>, 2025.</p>
       <div class="instruments">
         <a href="https://arxiv.org/abs/2508.14487">arXiv</a>

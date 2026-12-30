@@ -157,6 +157,10 @@
 
 \cvsection{Publications \& Preprints}
 \begin{itemize}
+  \paper{\me{Micaletto, G.}}{2026}
+        {Finite-Sample Bounds for Estimating Normalizing Constants by Classification}
+        {How many draws it takes, from the overlap of the distributions; main steps checked in Lean~4}
+        {2610.17403}
   \paper{\me{Micaletto, G.} \& Nigrelli, T.}{2026}
         {Local Limits and Fast Bounds for Ollivier--Ricci Curvature}
         {The tightest bounds an edge's local data allows, and a fast bound around them; main theorems checked in Lean~4. Replaces \textit{Scalable Graph Curvature}, accepted at a NeurIPS 2026 workshop}
@@ -179,7 +183,7 @@
   \item Designed a hybrid score-matching proposal (affine-invariant midpoint of the sample and score-based covariances) that cut RMSE by 23$\times$ to over 1000$\times$ on the posteriors where the standard proposal was miscalibrated
   \item Implemented the MCSE in the \href{https://github.com/quentingronau/bridgesampling/commits?author=GiorgioMB}{\lk{bridgesampling}} R package (merged, CRAN release pending); hybrid proposal in open PRs
 \end{itemize}
-\webmore{The ceiling is \href{/publications/\#bridge-sampling}{\lk{Proposition III}}, and the \href{/projects/bridge-sampling/}{\lk{bridge sampling demo}} shows it on a posterior whose answer is known: the reported error stops growing while the real one does not.}
+\webmore{The ceiling is \href{/publications/\#bridge-sampling}{\lk{Proposition IV}}, and the \href{/projects/bridge-sampling/}{\lk{bridge sampling demo}} shows it on a posterior whose answer is known: the reported error stops growing while the real one does not.}
 \role{\textit{Research Intern -- Department of Computer Science}}{Jun 2024 -- Aug 2024}
 \begin{itemize}
   \item Developed a closed-form MCSE for bridge-sampling evidence estimates (multi-chain ESS correction, exact log-scale variance)
